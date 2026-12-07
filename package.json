@@ -1,0 +1,15 @@
+{
+  "name": "animal-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Segui gli animali selvatici sulla mappa con dati aperti (Movebank, USGS).",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "data": "node scripts/build-data.mjs",
+    "find-live": "node scripts/find-live.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
