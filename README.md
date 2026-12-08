@@ -104,9 +104,28 @@ For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run
 server.js              local server (static files + API + live data refresh)
 animals.config.mjs     animal catalog and sources
 lib/tracks.mjs         track cleaning, Movebank reading
+lib/names.mjs          shared pool of individual names
 scripts/build-data.mjs download and preparation of data/photos/Leaflet
+scripts/find-live.mjs  list live Movebank studies your account can download
+scripts/photo-credits.mjs  author/license of each photo -> public/img/CREDITS.md
 public/                web app (HTML/CSS/JS, PWA)
 ```
 
+## License
+
+The **source code** is released under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later).
+
+Data, photos and third-party files are **not** covered by the GPL and keep their own licenses:
+
+| What | Where | License |
+|---|---|---|
+| Animal tracks | `public/data/` | see the table below and *"Da dove vengono i dati?"* in each card |
+| Animal photos (resized) | `public/img/` | CC BY / CC BY-SA / public domain, author per photo in [`public/img/CREDITS.md`](public/img/CREDITS.md) |
+| Map fallback illustrations | `public/icons/` | [Twemoji](https://github.com/jdecked/twemoji), CC-BY 4.0 |
+| Leaflet | `public/vendor/leaflet/` | BSD-2-Clause |
+| Base maps (loaded at runtime) | Esri, OpenStreetMap | their terms of use |
+
+Live Movebank data is downloaded at runtime and is never stored in the repository (`.cache/` is ignored).
+
 ## Data licenses
-Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0, i.e. fine for personal, non-commercial use.
+Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all bundled data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0 (attribution, non-commercial use only). Tracks from public Movebank studies without an open license (vulture, albatross) are not committed: `npm run data` builds them locally.

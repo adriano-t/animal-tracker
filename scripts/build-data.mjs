@@ -151,7 +151,10 @@ async function photo(a) {
     const url = thumb;
     // file name on Commons: last segment of the original image (".../commons/3/37/Nome_file.jpg")
     const orig = s.originalimage?.source || url.split("?")[0].replace(/\/[^/]+$/, "").replace("/thumb/", "/");
-    const file = decodeURIComponent(orig.split("?")[0].split("/").pop() || "");
+    // thumbnail URLs look like ".../thumb/3/37/Original.jpg/3840px-Original.jpg": take the original name
+    const clean = orig.split("?")[0];
+    const thumbMatch = clean.match(/\/thumb\/[0-9a-f]\/[0-9a-f]{2}\/([^/]+)\//);
+    const file = decodeURIComponent(thumbMatch ? thumbMatch[1] : clean.split("/").pop() || "");
     fs.writeFileSync(meta, JSON.stringify({ page: s.content_urls?.desktop?.page, file: file ? `https://commons.wikimedia.org/wiki/File:${file}` : null }));
     log(`   📷 photo ok`);
   } catch (e) {
