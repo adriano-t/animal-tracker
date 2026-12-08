@@ -616,7 +616,9 @@ function updatePanel() {
     big = `Giorno ${fmtNum.format(Math.min(dayN, totDays))} del viaggio`;
     small = "🏁 Gara! Partono tutti insieme (in anni diversi)";
   } else if (a.live) {
-    const ago = (Date.now() / 1000 - t) / DAY;
+    // calendar days in local time (not 24h windows): yesterday 13:31 must read "Ieri", not "Oggi"
+    const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const ago = Math.round((midnight(new Date()) - midnight(date)) / 86400e3);
     if (S.t >= S.t1 - 60) {
       big = ago < 1 ? `Oggi alle ${fmtTime.format(date)}` : ago < 2 ? `Ieri alle ${fmtTime.format(date)}` : big;
       small = `📡 Ultima posizione ricevuta · controllato alle ${fmtTime.format(new Date(S.updated || Date.now()))}`;
