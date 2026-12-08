@@ -1,7 +1,8 @@
 // Service worker (active on localhost or https): try the network first, fall back to the last saved copy.
 // This way the app and the most recently viewed journeys open even without a connection.
-const CACHE = "animali-v2";
-const SHELL = ["./", "index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+importScripts("config.js"); // sets self.API_BASE
+const CACHE = "animali-v3";
+const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
@@ -9,7 +10,9 @@ self.addEventListener("activate", (e) =>
 );
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  // same-origin files, plus the API when it lives on another server (GitHub Pages + Oracle Cloud)
+  const isApi = self.API_BASE && e.request.url.startsWith(self.API_BASE);
+  if (e.request.method !== "GET" || (url.origin !== location.origin && !isApi)) return;
   e.respondWith(
     fetch(e.request)
       .then((r) => {

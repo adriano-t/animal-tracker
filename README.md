@@ -108,8 +108,17 @@ lib/names.mjs          shared pool of individual names
 scripts/build-data.mjs download and preparation of data/photos/Leaflet
 scripts/find-live.mjs  list live Movebank studies your account can download
 scripts/photo-credits.mjs  author/license of each photo -> public/img/CREDITS.md
-public/                web app (HTML/CSS/JS, PWA)
+public/                web app (HTML/CSS/JS, PWA); public/config.js = API base URL
 ```
+
+## Deploy (GitHub Pages + your own API server)
+
+- **Frontend:** `.github/workflows/pages.yml` publishes `public/` to GitHub Pages on every push to `master`
+  (enable it once in *Settings → Pages → Source: GitHub Actions*).
+- **API:** run `node server.js` on any server behind an HTTPS reverse proxy. `public/config.js` decides where
+  the page looks for the API: on `*.github.io` it uses the remote server, everywhere else the same origin.
+- Server-side variables (see `.env.example`): `HOST=127.0.0.1` behind a proxy, `ALLOWED_ORIGINS` = the Pages origin
+  (CORS), `TRUST_PROXY=1` to rate-limit by the real client IP. `/api/place` only answers near known tracks.
 
 ## License
 

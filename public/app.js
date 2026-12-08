@@ -3,6 +3,8 @@
 
 const $ = (s) => document.querySelector(s);
 const COLORS = ["#ff5d5d", "#2f9bff", "#2fbf71", "#f7b500", "#a855f7", "#ff8a1f", "#14b8a6", "#ec4899"];
+// API base URL (see config.js): "" = same server, on GitHub Pages the Oracle Cloud server
+const API = self.API_BASE || "";
 const DAY = 86400;
 const fmtDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric" });
 const fmtTime = new Intl.DateTimeFormat("it-IT", { hour: "2-digit", minute: "2-digit" });
@@ -33,7 +35,7 @@ let refreshAsked = 0;
 function askRefresh() {
   if (Date.now() - refreshAsked < 5 * 60e3) return;
   refreshAsked = Date.now();
-  fetch("api/refresh", { cache: "no-store" })
+  fetch(API + "api/refresh", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => { if (j?.updated && !$("#home").hidden) loadHome(); })
     .catch(() => {});
@@ -41,7 +43,7 @@ function askRefresh() {
 
 async function loadHome() {
   try {
-    animals = await (await fetch("api/animals")).json();
+    animals = await (await fetch(API + "api/animals")).json();
   } catch {
     $("#home-loading").textContent = "Ops! Non riesco a contattare il server. È acceso? 🔌";
     return;
@@ -214,7 +216,7 @@ async function openAnimal(id) {
   layerGroup.clearLayers();
   stop();
   try {
-    const data = await (await fetch(`api/track/${id}`)).json();
+    const data = await (await fetch(`${API}api/track/${id}`)).json();
     if (S.animal !== a) return; // meanwhile the user switched animal
     if (!data.individuals?.length) throw new Error(data.error || "nessun dato");
     setupData(data, true);
@@ -232,7 +234,7 @@ async function openAnimal(id) {
 async function refreshLive(a) {
   if (S.animal !== a || document.hidden) return;
   try {
-    const data = await (await fetch(`api/track/${a.id}`)).json();
+    const data = await (await fetch(`${API}api/track/${a.id}`)).json();
     if (S.animal !== a || !data.individuals?.length) return;
     const atEnd = S.t >= S.t1 - 60;
     setupData(data, false, atEnd);
@@ -583,7 +585,7 @@ function placeText(pos) {
   if (hit !== undefined) return (lastPlace = hit);
   if (!placePending) {
     placePending = key;
-    fetch(`api/place?lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`)
+    fetch(`${API}api/place?lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         let txt = null;
