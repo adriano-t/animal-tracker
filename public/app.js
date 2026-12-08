@@ -54,8 +54,8 @@ async function loadHome() {
   const live = byRecent.filter((a) => a.live);
   const past = byRecent.filter((a) => !a.live);
   $("#live-title").hidden = $("#live-sub").hidden = !live.length;
-  $("#cards-live").innerHTML = live.map(card).join("");
-  $("#cards-past").innerHTML = past.map(card).join("");
+  $("#cards-live").innerHTML = live.map((a) => card(a)).join("");
+  $("#cards-past").innerHTML = past.map((a) => card(a)).join("");
   // in Italy right now: one card per individual (opens the animal with that individual already selected)
   const italy = live.flatMap((a) => (a.italy || []).map((it) => ({ a, it })));
   $("#italy-title").hidden = $("#italy-sub").hidden = !italy.length;
