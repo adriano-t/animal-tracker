@@ -124,6 +124,7 @@ function dateSpan(a) {
 
 // Who is in Italy right now: last position of each live individual.
 // A quick first filter with a bounding box around Italy, then confirmed by country name (Nominatim, cached).
+const ITALY_MAX_AGE = 3 * 86400; // seconds
 const IT_BOX = { s: 35.3, n: 47.2, w: 6.5, e: 18.8 };
 function italyNow(a) {
   if (!isLive(a)) return [];
@@ -133,7 +134,8 @@ function italyNow(a) {
   try { inds = JSON.parse(fs.readFileSync(file, "utf8")).individuals || []; } catch { return []; }
   const out = [];
   for (const i of inds) {
-    const [, lat, lon0] = i.points[i.points.length - 1];
+    const [t, lat, lon0] = i.points[i.points.length - 1];
+    if (Date.now() / 1000 - t > ITALY_MAX_AGE) continue; // silent tag: not "right now" anymore
     const lon = ((((lon0 + 180) % 360) + 360) % 360) - 180;
     if (lat < IT_BOX.s || lat > IT_BOX.n || lon < IT_BOX.w || lon > IT_BOX.e) continue;
     const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;

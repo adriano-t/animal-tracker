@@ -607,8 +607,8 @@ function updatePanel() {
   const a = S.animal;
   const vis = visibleInds();
   const date = new Date(t * 1000);
-  const dayN = Math.floor((t - S.t0) / DAY) + 1;
   const totDays = Math.max(1, Math.ceil((S.t1 - S.t0) / DAY));
+  const dayN = Math.min(totDays, Math.floor((t - S.t0) / DAY) + 1); // t = t1 on an exact day boundary would give totDays + 1
 
   let big = fmtDate.format(date);
   let small = `Giorno ${fmtNum.format(dayN)} di ${fmtNum.format(totDays)}`;
