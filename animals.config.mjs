@@ -169,7 +169,7 @@ export const ANIMALS = [
     fact: "Il nibbio reale ha la coda a forma di forbice e plana nel cielo come un aquilone, quasi senza muovere le ali.",
     wiki: "Red_kite",
     crop: { focus: "50% 55%", zoom: 1.4 }, // photo crop inside the map marker
-    names: ["Aquilone", "Forbice", "Ruggine", "Brezza", "Vortice", "Picco"],
+    names: ["Aquilone", "Forbice", "Ruggine", "Brezza", "Vortice", "Picco", "Planata", "Girandola"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 501903109,
@@ -193,7 +193,7 @@ export const ANIMALS = [
     fact: "D'estate vive nella tundra dell'Artico e d'inverno vola per migliaia di chilometri verso laghi più caldi.",
     wiki: "Tundra_swan",
     crop: { focus: "28% 35%", zoom: 1.4 }, // photo crop inside the map marker
-    names: ["Neve", "Piuma", "Lago", "Perla"],
+    names: ["Neve", "Piuma", "Lago", "Perla", "Seta"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2021208867,
@@ -288,7 +288,7 @@ export const ANIMALS = [
     fact: "La spatola ha il becco piatto come un cucchiaio! Lo muove a destra e sinistra nell'acqua bassa per pescare pesciolini e gamberetti.",
     wiki: "Eurasian_spoonbill",
     crop: { focus: "42% 40%", zoom: 1.5 }, // photo crop inside the map marker
-    names: ["Cucchiaio", "Paletta", "Neve", "Spruzzo", "Laguna", "Piuma", "Ondina", "Remo"],
+    names: ["Cucchiaio", "Paletta", "Neve", "Spruzzo", "Laguna", "Piuma", "Ondina", "Remo", "Fango", "Riva"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1552820885,
@@ -312,7 +312,7 @@ export const ANIMALS = [
     fact: "Il mignattaio sembra nero, ma al sole le sue piume brillano di verde e viola come un arcobaleno di metallo!",
     wiki: "Glossy_ibis",
     crop: { focus: "50% 38%", zoom: 1.6 }, // photo crop inside the map marker
-    names: ["Riflesso", "Bronzo", "Falce", "Smeraldo", "Ombra", "Lucciola", "Viola", "Ricciolo"],
+    names: ["Riflesso", "Bronzo", "Falce", "Smeraldo", "Ombra", "Lucciola", "Viola", "Ricciolo", "Ramato", "Notte"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1552820885,
@@ -336,7 +336,7 @@ export const ANIMALS = [
     fact: "Il chiurlo americano ha un becco lunghissimo e curvo: lo infila nel fango come una cannuccia per trovare vermi e granchietti.",
     wiki: "Long-billed_curlew",
     crop: { focus: "50% 38%", zoom: 1.8 }, // photo crop inside the map marker
-    names: ["Cannuccia", "Sabbia", "Ricurvo"],
+    names: ["Cannuccia", "Sabbia", "Ricurvo", "Becco", "Duna", "Fango"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 42451582,
@@ -360,7 +360,7 @@ export const ANIMALS = [
     fact: "L'avvoltoio cappuccino è lo spazzino della savana: tiene pulita la natura e, quando si emoziona, la sua faccia diventa rossa!",
     wiki: "Hooded_vulture",
     crop: { focus: "40% 25%", zoom: 1.5 }, // photo crop inside the map marker
-    names: ["Cappuccio", "Savana"],
+    names: ["Cappuccio", "Savana", "Spazzino", "Polvere", "Baobab", "Sole"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 14671003,
@@ -408,7 +408,7 @@ export const ANIMALS = [
     fact: "Il grillaio è un piccolo falco che mangia soprattutto grilli e cavallette. D'inverno vola fino in Africa!",
     wiki: "Lesser_kestrel",
     crop: { focus: "63% 55%", zoom: 2.0 }, // photo crop inside the map marker
-    names: ["Grillo"],
+    names: ["Grillo", "Cavalletta", "Scintilla", "Zefiro"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2961927604,
@@ -432,7 +432,7 @@ export const ANIMALS = [
     fact: "Il falco pecchiaiolo scava nei nidi delle vespe per mangiarne le larve. Le sue piume sul muso sono dure come una corazza contro le punture!",
     wiki: "European_honey_buzzard",
     crop: { focus: "50% 35%", zoom: 1.5 }, // photo crop inside the map marker
-    names: ["Miele", "Vespa"],
+    names: ["Miele", "Vespa", "Favo", "Ronzio"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2201086728,
@@ -456,7 +456,7 @@ export const ANIMALS = [
     fact: "In estate il gabbiano comune ha la testa color cioccolato, ma d'inverno diventa bianca con solo una macchiolina dietro l'occhio.",
     wiki: "Black-headed_gull",
     crop: { focus: "48% 42%", zoom: 1.5 }, // photo crop inside the map marker
-    names: ["Cioccolato", "Onda", "Schiuma", "Vela"],
+    names: ["Cioccolato", "Onda", "Schiuma", "Vela", "Spruzzo", "Gelato"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 278258431,
@@ -692,7 +692,7 @@ export const ANIMALS = [
     fact: "Gli albatri planano sul mare per ore senza battere le ali, sfruttando il vento delle onde.",
     wiki: "Waved_albatross",
     crop: { focus: "40% 60%", zoom: 1.6 }, // photo crop inside the map marker
-    names: ["Darwin", "Brezza", "Planata", "Isola", "Gabbiano", "Spuma", "Marea", "Lido"],
+    names: ["Darwin", "Brezza", "Planata", "Isola", "Gabby", "Spuma", "Marea", "Lido"],
     source: {
       type: "live",
       studyId: 2911040,
