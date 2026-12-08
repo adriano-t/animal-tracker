@@ -1,19 +1,19 @@
-// Catalogo degli animali e delle loro fonti dati (tutte gratuite e aperte).
+// Catalog of the animals and their data sources (all free and open).
 //
-// Tipi di sorgente:
-//  - "repo"     : CSV del Movebank Data Repository (archivio aperto, scaricato una volta da `npm run data`)
-//  - "usgs-kml" : file KML della USGS Alaska Science Center (pubblico dominio)
-//  - "live"     : API pubblica JSON di Movebank, letta dal server e aggiornata ogni ora
-//  - "movebank" : API Movebank con account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD nel file .env)
+// Source types:
+//  - "repo"     : CSV from the Movebank Data Repository (open archive, downloaded once by `npm run data`)
+//  - "usgs-kml" : KML files from the USGS Alaska Science Center (public domain)
+//  - "live"     : Movebank public JSON API, read by the server and refreshed every hour
+//  - "movebank" : Movebank API with a free account (MOVEBANK_USER / MOVEBANK_PASSWORD in the .env file)
 //
-// Campi utili:
-//  gapHours   : distanza minima (ore) tra due punti tenuti, per alleggerire le tracce
-//  maxInd     : quanti esemplari mostrare al massimo
-//  maxSpeed   : km/h oltre i quali un punto è considerato un errore del sensore
-//  taxon      : filtra le righe del CSV per specie (quando un file ne contiene più d'una)
-//  wiki       : titolo della pagina Wikipedia (inglese) da cui prendere la foto
-//  crop       : { focus: "x% y%", zoom } punto della foto da centrare nel segnaposto e ingrandimento
-//  icon       : codice Twemoji dell'illustrazione mostrata sulla mappa
+// Useful fields:
+//  gapHours   : minimum gap (hours) between two kept points, to slim down the tracks
+//  maxInd     : maximum number of individuals to show
+//  maxSpeed   : km/h above which a point is considered a sensor error
+//  taxon      : filters CSV rows by species (when a file contains more than one)
+//  wiki       : title of the (English) Wikipedia page to take the photo from
+//  crop       : { focus: "x% y%", zoom } point of the photo to center in the map marker, and zoom level
+//  icon       : Twemoji illustration code (SVG), used on the map only if the photo is missing
 
 const REPO = "https://datarepository.movebank.org/server/api/core/bitstreams/";
 
@@ -21,14 +21,13 @@ export const ANIMALS = [
   {
     id: "orso-polare",
     name: "Orso polare",
-    emoji: "🐻‍❄️",
-    icon: "1f43b-200d-2744-fe0f", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f43b-200d-2744-fe0f", // fallback SVG illustration (if the photo is missing)
     color: "#3aa0ff",
     habitat: "Mare di Beaufort, Alaska",
     move: "camminato e nuotato",
     fact: "Le mamme orso polare portano un collare GPS: così gli scienziati scoprono come cambia il ghiaccio marino. Sanno nuotare per giorni interi!",
     wiki: "Polar_bear",
-    crop: { focus: "30% 45%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "30% 45%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Nanuk", "Aurora", "Neve", "Kira", "Luna", "Siku", "Bianca", "Tundra"],
     source: {
       type: "usgs-kml",
@@ -44,14 +43,13 @@ export const ANIMALS = [
   {
     id: "avvoltoio",
     name: "Avvoltoio collorosso",
-    emoji: "🦅",
-    icon: "1f426-200d-2b1b", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426-200d-2b1b", // fallback SVG illustration (if the photo is missing)
     color: "#e2553f",
     habitat: "Americhe",
     move: "volato",
     fact: "Ha un fiuto eccezionale: sente l'odore del cibo da chilometri di distanza. Questi avvoltoi sono seguiti IN DIRETTA!",
     wiki: "Turkey_vulture",
-    crop: { focus: "30% 62%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "30% 62%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Rubino", "Zorro", "Pepe", "Cometa", "Fiamma", "Razzo", "Bruno", "Vento"],
     source: {
       type: "live",
@@ -69,14 +67,13 @@ export const ANIMALS = [
   {
     id: "gabbiano",
     name: "Gabbiano",
-    emoji: "🕊️",
-    icon: "1f54a", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f54a", // fallback SVG illustration (if the photo is missing)
     color: "#0f9bd7",
     habitat: "Dall'Olanda alla Spagna e al Marocco",
     move: "volato",
     fact: "Questi gabbiani fanno il nido in Olanda e portano un piccolo GPS a energia solare. D'inverno volano a sud, fino in Spagna, Portogallo e Marocco!",
     wiki: "Lesser_black-backed_gull",
-    crop: { focus: "33% 30%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "33% 30%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Spruzzo", "Vela", "Faro", "Ancora", "Gelato", "Porto", "Bussola", "Molo", "Remo", "Boa", "Scia", "Marea"],
     source: {
       type: "live",
@@ -93,17 +90,16 @@ export const ANIMALS = [
   {
     id: "cicogna-live",
     name: "Cicogna in diretta",
-    emoji: "🪽",
-    icon: "1f426", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#d6336c",
     habitat: "Dalla Baviera alla Spagna",
     move: "volato",
     fact: "Queste cicogne vivono in Baviera e d'inverno volano verso sud. Oggi molte si fermano in Spagna invece di arrivare fino in Africa!",
     wiki: "White_stork",
-    crop: { focus: "68% 48%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Lulù", "Gioia", "Fiocco", "Becco", "Piuma", "Nuvola", "Volo", "Nido", "Aria", "Zampa", "Bianca", "Cielo"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 24442409,
       sensorTypeId: 653, // GPS
       taxon: "Ciconia ciconia",
@@ -118,17 +114,16 @@ export const ANIMALS = [
   {
     id: "fenicottero",
     name: "Fenicottero rosa",
-    emoji: "🦩",
-    icon: "1f9a9", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f9a9", // fallback SVG illustration (if the photo is missing)
     color: "#ff6fa5",
     habitat: "Francia, Spagna e Portogallo",
     move: "volato",
     fact: "Il fenicottero è rosa perché mangia piccoli gamberetti pieni di colore! Dorme in piedi su una zampa sola.",
     wiki: "Greater_flamingo",
-    crop: { focus: "55% 45%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "55% 45%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Rosa", "Confetto", "Fragola", "Zucchero", "Petalo", "Lampone", "Corallo", "Ciliegia", "Pesca", "Fucsia", "Gomma", "Tulipano"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1552820885,
       sensorTypeId: 653, // GPS
       taxon: "Phoenicopterus roseus",
@@ -143,17 +138,16 @@ export const ANIMALS = [
   {
     id: "aquila-calva",
     name: "Aquila di mare testabianca",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#7a4b2a",
     habitat: "Coste del Pacifico, Canada e USA",
     move: "volato",
     fact: "È il simbolo degli Stati Uniti. Pesca i salmoni afferrandoli al volo con i suoi artigli fortissimi!",
     wiki: "Bald_eagle",
-    crop: { focus: "45% 40%", zoom: 1.8 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "45% 40%", zoom: 1.8 }, // photo crop inside the map marker
     names: ["Artiglio", "Capitano", "Salmone", "Vetta", "Fulmine", "Nuvola"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 430263960,
       sensorTypeId: 653, // GPS
       taxon: "Haliaeetus leucocephalus",
@@ -168,17 +162,16 @@ export const ANIMALS = [
   {
     id: "nibbio",
     name: "Nibbio reale",
-    emoji: "🪁",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#c2410c",
     habitat: "Dalla Germania alla Spagna",
     move: "volato",
     fact: "Il nibbio reale ha la coda a forma di forbice e plana nel cielo come un aquilone, quasi senza muovere le ali.",
     wiki: "Red_kite",
-    crop: { focus: "50% 55%", zoom: 1.4 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 55%", zoom: 1.4 }, // photo crop inside the map marker
     names: ["Aquilone", "Forbice", "Ruggine", "Brezza", "Vortice", "Picco"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 501903109,
       sensorTypeId: 653, // GPS
       taxon: "Milvus milvus",
@@ -193,17 +186,16 @@ export const ANIMALS = [
   {
     id: "cigno",
     name: "Cigno minore",
-    emoji: "🦢",
-    icon: "1f9a2", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f9a2", // fallback SVG illustration (if the photo is missing)
     color: "#5c7cfa",
     habitat: "Dall'Idaho alla California",
     move: "volato",
     fact: "D'estate vive nella tundra dell'Artico e d'inverno vola per migliaia di chilometri verso laghi più caldi.",
     wiki: "Tundra_swan",
-    crop: { focus: "28% 35%", zoom: 1.4 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "28% 35%", zoom: 1.4 }, // photo crop inside the map marker
     names: ["Neve", "Piuma", "Lago", "Perla"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2021208867,
       sensorTypeId: 653, // GPS
       taxon: "Cygnus columbianus",
@@ -218,17 +210,16 @@ export const ANIMALS = [
   {
     id: "oca-delle-nevi",
     name: "Oca delle nevi",
-    emoji: "🪿",
-    icon: "1fabf", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1fabf", // fallback SVG illustration (if the photo is missing)
     color: "#94a3b8",
     habitat: "Canada (Québec)",
     move: "volato",
     fact: "Le oche delle nevi viaggiano in stormi enormi a forma di V: a turno, una fa da capofila e le altre si riposano!",
     wiki: "Snow_goose",
-    crop: { focus: "60% 30%", zoom: 1.4 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "60% 30%", zoom: 1.4 }, // photo crop inside the map marker
     names: ["Fiocco", "Ghiaccio", "Bufera", "Cristallo", "Inverno", "Slitta", "Pupazzo", "Brina", "Gelo", "Valanga"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1442516400,
       sensorTypeId: 653, // GPS
       taxon: "Anser caerulescens",
@@ -243,17 +234,16 @@ export const ANIMALS = [
   {
     id: "rapaci-africa",
     name: "Aquila giocoliera",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#b91c1c",
     habitat: "Sudafrica e Mozambico",
     move: "volato",
     fact: "L'aquila giocoliera fa acrobazie in volo come un giocoliere! Qui c'è anche un avvoltoio testabianca, seguito insieme a lei.",
     wiki: "Bateleur",
-    crop: { focus: "45% 38%", zoom: 2.2 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "45% 38%", zoom: 2.2 }, // photo crop inside the map marker
     names: ["Giocoliere", "Acrobata", "Savana", "Baobab"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1941203363,
       sensorTypeId: 653, // GPS
       days: 30,
@@ -267,24 +257,23 @@ export const ANIMALS = [
   {
     id: "tartaruga-galapagos",
     name: "Tartaruga gigante",
-    emoji: "🐢",
-    icon: "1f422", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f422", // fallback SVG illustration (if the photo is missing)
     color: "#4d7c0f",
     habitat: "Isola di Santa Cruz, Galápagos",
     move: "camminato",
     fact: "Le tartarughe giganti possono vivere più di 100 anni e pesare quanto un pianoforte! Camminano piano piano su e giù per il vulcano, seguendo l'erba più buona.",
     wiki: "Galápagos_tortoise",
-    crop: { focus: "55% 50%", zoom: 1.3 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "55% 50%", zoom: 1.3 }, // photo crop inside the map marker
     names: [],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2928116,
       sensorTypeId: 653, // GPS
       days: 60,
       maxInd: 12,
       gapHours: 6,
       maxSpeed: 5,
-      realNames: true, // gli scienziati hanno dato un nome a ogni tartaruga
+      realNames: true, // the scientists gave each turtle a name
       credit: "Movebank – Study 2928116 \"Galapagos Tortoise Movement Ecology Programme\" (Blake, Cabrera, Bastille-Rousseau et al.)",
       license: "CC BY (licenza dello studio accettata tramite l'account)",
     },
@@ -292,17 +281,16 @@ export const ANIMALS = [
   {
     id: "spatola",
     name: "Spatola",
-    emoji: "🥄",
-    icon: "1f426", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#0e7490",
     habitat: "Portogallo, Spagna e Sardegna",
     move: "volato",
     fact: "La spatola ha il becco piatto come un cucchiaio! Lo muove a destra e sinistra nell'acqua bassa per pescare pesciolini e gamberetti.",
     wiki: "Eurasian_spoonbill",
-    crop: { focus: "42% 40%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "42% 40%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Cucchiaio", "Paletta", "Neve", "Spruzzo", "Laguna", "Piuma", "Ondina", "Remo"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1552820885,
       sensorTypeId: 653, // GPS
       taxon: "Platalea leucorodia",
@@ -317,17 +305,16 @@ export const ANIMALS = [
   {
     id: "mignattaio",
     name: "Mignattaio",
-    emoji: "🐦",
-    icon: "1f426", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#7c3aed",
     habitat: "Dal Portogallo al delta dell'Ebro",
     move: "volato",
     fact: "Il mignattaio sembra nero, ma al sole le sue piume brillano di verde e viola come un arcobaleno di metallo!",
     wiki: "Glossy_ibis",
-    crop: { focus: "50% 38%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 38%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Riflesso", "Bronzo", "Falce", "Smeraldo", "Ombra", "Lucciola", "Viola", "Ricciolo"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1552820885,
       sensorTypeId: 653, // GPS
       taxon: "Plegadis falcinellus",
@@ -342,17 +329,16 @@ export const ANIMALS = [
   {
     id: "chiurlo",
     name: "Chiurlo americano",
-    emoji: "🐦",
-    icon: "1f426", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#a16207",
     habitat: "Dalle montagne dell'Idaho al Texas",
     move: "volato",
     fact: "Il chiurlo americano ha un becco lunghissimo e curvo: lo infila nel fango come una cannuccia per trovare vermi e granchietti.",
     wiki: "Long-billed_curlew",
-    crop: { focus: "50% 38%", zoom: 1.8 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 38%", zoom: 1.8 }, // photo crop inside the map marker
     names: ["Cannuccia", "Sabbia", "Ricurvo"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 42451582,
       sensorTypeId: 653, // GPS
       taxon: "Numenius americanus",
@@ -367,17 +353,16 @@ export const ANIMALS = [
   {
     id: "capovaccaio",
     name: "Avvoltoio cappuccino",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#9f1239",
     habitat: "Sudafrica",
     move: "volato",
     fact: "L'avvoltoio cappuccino è lo spazzino della savana: tiene pulita la natura e, quando si emoziona, la sua faccia diventa rossa!",
     wiki: "Hooded_vulture",
-    crop: { focus: "40% 25%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "40% 25%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Cappuccio", "Savana"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 14671003,
       sensorTypeId: 653, // GPS
       taxon: "Necrosyrtes monachus",
@@ -392,17 +377,16 @@ export const ANIMALS = [
   {
     id: "cornacchia",
     name: "Cornacchia",
-    emoji: "🐦‍⬛",
-    icon: "1f426-200d-2b1b", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426-200d-2b1b", // fallback SVG illustration (if the photo is missing)
     color: "#334155",
     habitat: "Parigi, Francia",
     move: "volato",
     fact: "Le cornacchie sono tra gli uccelli più intelligenti del mondo: sanno usare gli attrezzi e si ricordano la faccia delle persone!",
     wiki: "Carrion_crow",
-    crop: { focus: "45% 50%", zoom: 1.3 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "45% 50%", zoom: 1.3 }, // photo crop inside the map marker
     names: ["Carbone", "Furbetta", "Notte", "Inchiostro", "Pepe", "Liquirizia", "Ombretta", "Moka"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1266784970,
       sensorTypeId: 653, // GPS
       taxon: "Corvus corone",
@@ -417,17 +401,16 @@ export const ANIMALS = [
   {
     id: "grillaio",
     name: "Grillaio",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#ea580c",
     habitat: "Dalla Spagna al Marocco",
     move: "volato",
     fact: "Il grillaio è un piccolo falco che mangia soprattutto grilli e cavallette. D'inverno vola fino in Africa!",
     wiki: "Lesser_kestrel",
-    crop: { focus: "63% 55%", zoom: 2.0 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "63% 55%", zoom: 2.0 }, // photo crop inside the map marker
     names: ["Grillo"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2961927604,
       sensorTypeId: 653, // GPS
       taxon: "Falco naumanni",
@@ -442,17 +425,16 @@ export const ANIMALS = [
   {
     id: "pecchiaiolo",
     name: "Falco pecchiaiolo",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#854d0e",
     habitat: "Dalla Finlandia all'Africa",
     move: "volato",
     fact: "Il falco pecchiaiolo scava nei nidi delle vespe per mangiarne le larve. Le sue piume sul muso sono dure come una corazza contro le punture!",
     wiki: "European_honey_buzzard",
-    crop: { focus: "50% 35%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 35%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Miele", "Vespa"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 2201086728,
       sensorTypeId: 653, // GPS
       taxon: "Pernis apivorus",
@@ -467,17 +449,16 @@ export const ANIMALS = [
   {
     id: "gabbiano-comune",
     name: "Gabbiano comune",
-    emoji: "🕊️",
-    icon: "1f54a", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f54a", // fallback SVG illustration (if the photo is missing)
     color: "#0284c7",
     habitat: "Dalla Francia al Portogallo",
     move: "volato",
     fact: "In estate il gabbiano comune ha la testa color cioccolato, ma d'inverno diventa bianca con solo una macchiolina dietro l'occhio.",
     wiki: "Black-headed_gull",
-    crop: { focus: "48% 42%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "48% 42%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Cioccolato", "Onda", "Schiuma", "Vela"],
     source: {
-      type: "movebank", // richiede l'account gratuito (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 278258431,
       sensorTypeId: 653, // GPS
       taxon: "Chroicocephalus ridibundus",
@@ -492,14 +473,13 @@ export const ANIMALS = [
   {
     id: "tartaruga-caretta",
     name: "Tartaruga Caretta",
-    emoji: "🐢",
-    icon: "1f422", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f422", // fallback SVG illustration (if the photo is missing)
     color: "#21a179",
     habitat: "Mar Mediterraneo",
     move: "nuotato",
     fact: "Queste tartarughe sono state curate e liberate dalla Stazione Zoologica di Napoli. Viaggiano per tutto il Mediterraneo!",
     wiki: "Loggerhead_sea_turtle",
-    crop: { focus: "50% 40%", zoom: 1.4 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 40%", zoom: 1.4 }, // photo crop inside the map marker
     names: ["Partenope", "Sirena", "Marina", "Onda", "Corallo", "Scoglio", "Perla", "Delfo"],
     source: {
       type: "repo",
@@ -514,14 +494,13 @@ export const ANIMALS = [
   {
     id: "balena-azzurra",
     name: "Balenottera azzurra",
-    emoji: "🐋",
-    icon: "1f40b", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f40b", // fallback SVG illustration (if the photo is missing)
     color: "#2f6fde",
     habitat: "Oceano Pacifico, California",
     move: "nuotato",
     fact: "È l'animale più grande mai esistito: lunga come 3 autobus e con un cuore grande come un'automobilina!",
     wiki: "Blue_whale",
-    crop: { focus: "50% 45%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 45%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Oceano", "Gigante", "Blu", "Abisso", "Tempesta", "Mare", "Azzurra", "Nettuno"],
     source: {
       type: "repo",
@@ -537,14 +516,13 @@ export const ANIMALS = [
   {
     id: "megattera",
     name: "Megattera",
-    emoji: "🐳",
-    icon: "1f433", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f433", // fallback SVG illustration (if the photo is missing)
     color: "#5b4bd6",
     habitat: "Australia e Antartide",
     move: "nuotato",
     fact: "Le megattere cantano canzoni lunghissime sott'acqua e d'estate nuotano fino all'Antartide per mangiare krill.",
     wiki: "Humpback_whale",
-    crop: { focus: "55% 35%", zoom: 1.3 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "55% 35%", zoom: 1.3 }, // photo crop inside the map marker
     names: ["Melodia", "Salto", "Canto", "Spruzzo", "Coda", "Krill", "Eco", "Bolla"],
     source: {
       type: "repo",
@@ -559,14 +537,13 @@ export const ANIMALS = [
   {
     id: "pinguino-imperatore",
     name: "Pinguino imperatore",
-    emoji: "🐧",
-    icon: "1f427", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f427", // fallback SVG illustration (if the photo is missing)
     color: "#f2a900",
     habitat: "Oceano Antartico",
     move: "nuotato",
     fact: "Questi sono pinguini giovani al loro primo grande viaggio in mare aperto, lontano dalla colonia dove sono nati.",
     wiki: "Emperor_penguin",
-    crop: { focus: "50% 55%", zoom: 1.3 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "50% 55%", zoom: 1.3 }, // photo crop inside the map marker
     names: ["Pingu", "Frac", "Ghiaccio", "Tuffo", "Polo", "Fiocco", "Brina", "Iceberg"],
     source: {
       type: "repo",
@@ -581,14 +558,13 @@ export const ANIMALS = [
   {
     id: "elefante",
     name: "Elefante africano",
-    emoji: "🐘",
-    icon: "1f418", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f418", // fallback SVG illustration (if the photo is missing)
     color: "#8a6d5a",
     habitat: "Parco Etosha, Namibia",
     move: "camminato",
     fact: "Gli elefanti ricordano dove trovare l'acqua anche dopo molti anni, e fanno avanti e indietro tra le pozze.",
     wiki: "African_bush_elephant",
-    crop: { focus: "35% 50%", zoom: 1.3 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "35% 50%", zoom: 1.3 }, // photo crop inside the map marker
     names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Nala"],
     source: {
       type: "repo",
@@ -604,14 +580,13 @@ export const ANIMALS = [
   {
     id: "zebra",
     name: "Zebra",
-    emoji: "🦓",
-    icon: "1f993", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f993", // fallback SVG illustration (if the photo is missing)
     color: "#333a44",
     habitat: "Botswana",
     move: "galoppato",
     fact: "Le zebre del Botswana fanno una delle migrazioni più lunghe dell'Africa per trovare erba fresca dopo le piogge.",
     wiki: "Plains_zebra",
-    crop: { focus: "40% 42%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "40% 42%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Strisce", "Zig", "Zag", "Pigiama", "Lampo", "Domino", "Codice", "Barra"],
     source: {
       type: "repo",
@@ -626,14 +601,13 @@ export const ANIMALS = [
   {
     id: "lupo",
     name: "Lupo",
-    emoji: "🐺",
-    icon: "1f43a", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f43a", // fallback SVG illustration (if the photo is missing)
     color: "#6b7a8f",
     habitat: "Parco di Yellowstone, USA",
     move: "corso",
     fact: "I lupi vivono in branco, come una grande famiglia, e possono percorrere anche 50 km in un giorno.",
     wiki: "Wolf",
-    crop: { focus: "62% 40%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "62% 40%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Akela", "Fang", "Ombra", "Luna", "Grigio", "Artiglio", "Balto", "Stella"],
     source: {
       type: "repo",
@@ -648,14 +622,13 @@ export const ANIMALS = [
   {
     id: "giaguaro",
     name: "Giaguaro",
-    emoji: "🐆",
-    icon: "1f406", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f406", // fallback SVG illustration (if the photo is missing)
     color: "#d98a1f",
     habitat: "Pantanal, Brasile",
     move: "camminato",
     fact: "Il giaguaro è un grande nuotatore: nel Pantanal, la palude più grande del mondo, attraversa fiumi pieni di caimani!",
     wiki: "Jaguar",
-    crop: { focus: "75% 45%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "75% 45%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Macchia", "Onça", "Tigre", "Ambra", "Felix", "Giungla", "Ruggito", "Sole"],
     source: {
       type: "repo",
@@ -670,14 +643,13 @@ export const ANIMALS = [
   {
     id: "cicogna",
     name: "Cicogna bianca",
-    emoji: "🪽",
-    icon: "1f426", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#e84f8a",
     habitat: "Dal Kosovo all'Africa",
     move: "volato",
     fact: "Le cicogne migrano ogni anno dall'Europa all'Africa e ritorno, planando sulle correnti d'aria calda senza quasi sbattere le ali.",
     wiki: "White_stork",
-    crop: { focus: "68% 48%", zoom: 1.5 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Piuma", "Becco", "Nuvola", "Zampalunga", "Bianca", "Volo", "Nido", "Aria"],
     source: {
       type: "repo",
@@ -692,14 +664,13 @@ export const ANIMALS = [
   {
     id: "aquila-reale",
     name: "Aquila reale",
-    emoji: "🦅",
-    icon: "1f985", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
     color: "#a0522d",
     habitat: "Montagne del Nord America",
     move: "volato",
     fact: "L'aquila reale ha una vista 8 volte più potente della nostra: vede un coniglio da più di 3 km!",
     wiki: "Golden_eagle",
-    crop: { focus: "55% 45%", zoom: 1.2 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "55% 45%", zoom: 1.2 }, // photo crop inside the map marker
     names: ["Regina", "Artemide", "Vetta", "Picco", "Falco", "Cielo", "Orione", "Ali"],
     source: {
       type: "repo",
@@ -714,14 +685,13 @@ export const ANIMALS = [
   {
     id: "albatro",
     name: "Albatro delle Galápagos",
-    emoji: "🕊️",
-    icon: "1f54a", // illustrazione Twemoji (CC-BY 4.0) usata sulla mappa
+    icon: "1f54a", // fallback SVG illustration (if the photo is missing)
     color: "#14a3b8",
     habitat: "Isole Galápagos e Perù",
     move: "volato",
     fact: "Gli albatri planano sul mare per ore senza battere le ali, sfruttando il vento delle onde.",
     wiki: "Waved_albatross",
-    crop: { focus: "40% 60%", zoom: 1.6 }, // ritaglio della foto nel segnaposto
+    crop: { focus: "40% 60%", zoom: 1.6 }, // photo crop inside the map marker
     names: ["Darwin", "Brezza", "Planata", "Isola", "Gabbiano", "Spuma", "Marea", "Lido"],
     source: {
       type: "live",

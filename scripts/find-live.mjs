@@ -1,7 +1,7 @@
-// Cerca su Movebank gli studi con posizioni recenti che il tuo account può scaricare.
-// Uso:  npm run find-live              (ultimi 3 giorni)
-//       npm run find-live -- 7         (ultimi 7 giorni)
-// Le credenziali vengono lette da .env (MOVEBANK_USER / MOVEBANK_PASSWORD) e non vengono mai stampate.
+// Searches Movebank for studies with recent positions that your account can download.
+// Usage:  npm run find-live              (last 3 days)
+//         npm run find-live -- 7         (last 7 days)
+// Credentials are read from .env (MOVEBANK_USER / MOVEBANK_PASSWORD) and are never printed.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -15,7 +15,7 @@ for (const line of fs.readFileSync(path.join(ROOT, ".env"), "utf8").split(/\r?\n
   if (m) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
 }
 if (!env.MOVEBANK_USER || !env.MOVEBANK_PASSWORD) {
-  console.error("Mancano MOVEBANK_USER / MOVEBANK_PASSWORD nel file .env");
+  console.error("MOVEBANK_USER / MOVEBANK_PASSWORD are missing from the .env file");
   process.exit(1);
 }
 const days = Number(process.argv[2]) || 3;
@@ -26,14 +26,14 @@ const attrs = [
   "main_location_lat", "main_location_long", "principal_investigator_name",
 ].join(",");
 
-console.log("Chiedo a Movebank l'elenco degli studi (può volerci un minuto)…");
+console.log("Asking Movebank for the list of studies (this may take a minute)…");
 let text;
 try {
   text = await fetchText(`https://www.movebank.org/movebank/service/direct-read?entity_type=study&attributes=${attrs}`, {
     headers: { Authorization: auth },
   });
 } catch (e) {
-  console.error("Errore:", e.message.replace(/\/\/[^@/]+@/, "//")); // non mostrare mai credenziali
+  console.error("Error:", e.message.replace(/\/\/[^@/]+@/, "//")); // never show credentials
   process.exit(1);
 }
 const lines = text.split(/\r?\n/).filter(Boolean);
@@ -47,7 +47,7 @@ const live = rows
   .sort((a, b) => b.last - a.last);
 
 const canDownload = live.filter((r) => r.i_have_download_access === "true");
-console.log(`\nStudi totali: ${rows.length}  ·  con posizioni negli ultimi ${days} giorni: ${live.length}  ·  scaricabili con il tuo account: ${canDownload.length}\n`);
+console.log(`\nTotal studies: ${rows.length}  ·  with positions in the last ${days} days: ${live.length}  ·  downloadable with your account: ${canDownload.length}\n`);
 const out = canDownload.map((r) => ({
   id: r.id,
   name: r.name,
@@ -61,10 +61,10 @@ const out = canDownload.map((r) => ({
 }));
 for (const r of out) console.log(`${r.id.padEnd(11)} ${r.last}  ${r.individuals.padStart(4)} ind  ${r.taxa.slice(0, 40).padEnd(40)}  ${r.name.slice(0, 70)}`);
 fs.mkdirSync(path.join(ROOT, ".cache"), { recursive: true });
-// anche gli studi recenti che vedi ma non puoi scaricare (si può chiedere il permesso al responsabile)
+// also the recent studies you can see but not download (you can ask the principal investigator for permission)
 fs.writeFileSync(
   path.join(ROOT, ".cache", "live-studies-all.json"),
   JSON.stringify(live.map((r) => ({ id: r.id, name: r.name, taxa: r.taxon_ids, individuals: r.number_of_individuals, download: r.i_have_download_access === "true", last: new Date(r.last * 1000).toISOString().slice(0, 10), pi: r.principal_investigator_name })), null, 1),
 );
 fs.writeFileSync(path.join(ROOT, ".cache", "live-studies.json"), JSON.stringify(out, null, 1));
-console.log(`\nElenco completo salvato in .cache/live-studies.json`);
+console.log(`\nFull list saved to .cache/live-studies.json`);

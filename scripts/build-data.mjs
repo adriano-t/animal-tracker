@@ -1,9 +1,9 @@
-// Scarica i dati aperti, li pulisce e li salva in public/data/*.json.
-// Scarica anche le foto degli animali (Wikipedia/Wikimedia Commons) e Leaflet.
+// Downloads the open data, cleans it and saves it to public/data/*.json.
+// Also downloads the animal photos (Wikipedia/Wikimedia Commons) and Leaflet.
 //
-// Uso:  npm run data              (tutto)
-//       npm run data -- lupo zebra  (solo alcuni animali)
-//       npm run data -- --force     (riscarica anche i file già in cache)
+// Usage:  npm run data                (everything)
+//         npm run data -- lupo zebra  (only some animals)
+//         npm run data -- --force     (re-download files that are already cached too)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -31,16 +31,16 @@ const log = (...a) => console.log(...a);
 
 async function download(url, dest) {
   if (!FORCE && fs.existsSync(dest) && fs.statSync(dest).size > 0) return dest;
-  log(`   ⬇  scarico ${url}`);
+  log(`   ⬇  downloading ${url}`);
   const r = await fetch(url, { headers: { "User-Agent": UA } });
-  if (!r.ok) throw new Error(`HTTP ${r.status} per ${url}`);
+  if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
   const tmp = dest + ".part";
   await pipeline(Readable.fromWeb(r.body), fs.createWriteStream(tmp));
   fs.renameSync(tmp, dest);
   return dest;
 }
 
-/** Apre il primo file .csv dentro uno zip come stream (senza librerie esterne). */
+/** Opens the first .csv file inside a zip as a stream (no external libraries). */
 function zipCsvStream(zipPath) {
   const fd = fs.openSync(zipPath, "r");
   const size = fs.fstatSync(fd).size;
@@ -48,7 +48,7 @@ function zipCsvStream(zipPath) {
   const tail = Buffer.alloc(tailLen);
   fs.readSync(fd, tail, 0, tailLen, size - tailLen);
   const eocd = tail.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
-  if (eocd < 0) throw new Error("zip non valido");
+  if (eocd < 0) throw new Error("invalid zip");
   let cdOff = tail.readUInt32LE(eocd + 16);
   const n = tail.readUInt16LE(eocd + 10);
   const cd = Buffer.alloc(size - cdOff);
@@ -71,7 +71,7 @@ function zipCsvStream(zipPath) {
     const raw = fs.createReadStream(zipPath, { start, end: start + compSize - 1 });
     return method === 8 ? raw.pipe(zlib.createInflateRaw()) : raw;
   }
-  throw new Error("nessun CSV nello zip");
+  throw new Error("no CSV in the zip");
 }
 
 async function readRepoCsv(file, src) {
@@ -86,7 +86,7 @@ async function readRepoCsv(file, src) {
       head = parseCsvLine(line.replace(/^﻿/, ""));
       const ix = (n) => head.indexOf(n);
       [iT, iLa, iLo, iId, iTx, iVis] = ["timestamp", "location-lat", "location-long", "individual-local-identifier", "individual-taxon-canonical-name", "visible"].map(ix);
-      if (iT < 0 || iLa < 0 || iLo < 0 || iId < 0) throw new Error("colonne inattese: " + head.join(","));
+      if (iT < 0 || iLa < 0 || iLo < 0 || iId < 0) throw new Error("unexpected columns: " + head.join(","));
       continue;
     }
     if (!line) continue;
@@ -102,14 +102,14 @@ async function readRepoCsv(file, src) {
     arr.push([parseMovebankTime(c[iT]), la, lo]);
     rows++;
   }
-  log(`   ${rows.toLocaleString("it")} posizioni, ${byInd.size} esemplari nel file`);
+  log(`   ${rows.toLocaleString("it")} positions, ${byInd.size} individuals in the file`);
   return byInd;
 }
 
 async function readUsgsKml(src, id) {
   const html = await fetchText(src.index);
   const files = [...new Set([...html.matchAll(/href="[^"]*?([^"/]+\.kml)"/g)].map((m) => m[1]))];
-  log(`   ${files.length} file KML trovati`);
+  log(`   ${files.length} KML files found`);
   const byInd = new Map();
   for (const f of files) {
     const dest = path.join(CACHE, `${id}-${f}`);
@@ -140,8 +140,8 @@ async function photo(a) {
   try {
     const s = JSON.parse(await fetchText(`https://en.wikipedia.org/api/rest_v1/page/summary/${a.wiki}`));
     const thumb = s.thumbnail?.source || s.originalimage?.source;
-    if (!thumb) throw new Error("nessuna immagine");
-    // Wikimedia accetta solo alcune larghezze standard: proviamo 500px, poi la miniatura originale
+    if (!thumb) throw new Error("no image");
+    // Wikimedia only accepts some standard widths: try 500px, then the original thumbnail
     const big = thumb.split("?")[0].replace("//thumb.wikimedia.org/", "//upload.wikimedia.org/").replace(/\/\d+px-/, "/500px-");
     try {
       await download(big, dest);
@@ -149,13 +149,13 @@ async function photo(a) {
       await download(thumb, dest);
     }
     const url = thumb;
-    // nome del file su Commons: ultimo pezzo dell'immagine originale (".../commons/3/37/Nome_file.jpg")
+    // file name on Commons: last segment of the original image (".../commons/3/37/Nome_file.jpg")
     const orig = s.originalimage?.source || url.split("?")[0].replace(/\/[^/]+$/, "").replace("/thumb/", "/");
     const file = decodeURIComponent(orig.split("?")[0].split("/").pop() || "");
     fs.writeFileSync(meta, JSON.stringify({ page: s.content_urls?.desktop?.page, file: file ? `https://commons.wikimedia.org/wiki/File:${file}` : null }));
-    log(`   📷 foto ok`);
+    log(`   📷 photo ok`);
   } catch (e) {
-    log(`   ⚠ foto non scaricata (${e.message}): verrà usata l'emoji`);
+    log(`   ⚠ photo not downloaded (${e.message}): the illustration will be used`);
   }
 }
 
@@ -164,7 +164,7 @@ async function icon(a) {
   try {
     await download(`https://cdn.jsdelivr.net/gh/jdecked/twemoji@latest/assets/svg/${a.icon}.svg`, path.join(ICONS, `${a.id}.svg`));
   } catch (e) {
-    log(`   ⚠ illustrazione non scaricata (${e.message})`);
+    log(`   ⚠ illustration not downloaded (${e.message})`);
   }
 }
 
@@ -183,7 +183,7 @@ async function main() {
   const list = ANIMALS.filter((a) => !only.length || only.includes(a.id));
   const report = [];
   for (const a of list) {
-    log(`\n${a.emoji}  ${a.name}`);
+    log(`\n▸ ${a.name}`);
     await photo(a);
     await icon(a);
     const src = a.source;
@@ -195,20 +195,20 @@ async function main() {
       } else if (src.type === "usgs-kml") {
         byInd = await readUsgsKml(src, a.id);
       } else if (src.type === "live") {
-        // i dati "live" vengono letti dal server in tempo reale: qui salviamo solo una copia di riserva
+        // "live" data is read by the server in real time: here we only save a backup copy
         byInd = await fetchMovebankPublic(src);
       } else continue;
       const individuals = buildTracks(byInd, src, a.names);
       fs.writeFileSync(path.join(OUT, `${a.id}.json`), JSON.stringify({ id: a.id, updated: Date.now(), individuals }));
       const kb = Math.round(fs.statSync(path.join(OUT, `${a.id}.json`)).size / 1024);
-      log(`   ✅ ${individuals.length} esemplari salvati (${kb} KB)`);
-      report.push(`${a.emoji} ${a.name}: ${individuals.length} esemplari`);
+      log(`   ✅ ${individuals.length} individuals saved (${kb} KB)`);
+      report.push(`${a.name}: ${individuals.length} individuals`);
     } catch (e) {
-      log(`   ❌ errore: ${e.message}`);
-      report.push(`${a.emoji} ${a.name}: ERRORE ${e.message}`);
+      log(`   ❌ error: ${e.message}`);
+      report.push(`${a.name}: ERROR ${e.message}`);
     }
   }
-  log("\n— Riepilogo —\n" + report.join("\n"));
+  log("\n— Summary —\n" + report.join("\n"));
 }
 
 main();

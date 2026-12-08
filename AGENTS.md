@@ -1,1 +1,1 @@
-move bank api: https://github.com/movebank/movebank-api-doc/blob/master/movebank-api.md
+Movebank API: https://github.com/movebank/movebank-api-doc/blob/master/movebank-api.md

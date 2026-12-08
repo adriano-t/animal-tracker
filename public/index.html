@@ -36,6 +36,10 @@
     </header>
 
     <main id="main" class="home-main">
+      <h2 class="section-title" id="italy-title" hidden><span class="flag-it" aria-hidden="true"></span> In Italia adesso</h2>
+      <p class="section-sub" id="italy-sub" hidden>Questi animali in questo momento sono in Italia!</p>
+      <ul class="cards" id="cards-italy" aria-labelledby="italy-title"></ul>
+
       <h2 class="section-title" id="live-title" hidden><span class="live-dot" aria-hidden="true"></span> In diretta</h2>
       <p class="section-sub" id="live-sub" hidden>Posizioni aggiornate ogni giorno: guarda dove sono adesso!</p>
       <ul class="cards" id="cards-live" aria-labelledby="live-title"></ul>
@@ -52,12 +56,12 @@
     </footer>
   </section>
 
-  <!-- ============ MAPPA ============ -->
+  <!-- ============ MAP ============ -->
   <section id="tracker" class="view" hidden aria-label="Mappa del viaggio">
     <div id="map" role="application" aria-label="Mappa con il percorso dell'animale"></div>
 
     <div class="topbar">
-      <button class="btn-round" id="btn-back" aria-label="Torna alla scelta degli animali">←</button>
+      <button class="btn-round" id="btn-back" aria-label="Torna alla scelta degli animali"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="topbar-title">
         <img id="t-photo" alt="" width="44" height="44">
         <div>
@@ -88,11 +92,6 @@
         <button class="btn-step" id="btn-prev" aria-label="Giorno precedente">⏮</button>
         <button class="btn-play" id="btn-play" aria-label="Fai partire il viaggio">▶</button>
         <button class="btn-step" id="btn-next" aria-label="Giorno successivo">⏭</button>
-        <div class="speed" role="radiogroup" aria-label="Velocità">
-          <button role="radio" data-speed="1" aria-checked="true" aria-label="Lento" title="Lento">🐢</button>
-          <button role="radio" data-speed="6" aria-checked="false" aria-label="Normale" title="Normale">🐇</button>
-          <button role="radio" data-speed="30" aria-checked="false" aria-label="Velocissimo" title="Velocissimo">🚀</button>
-        </div>
       </div>
       <input type="range" id="timeline" min="0" max="1000" step="1" value="0" aria-label="Linea del tempo: scorri per cambiare giorno">
 

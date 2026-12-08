@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node server.js",
     "data": "node scripts/build-data.mjs",
-    "find-live": "node scripts/find-live.mjs"
+    "find-live": "node scripts/find-live.mjs",
+    "build:php": "node scripts/build-php.mjs"
   },
   "engines": {
     "node": ">=20"

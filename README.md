@@ -1,77 +1,79 @@
 # 🐾 Dove sono gli animali?
 
-App locale (computer, tablet e telefono) per seguire sulla mappa i viaggi di animali selvatici dotati di collare GPS, giorno per giorno, usando **solo dati gratuiti e aperti**. Pensata per essere semplicissima e adatta anche ai bambini.
+A local app (computer, tablet and phone) for following, day by day on a map, the journeys of wild animals wearing GPS collars, using **only free and open data**. Designed to be very simple and suitable for kids too. The app's interface is in Italian.
 
-## Avvio rapido
+## Quick start
 
-Serve solo **Node.js 20+**, senza altre dipendenze.
+All you need is **Node.js 20+**, with no other dependencies.
 
 ```bash
-npm run data     # scarica e prepara dati e foto (solo la prima volta, ~5 min, ~250 MB di cache)
-npm start        # avvia il server
+npm run data     # download and prepare data and photos (first time only, ~5 min, ~250 MB of cache)
+npm start        # start the server
 ```
 
-Poi apri **http://localhost:8080**.
+Then open **http://localhost:8080**.
 
-### Su telefono e tablet
-1. Telefono/tablet e PC sulla **stessa rete Wi-Fi**.
-2. All'avvio il server stampa un indirizzo tipo `http://192.168.1.11:8080`: aprilo nel browser del telefono.
-3. La prima volta Windows chiede di consentire Node.js nel firewall: scegli **Reti private**.
-4. Per avere l'icona sulla home: su iPhone/iPad Safari → Condividi → *Aggiungi alla schermata Home*; su Android Chrome → menu ⋮ → *Aggiungi a schermata Home*.
+### On phones and tablets
+1. Phone/tablet and PC on the **same Wi-Fi network**.
+2. On startup the server prints an address like `http://192.168.1.11:8080`: open it in the phone's browser.
+3. The first time, Windows asks to allow Node.js through the firewall: choose **Private networks**.
+4. To get an icon on the home screen: on iPhone/iPad, Safari → Share → *Add to Home Screen*; on Android, Chrome → ⋮ menu → *Add to Home screen*.
 
-Quando più animali sono quasi nello stesso punto, i segnaposto si aprono a ventaglio così si vedono tutti. Zoomando molto, la mappa Atlante passa da sola alla carta topografica, più dettagliata.
+When several animals are at almost the same spot, the markers fan out so they are all visible. When you zoom in a lot, the Atlante (atlas) map switches by itself to the more detailed topographic map.
 
-Il layout si adatta da solo: su telefono il pannello sta in basso (si apre e chiude con la linguetta), su tablet in verticale diventa una scheda a due colonne, su tablet in orizzontale e computer sta di lato. Funziona anche ruotando lo schermo.
+The layout adapts by itself: on phones the panel sits at the bottom (open and close it with the tab), on portrait tablets it becomes a two-column card, on landscape tablets and computers it sits on the side. It also works when rotating the screen.
 
-## Come si usa
-- Tocca un animale.
-- **Tutti** mostra tutti gli esemplari insieme, oppure toccane uno per seguirlo da solo.
-- Tocca l'animale sulla mappa per vedere la sua **foto** e chi è.
-- ▶ fa partire il viaggio; 🐢 🐇 🚀 cambiano la velocità; ⏮ ⏭ vanno avanti o indietro di un giorno; si può anche trascinare la barra del tempo.
-- 🛰️ cambia la mappa (Satellite, la predefinita → Atlante → Strade); 🎯 fa seguire l'animale con la mappa (all'inizio è spento). La velocità parte da 🐢.
-- Se gli esemplari sono stati seguiti in anni diversi, in modalità *Tutti* diventa una **gara**: partono tutti dal giorno 1.
-- Gli animali **IN DIRETTA** si aggiornano da soli: il server riscarica i dati ogni ora (anche se nessuno ha l'app aperta) e la pagina aperta si rinfresca ogni 10 minuti. Serve che il server sia acceso.
-- Tastiera: `spazio` play/pausa, `←` `→` giorno precedente/successivo, `Esc` torna indietro.
+## How to use it
+- At the top of the home page, **In Italia adesso** (in Italy right now) shows the live individuals that are currently in Italy (it updates by itself). Tap one to open it already selected.
+- Tap an animal.
+- **Tutti** (all) shows all individuals together, or tap one to follow it alone.
+- Tap the animal on the map to see its **photo** and who it is.
+- ▶ starts the journey (one day per second); ⏮ ⏭ go forward or back one day; you can also drag the time bar.
+- 🛰️ changes the map (Satellite, the default → Atlante → Strade (streets)); 🎯 makes the map follow the animal (off at start).
+- If the individuals were tracked in different years, *Tutti* mode becomes a **race**: they all start from day 1.
+- **IN DIRETTA** (live) animals update by themselves: the server re-downloads the data every hour (even if nobody has the app open) and an open page refreshes every 10 minutes. The server needs to be running.
+- Keyboard: `space` play/pause, `←` `→` previous/next day, `Esc` goes back.
 
-## Da dove arrivano i dati (analisi delle fonti)
+## Where the data comes from (source analysis)
 
-| Fonte | Cosa offre | Accesso | Usata per |
+| Source | What it offers | Access | Used for |
 |---|---|---|---|
-| **Movebank – API pubblica JSON** (`movebank.org/movebank/service/public/json`) | Tracce GPS degli studi che il proprietario ha reso pubblici, alcuni **aggiornati ogni giorno** | Gratis, senza account | **In diretta:** 🦅 Avvoltoio collorosso, 🕊️ Gabbiani (Olanda), 🪽 Cicogna (Germania). Archivio: Albatro delle Galápagos |
-| **Movebank Data Repository** (`datarepository.movebank.org`) | ~400 dataset archiviati e citabili, quasi tutti CC0 | Gratis, senza account | 🐢 🐋 🐳 🐧 🐘 🦓 🐺 🐆 🪽 🦅 |
-| **USGS Alaska Science Center** | Posizioni satellitari di orse polari, Mare di Beaufort 1985–2015 (pubblico dominio) | Gratis, senza account | 🐻‍❄️ Orso polare |
-| **Movebank – API con account** (`direct-read`) | Migliaia di studi, molti con dati **live** | Gratis, **serve un account** | **In diretta:** 🦩 Fenicottero rosa, 🪽 Cicogne (Baviera), 🦅 Aquila di mare testabianca, 🪁 Nibbio reale, 🦢 Cigno minore, 🪿 Oca delle nevi, 🦅 Aquila giocoliera, 🐢 Tartaruga gigante delle Galápagos, spatola, mignattaio, chiurlo americano, avvoltoio cappuccino, cornacchia, grillaio, falco pecchiaiolo, gabbiano comune |
-| Wikipedia / Wikimedia Commons | Foto degli animali | Gratis | Foto delle schede e dei fumetti |
-| Twemoji (CC-BY 4.0) | Illustrazioni degli animali | Gratis | Segnaposto sulla mappa |
-| Esri, OpenStreetMap | Mappe di sfondo | Gratis, senza chiave | Mappa |
+| **Movebank – public JSON API** (`movebank.org/movebank/service/public/json`) | GPS tracks from studies the owner has made public, some **updated daily** | Free, no account | **Live:** 🦅 Turkey vulture, 🕊️ Gulls (Netherlands), 🪽 Stork (Germany). Archive: Waved albatross (Galápagos) |
+| **Movebank Data Repository** (`datarepository.movebank.org`) | ~400 archived, citable datasets, almost all CC0 | Free, no account | 🐢 🐋 🐳 🐧 🐘 🦓 🐺 🐆 🪽 🦅 |
+| **USGS Alaska Science Center** | Satellite positions of female polar bears, Beaufort Sea 1985–2015 (public domain) | Free, no account | 🐻‍❄️ Polar bear |
+| **Movebank – API with account** (`direct-read`) | Thousands of studies, many with **live** data | Free, **account required** | **Live:** 🦩 Greater flamingo, 🪽 Storks (Bavaria), 🦅 Bald eagle, 🪁 Red kite, 🦢 Tundra swan, 🪿 Snow goose, 🦅 Bateleur, 🐢 Galápagos giant tortoise, spoonbill, glossy ibis, long-billed curlew, hooded vulture, carrion crow, lesser kestrel, honey buzzard, black-headed gull |
+| Wikipedia / Wikimedia Commons | Animal photos | Free | Photos on the cards and popups |
+| Twemoji (CC-BY 4.0) | Animal illustrations | Free | Map markers |
+| Esri, OpenStreetMap | Base maps | Free, no key | Map |
+| OpenStreetMap Nominatim | Place name from coordinates | Free, no key (max 1 request/s, cached in `.cache/places.json`) | City/country where the animal is |
 
-**Valutate e scartate:**
-- **OCEARCH** (squali, tartarughe in diretta): i dati passano da Mapotic, protetto da Cloudflare. Non è un'API aperta, quindi non è usabile.
-- **Polar Bears International / WWF tracker**: mostrano le orse della Baia di Hudson con aggiornamenti periodici, ma senza dati scaricabili. Le posizioni recenti degli orsi polari non vengono pubblicate apposta, per proteggerli.
-- **EarthRanger**: è la piattaforma dei ranger dei parchi, gratuita ma solo per le organizzazioni di conservazione. Le posizioni (rinoceronti, elefanti…) sono riservate per proteggere gli animali dal bracconaggio.
-- **Animal Telemetry Network (NOAA)**: i dati sono aperti, ma è un archivio senza posizioni recenti.
-- **Dryad**: i download via API richiedono un token (gratuito); i dataset utili erano comunque già coperti da USGS.
-- **CARTO basemaps**: ora richiedono una API key, sostituite da Esri e OpenStreetMap.
-- **GBIF / eBird**: sono avvistamenti, non tracce di singoli individui.
+**Evaluated and rejected:**
+- **OCEARCH** (sharks, live turtles): the data goes through Mapotic, protected by Cloudflare. It is not an open API, so it can't be used.
+- **Polar Bears International / WWF tracker**: they show the Hudson Bay bears with periodic updates, but without downloadable data. Recent polar bear positions are deliberately not published, to protect them.
+- **EarthRanger**: the park rangers' platform, free but only for conservation organizations. Positions (rhinos, elephants…) are restricted to protect the animals from poaching.
+- **Animal Telemetry Network (NOAA)**: the data is open, but it's an archive without recent positions.
+- **Dryad**: API downloads require a (free) token; the useful datasets were already covered by USGS anyway.
+- **CARTO basemaps**: now require an API key; replaced by Esri and OpenStreetMap.
+- **GBIF / eBird**: these are sightings, not tracks of individual animals.
 
-> Movebank accetta **una sola richiesta alla volta** per indirizzo IP: il server mette in coda gli aggiornamenti e, se riceve "troppe richieste" (429), aspetta un minuto e riprova.
+> Movebank accepts **only one request at a time** per IP address: the server queues the refreshes and, if it gets "too many requests" (429), waits a minute and retries.
 
-> Nota onesta: animali **in diretta** con dati aperti senza account ce ne sono pochi. Per questo la maggior parte delle schede sono "Grandi viaggi del passato" veri, registrati in passato, da rivivere giorno per giorno. Con un account Movebank gratuito si possono aggiungere altri studi live.
+> Honest note: there are few **live** animals with open data that need no account. That's why most cards are real "Grandi viaggi del passato" (great journeys of the past), recorded in the past, to relive day by day. With a free Movebank account you can add more live studies.
 
-## Trovare altri animali in diretta
+## Finding more live animals
 
-Con l'account configurato:
+With the account configured:
 
 ```bash
-npm run find-live        # studi con posizioni negli ultimi 3 giorni che puoi scaricare
-npm run find-live -- 7   # ultimi 7 giorni
+npm run find-live        # studies with positions in the last 3 days that you can download
+npm run find-live -- 7   # last 7 days
 ```
 
-Stampa ID, numero di esemplari, specie e data dell'ultima posizione, e salva l'elenco in `.cache/live-studies.json`. Per aggiungerne uno, copia una voce `type: "movebank"` in `animals.config.mjs` e cambia `studyId` (ed eventualmente `taxon` per tenere una sola specie).
+It prints the ID, number of individuals, species and date of the last position, and saves the list to `.cache/live-studies.json`. To add one, copy a `type: "movebank"` entry in `animals.config.mjs` and change `studyId` (and optionally `taxon` to keep a single species).
 
-## Configurazione facoltativa (`.env`)
+## Optional configuration (`.env`)
 
-Copia `.env.example` in `.env`:
+Copy `.env.example` to `.env`:
 
 ```ini
 PORT=8080
@@ -80,12 +82,12 @@ MOVEBANK_USER=il_tuo_utente
 MOVEBANK_PASSWORD=la_tua_password
 ```
 
-### Aggiungere un animale
-In `animals.config.mjs` aggiungi una voce. Ecco un esempio con uno studio Movebank live che richiede l'account:
+### Adding an animal
+Add an entry in `animals.config.mjs`. Here is an example with a live Movebank study that requires the account:
 
 ```js
 {
-  id: "cicogna-live", name: "Cicogna (in diretta)", emoji: "🪽", color: "#e84f8a",
+  id: "cicogna-live", name: "Cicogna (in diretta)", color: "#e84f8a",
   habitat: "Germania → Africa", move: "volato", fact: "…", wiki: "White_stork",
   names: ["Piuma", "Becco"],
   source: { type: "movebank", studyId: 123456, sensorTypeId: 653, days: 90,
@@ -93,18 +95,18 @@ In `animals.config.mjs` aggiungi una voce. Ecco un esempio con uno studio Moveba
 }
 ```
 
-**Foto sulla mappa:** ogni animale ha `crop: { focus: "40% 30%", zoom: 1.4 }`. `focus` è il punto della foto da tenere al centro del segnaposto, misurato in percentuale da sinistra e dall'alto; `zoom` indica quanto ingrandire. Dopo una modifica basta riavviare il server.
+**Photos on the map:** each animal has `crop: { focus: "40% 30%", zoom: 1.4 }`. `focus` is the point of the photo to keep at the center of the marker, measured as a percentage from the left and from the top; `zoom` says how much to enlarge it. After a change, just restart the server.
 
-Per i CSV del Data Repository usa `type: "repo"` con l'URL del file, poi esegui `npm run data -- <id>`.
+For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run data -- <id>`.
 
-## Struttura
+## Structure
 ```
-server.js              server locale (statici + API + aggiornamento dei dati live)
-animals.config.mjs     catalogo animali e fonti
-lib/tracks.mjs         pulizia tracce, lettura Movebank
-scripts/build-data.mjs download e preparazione dati/foto/Leaflet
-public/                app web (HTML/CSS/JS, PWA)
+server.js              local server (static files + API + live data refresh)
+animals.config.mjs     animal catalog and sources
+lib/tracks.mjs         track cleaning, Movebank reading
+scripts/build-data.mjs download and preparation of data/photos/Leaflet
+public/                web app (HTML/CSS/JS, PWA)
 ```
 
-## Licenze dei dati
-Ogni scheda mostra fonte e licenza in *"Da dove vengono i dati?"*. Quasi tutti i dati sono CC0 o di pubblico dominio. Gli elefanti di Etosha sono CC BY-NC 4.0, cioè ok per uso personale e non commerciale.
+## Data licenses
+Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0, i.e. fine for personal, non-commercial use.

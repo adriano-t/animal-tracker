@@ -1,5 +1,5 @@
 /* global L */
-// Dove sono gli animali? — app principale
+// Where are the animals? — main app
 
 const $ = (s) => document.querySelector(s);
 const COLORS = ["#ff5d5d", "#2f9bff", "#2fbf71", "#f7b500", "#a855f7", "#ff8a1f", "#14b8a6", "#ec4899"];
@@ -14,19 +14,31 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 let animals = [];
 const S = {
   animal: null,
-  inds: [],       // esemplari con dati e livelli della mappa
-  sel: -1,        // -1 = tutti
+  inds: [],       // individuals with data and map layers
+  sel: -1,        // -1 = all
   t: 0,
   t0: 0,
   t1: 0,
   playing: false,
-  speed: 1,       // giorni al secondo (parte lenta: 🐢)
-  follow: false,  // la mappa segue l'animale solo se si preme 🎯
+  speed: 1,       // days of travel per second of playback
+  follow: false,  // the map follows the animal only when 🎯 is pressed
   sat: false,
   refreshTimer: null,
 };
 
 // =================== HOME ===================
+// On hosting without background processes (PHP version), browsing is what triggers data refreshes:
+// the page requests a refresh without waiting for it and, if something changed, redraws the home.
+let refreshAsked = 0;
+function askRefresh() {
+  if (Date.now() - refreshAsked < 5 * 60e3) return;
+  refreshAsked = Date.now();
+  fetch("api/refresh", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => { if (j?.updated && !$("#home").hidden) loadHome(); })
+    .catch(() => {});
+}
+
 async function loadHome() {
   try {
     animals = await (await fetch("api/animals")).json();
@@ -35,14 +47,24 @@ async function loadHome() {
     return;
   }
   $("#home-loading").hidden = true;
-  // dal più recente (a sinistra) al meno recente
+  // from most recent (left) to least recent
   const byRecent = [...animals].sort((x, y) => (y.last || 0) - (x.last || 0));
   const live = byRecent.filter((a) => a.live);
   const past = byRecent.filter((a) => !a.live);
   $("#live-title").hidden = $("#live-sub").hidden = !live.length;
   $("#cards-live").innerHTML = live.map(card).join("");
   $("#cards-past").innerHTML = past.map(card).join("");
-  document.querySelectorAll(".card").forEach((b) => b.addEventListener("click", () => (location.hash = "#/" + b.dataset.id)));
+  // in Italy right now: one card per individual (opens the animal with that individual already selected)
+  const italy = live.flatMap((a) => (a.italy || []).map((it) => ({ a, it })));
+  $("#italy-title").hidden = $("#italy-sub").hidden = !italy.length;
+  $("#cards-italy").innerHTML = italy.map(({ a, it }) => card(a, it)).join("");
+  askRefresh();
+  document.querySelectorAll(".card").forEach((b) =>
+    b.addEventListener("click", () => {
+      pendingTag = b.dataset.tag || null;
+      location.hash = "#/" + b.dataset.id;
+    }),
+  );
 }
 
 function years(a) {
@@ -52,32 +74,34 @@ function years(a) {
   return y1 === y2 ? String(y2) : `${y1} – ${y2}`;
 }
 
-function card(a) {
+let pendingTag = null; // individual to select right away (from the "In Italia adesso" cards)
+
+function card(a, it = null) {
   const photo = a.photo
     ? `<div class="card-photo" style="background-image:url('${esc(a.photo)}')"></div>`
     : `<div class="card-photo no-photo"></div>`;
-  return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${a.ready ? "" : "disabled"}
+  return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
       aria-label="${esc(a.name)}, ${esc(a.habitat)}${a.live ? ", in diretta" : ""}">
     ${photo}
     ${a.live ? `<span class="live-badge"><span class="live-dot"></span> LIVE</span>` : ""}
     <div class="card-body">
-      <p class="card-name">${esc(a.name)}</p>
-      <p class="card-habitat">📍 ${esc(a.habitat)}</p>
+      <p class="card-name">${it ? `${esc(it.name)} <span class="card-kind">· ${esc(a.name)}</span>` : esc(a.name)}</p>
+      <p class="card-habitat">📍 ${esc(it ? it.city || "Italia" : a.habitat)}</p>
       ${a.last ? `<p class="card-years">📅 ${years(a)}</p>` : ""}
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button></li>`;
 }
 
-// =================== MAPPA ===================
+// =================== MAP ===================
 let map, layerGroup;
-// Mappe gratuite senza chiave. Il pulsante 🗺️ passa dall'una all'altra.
+// Free maps, no API key. The 🗺️ button switches between them.
 const BASES = [
   {
     label: "Satellite", icon: "🛰️",
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
     opts: { maxZoom: 18, maxNativeZoom: 17, attribution: "Immagini &copy; Esri, Maxar, Earthstar Geographics" },
-    // nomi di città, mari e confini sopra la foto satellitare
+    // names of cities, seas and borders on top of the satellite imagery
     extra: {
       url: "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
       opts: { maxZoom: 18, maxNativeZoom: 16, attribution: "Nomi &copy; Esri" },
@@ -86,8 +110,8 @@ const BASES = [
   {
     label: "Atlante", icon: "🗺️",
     url: "https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}",
-    // National Geographic ha dettagli solo fino al livello 12: più vicino passa da sola alla carta topografica Esri.
-    // maxNativeZoom: oltre quel livello Esri in molte zone (es. Galápagos) non ha immagini, quindi si ingrandiscono le ultime vere
+    // National Geographic only has detail up to level 12: closer in, it switches by itself to the Esri topographic map.
+    // maxNativeZoom: beyond that level Esri has no imagery in many areas (e.g. Galápagos), so the last real tiles get upscaled
     opts: { maxZoom: 12, attribution: "Mappa &copy; Esri, National Geographic, Garmin, HERE, UNEP-WCMC, USGS, NASA" },
     extra: {
       url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}",
@@ -127,19 +151,21 @@ function initMap() {
   map.on("popupopen", onPopupOpen);
   map.setView([30, 0], 2);
   map.on("dragstart", () => setFollow(false));
-  // mentre l'utente zooma (rotellina, pizzico) l'inseguimento si mette in pausa per non "litigare" con lui
+  // while the user zooms (wheel, pinch) following pauses so it doesn't "fight" with them
   map.on("zoomstart", () => (userZooming = true));
   map.on("zoomend", () => {
     userZooming = false;
-    declutter();
+    // new zoom = new pixel distances: redraw (dashes stay still) and re-fan the markers
+    if (S.animal && S.inds?.length && !$("#tracker").hidden) render(false, true);
+    else declutter();
   });
 }
 
-// ritaglio su misura (dal catalogo): centra il muso/corpo e ingrandisce attorno a quel punto
+// custom crop (from the catalog): centers the face/body and zooms around that point
 function cropStyle(a) {
   if (!a.crop) return "";
-  // niente transform (con l'animazione del segnaposto Chrome la disegnerebbe sgranata):
-  // la foto viene ingrandita e spostata in modo che il punto di fuoco resti fermo
+  // no transform (with the marker animation Chrome would render it blurry):
+  // the photo is enlarged and shifted so that the focus point stays put
   const [fx, fy] = String(a.crop.focus || "50% 50%").split(/\s+/).map((v) => parseFloat(v) || 50);
   const z = Math.max(1, +a.crop.zoom || 1);
   return `position:absolute;width:${z * 100}%;height:${z * 100}%;max-width:none;left:${-(z - 1) * fx}%;top:${-(z - 1) * fy}%;object-position:${fx}% ${fy}%`;
@@ -147,7 +173,7 @@ function cropStyle(a) {
 
 function pinIcon(ind, small, inactive) {
   const a = S.animal;
-  // sulla mappa la foto dell'animale (se manca, l'illustrazione)
+  // on the map, the animal's photo (if missing, the illustration)
   const face = a.photo ? `<img src="${esc(a.photo)}" alt="" style="${cropStyle(a)}">` : a.icon ? `<img class="pin-art" src="${esc(a.icon)}" alt="">` : "";
   return L.divIcon({
     className: "",
@@ -162,12 +188,12 @@ async function openAnimal(id) {
   const a = animals.find((x) => x.id === id);
   if (!a) return showHome();
   S.animal = a;
-  S.follow = false; // ogni animale parte senza inseguimento
+  S.follow = false; // each animal starts without following
   $("#home").hidden = true;
   $("#tracker").hidden = false;
   document.title = `${a.name} – Dove sono gli animali?`;
-  // sul telefono il pannello parte chiuso, così la mappa si vede bene
-  const small = innerWidth < 600 && innerHeight > 520; // solo telefono in verticale
+  // on phones the panel starts closed, so the map is clearly visible
+  const small = innerWidth < 600 && innerHeight > 520; // portrait phones only
   $("#sheet").classList.toggle("collapsed", small);
   $("#sheet-handle").setAttribute("aria-expanded", String(!small));
   initMap();
@@ -189,14 +215,15 @@ async function openAnimal(id) {
   stop();
   try {
     const data = await (await fetch(`api/track/${id}`)).json();
-    if (S.animal !== a) return; // nel frattempo l'utente ha cambiato animale
+    if (S.animal !== a) return; // meanwhile the user switched animal
     if (!data.individuals?.length) throw new Error(data.error || "nessun dato");
     setupData(data, true);
-    const at = parseFloat(location.hash.split("@")[1]); // es. #/zebra@0.5 = a metà viaggio
+    const at = parseFloat(location.hash.split("@")[1]); // e.g. #/zebra@0.5 = halfway through the journey
     if (at >= 0 && at <= 1) { S.t = S.t0 + (S.t1 - S.t0) * at; render(); }
   } catch (e) {
     $("#date-big").textContent = "Ops! 😕";
-    $("#date-small").textContent = "Non riesco a caricare i dati: " + e.message;
+    console.warn("Track load failed:", e.message); // technical detail (English) only in the console
+    $("#date-small").textContent = "Non riesco a caricare i dati. Riprova più tardi 🙏";
   }
   clearInterval(S.refreshTimer);
   if (a.live) S.refreshTimer = setInterval(() => refreshLive(a), 10 * 60e3);
@@ -209,7 +236,7 @@ async function refreshLive(a) {
     if (S.animal !== a || !data.individuals?.length) return;
     const atEnd = S.t >= S.t1 - 60;
     setupData(data, false, atEnd);
-  } catch { /* riprova al prossimo giro */ }
+  } catch { /* retry next time */ }
 }
 
 function setupData(data, firstTime, keepAtEnd = true) {
@@ -217,31 +244,48 @@ function setupData(data, firstTime, keepAtEnd = true) {
   const prevTag = S.sel >= 0 ? S.inds[S.sel]?.tag : null;
   layerGroup.clearLayers();
   S.updated = data.updated;
-  // esemplari dal più recente (a sinistra) al meno recente
+  // individuals from most recent (left) to least recent
   const sorted = [...data.individuals].sort((x, y) => y.end - x.end);
   S.inds = sorted.map((d, i) => {
-    const pts = d.points;
+    const pts = smoothPath(d.points);
     const cum = new Float64Array(pts.length);
     for (let k = 1; k < pts.length; k++) cum[k] = cum[k - 1] + km(pts[k - 1][1], pts[k - 1][2], pts[k][1], pts[k][2]);
+    // the km shown stay the real ones (the smoothed path cuts corners and is a bit shorter)
+    let realKm = 0;
+    for (let k = 1; k < d.points.length; k++) realKm += km(d.points[k - 1][1], d.points[k - 1][2], d.points[k][1], d.points[k][2]);
+    const scale = cum[pts.length - 1] > 0 ? realKm / cum[pts.length - 1] : 1;
+    for (let k = 1; k < pts.length; k++) cum[k] *= scale;
     const color = COLORS[i % COLORS.length];
     const ll = pts.map((p) => [p[1], p[2]]);
-    const ghost = L.polyline(ll, { color, weight: 4, opacity: 0.35, dashArray: "2 9", lineCap: "round" });
-    const trail = L.polyline([], { color, weight: 6, opacity: 0.95, lineCap: "round", lineJoin: "round" });
-    const halo = L.polyline([], { color: "#fff", weight: 11, opacity: 0.8, lineCap: "round", lineJoin: "round" });
+    const ghost = L.polyline(ll); // not drawn: only used for the journey's bounds (bbox)
+    // trail in pieces: piece 0 is the most recent (solid), the following ones increasingly faded
+    const fade = (k) => 1 - k / (TRAIL_PIECES - 1); // 1 → 0
+    const trail = Array.from({ length: TRAIL_PIECES }, (_, k) =>
+      // noClip/smoothFactor 0: the line is neither clipped nor simplified, so the dashes stay still
+      L.polyline([], { color, weight: 3.5, opacity: 0.15 + 0.8 * fade(k), dashArray: TRAIL_DASH, lineCap: "round", lineJoin: "round", noClip: true, smoothFactor: 0 }),
+    );
+    const halo = Array.from({ length: TRAIL_PIECES }, (_, k) =>
+      L.polyline([], { color: "#fff", weight: 7, opacity: 0.05 + 0.5 * fade(k), lineCap: "round", lineJoin: "round", noClip: true, smoothFactor: 0 }),
+    );
     const startPin = L.marker(ll[0], { icon: L.divIcon({ className: "", html: '<div class="start-pin">🏁</div>', iconSize: [24, 24], iconAnchor: [4, 22] }), interactive: false, keyboard: false });
     const marker = L.marker(ll[0], { keyboard: false, title: d.name, riseOnHover: true, icon: pinIcon({ ...d, color }, true, false) });
     marker.bindPopup(() => popupHtml(S.inds[i]), { className: "animal-pop", maxWidth: 260, minWidth: 220, autoPanPaddingTopLeft: [20, 90] });
     marker.on("click", () => {
-      if (S.sel === i) return; // il fumetto si apre da solo
-      selectInd(i, { fit: false, keepTime: true }); // ridisegna i livelli (chiude il fumetto)...
-      setTimeout(() => S.inds[i]?.marker.openPopup(), 0); // ...quindi lo riapriamo
+      if (S.sel === i) return; // the popup opens by itself
+      selectInd(i, { fit: false, keepTime: true }); // redraws the layers (closes the popup)...
+      setTimeout(() => S.inds[i]?.marker.openPopup(), 0); // ...so we reopen it
     });
     return { ...d, color, pts, ll, cum, ghost, trail, halo, startPin, marker };
   });
 
   renderChips();
-  // dopo un aggiornamento resta selezionato lo stesso esemplare (anche se l'ordine è cambiato)
-  const sel = firstTime ? (S.inds.length === 1 ? 0 : -1) : S.inds.findIndex((d) => d.tag === prevTag);
+  // after a refresh the same individual stays selected (even if the order changed)
+  let sel = firstTime ? (S.inds.length === 1 ? 0 : -1) : S.inds.findIndex((d) => d.tag === prevTag);
+  if (firstTime && pendingTag) {
+    const k = S.inds.findIndex((d) => d.tag === pendingTag);
+    if (k >= 0) sel = k;
+    pendingTag = null;
+  }
   selectInd(sel, { fit: firstTime, keepTime: !firstTime, toEnd: firstTime ? a.live : keepAtEnd && a.live });
 }
 
@@ -267,9 +311,10 @@ function selectInd(i, opts = {}) {
   const vis = visibleInds();
   layerGroup.clearLayers();
   vis.forEach((d) => {
-    d.ghost.addTo(layerGroup);
-    d.halo.addTo(layerGroup);
-    d.trail.addTo(layerGroup);
+    // the future path is not drawn: you only see where the animal has already been
+    // (d.ghost is kept only to compute the framing of the whole journey)
+    d.halo.forEach((l) => l.addTo(layerGroup));
+    d.trail.forEach((l) => l.addTo(layerGroup));
     d.startPin.addTo(layerGroup);
     d.marker.addTo(layerGroup);
   });
@@ -278,8 +323,8 @@ function selectInd(i, opts = {}) {
   cur?.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
 
   const prevT = S.t;
-  // Modalità "gara": se gli esemplari sono stati seguiti in periodi diversi (es. anni diversi),
-  // li facciamo partire tutti insieme dal giorno 1 invece di usare il calendario.
+  // "Race" mode: if the individuals were tracked in different periods (e.g. different years),
+  // we start them all together from day 1 instead of using the calendar.
   const maxDur = Math.max(...vis.map((d) => d.end - d.start));
   const union = Math.max(...vis.map((d) => d.end)) - Math.min(...vis.map((d) => d.start));
   const wasRel = S.rel;
@@ -298,13 +343,14 @@ function selectInd(i, opts = {}) {
   if (opts.keepTime) S.t = opts.toEnd ? S.t1 : Math.min(Math.max(prevT, S.t0), S.t1);
   else S.t = opts.toEnd || S.animal.live ? S.t1 : S.t0;
 
-  setFollow(S.follow, true); // l'inseguimento lo decide solo il pulsante 🎯 (spento all'inizio)
+  lastPlace = null; // new individual: no stale place name
+  setFollow(S.follow, true); // following is controlled only by the 🎯 button (off at start)
   if (opts.fit !== false && i === -1) fitTo(vis);
   render(true, opts.fit !== false && i !== -1);
   if (opts.fit !== false && i !== -1 && vis[0].pos) focusInd(vis[0]);
 }
 
-// Parte della mappa davvero visibile: esclude la barra in alto e il pannello (in basso o di lato)
+// Part of the map that is actually visible: excludes the top bar and the panel (bottom or side)
 function freeRect() {
   const m = map.getContainer().getBoundingClientRect();
   const r = $("#sheet").getBoundingClientRect();
@@ -312,12 +358,12 @@ function freeRect() {
   const f = { x0: 16, y0: 80, x1: m.width - 16, y1: m.height - 16 };
   if (side) f.x1 = Math.min(f.x1, r.left - m.left - 16);
   else if (r.top < m.bottom) f.y1 = Math.min(f.y1, r.top - m.top - 16);
-  if (f.x1 - f.x0 < 80) f.x1 = m.width - 16; // pannello enorme: usa tutto lo schermo
+  if (f.x1 - f.x0 < 80) f.x1 = m.width - 16; // huge panel: use the whole screen
   if (f.y1 - f.y0 < 80) f.y1 = m.height - 16;
   return f;
 }
 
-// Mette il punto al centro dell'area libera (non al centro dello schermo, che può stare sotto il pannello)
+// Puts the point at the center of the free area (not the center of the screen, which may be under the panel)
 function centerOn(ll, zoom = map.getZoom(), animate = false) {
   const f = freeRect();
   const size = map.getSize();
@@ -326,8 +372,8 @@ function centerOn(ll, zoom = map.getZoom(), animate = false) {
   map.setView(c, zoom, animate ? { animate: true, duration: 0.6 } : { animate: false });
 }
 
-// Inquadra un percorso (bbox) dentro l'area libera, lasciando un piccolo margine
-// (abbastanza da non tagliare segnaposto ed etichetta ai bordi)
+// Fits a path (bbox) inside the free area, leaving a small margin
+// (enough not to cut off markers and labels at the edges)
 const FIT_PAD = 50;
 function fitBoundsFree(b) {
   if (!b.isValid()) return;
@@ -336,12 +382,12 @@ function fitBoundsFree(b) {
   map.fitBounds(b, {
     paddingTopLeft: [f.x0 + FIT_PAD, f.y0 + FIT_PAD],
     paddingBottomRight: [size.x - f.x1 + FIT_PAD, size.y - f.y1 + FIT_PAD],
-    maxZoom: 18, // anche percorsi minuscoli (le tartarughe si spostano di poche centinaia di metri)
+    maxZoom: 18, // even tiny paths (turtles move only a few hundred meters)
     animate: !reduceMotion,
   });
 }
 
-// Toccando il nome di un esemplare: tutto il suo percorso nell'area libera
+// Tapping an individual's name: show its whole path in the free area
 function focusInd(d) {
   fitBoundsFree(d.ghost.getBounds());
 }
@@ -352,10 +398,10 @@ function fitTo(vis) {
   fitBoundsFree(b);
 }
 
-// tempo "reale" di un esemplare (in modalità gara S.t conta i secondi dalla sua partenza)
+// "real" time of an individual (in race mode S.t counts seconds since its start)
 const timeOf = (d, t = S.t) => (S.rel ? d.start + t : t);
 
-// posizione (interpolata) di un esemplare al tempo t
+// (interpolated) position of an individual at time t
 function posAt(d, t) {
   const p = d.pts;
   if (t <= p[0][0]) return { lat: p[0][1], lon: p[0][2], i: 0, km: 0, before: t < p[0][0] };
@@ -372,14 +418,14 @@ function posAt(d, t) {
   return { lat, lon, i: lo, km: d.cum[lo] + (d.cum[hi] - d.cum[lo]) * f };
 }
 
-// Se più animali sono quasi nello stesso punto (es. tartarughe nello stesso prato) i segnaposto
-// si aprono a ventaglio attorno al punto vero, così si vedono tutti. La posizione reale non cambia.
+// If several animals are at almost the same spot (e.g. turtles in the same meadow) the markers
+// fan out around the real point, so they are all visible. The actual position doesn't change.
 function declutter(vis = visibleInds()) {
   if (!map) return;
   const items = vis
     .filter((d) => d.pos && d.marker.getElement())
     .map((d) => ({ d, p: map.latLngToContainerPoint([d.pos.lat, d.pos.lon]), dx: 0, dy: 0 }));
-  const near = items.length > 1 ? 46 : 0; // distanza in pixel sotto cui due segnaposto si coprono
+  const near = items.length > 1 ? 46 : 0; // pixel distance below which two markers overlap
   const done = new Set();
   for (const it of items) {
     if (done.has(it)) continue;
@@ -404,6 +450,86 @@ function declutter(vis = visibleInds()) {
   }
 }
 
+// Smooths the path (Chaikin, 2 passes): softly cuts corners and also interpolates time,
+// so animal, trail and km stay consistent. The first and last point (current position) don't change.
+const SMOOTH_PASSES = 2;
+function smoothPath(points) {
+  let p = points;
+  for (let n = 0; n < SMOOTH_PASSES && p.length > 2; n++) {
+    const out = [p[0]];
+    for (let i = 0; i < p.length - 1; i++) {
+      const a = p[i], b = p[i + 1];
+      const mix = (f) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+      out.push(mix(0.25), mix(0.75));
+    }
+    out.push(p[p.length - 1]);
+    p = out;
+  }
+  return p;
+}
+
+// Fading trail: recently traveled segments are solid, older ones gradually lighter (but still visible)
+const TRAIL_PIECES = 6;
+const TRAIL_DASH = "7 6"; // dash, gap (pixels)
+const DASH_PERIOD = 13;   // sum of the two numbers above
+const TRAIL_FADE = 0.15;  // the fade covers this fraction of the journey (smaller = fades sooner)
+
+// Pixel distance of each point from the start of the journey, at the current zoom: used to
+// restart each piece's dash pattern at the right offset (otherwise the dashes "crawl").
+function pxLengths(d) {
+  const z = map.getZoom();
+  if (d._pxZ === z) return d._px;
+  const px = new Float64Array(d.ll.length);
+  let prev = map.project(d.ll[0], z);
+  for (let i = 1; i < d.ll.length; i++) {
+    const q = map.project(d.ll[i], z);
+    px[i] = px[i - 1] + prev.distanceTo(q);
+    prev = q;
+  }
+  d._pxZ = z;
+  return (d._px = px);
+}
+function drawTrail(d, pos, now) {
+  if (pos.before) {
+    d.trail.forEach((l) => l.setLatLngs([]));
+    d.halo.forEach((l) => l.setLatLngs([]));
+    return;
+  }
+  const window = Math.max(DAY, (S.t1 - S.t0) * TRAIL_FADE); // duration of the "fade"
+  const px = pxLengths(d);
+  const step = window / (TRAIL_PIECES - 1);
+  const p = d.pts;
+  const cur = [pos.lat, pos.lon];
+  // index of the first point with time >= c (binary search between 0 and pos.i+1)
+  const idx = (c) => {
+    let lo = 0, hi = pos.i + 1;
+    while (lo < hi) {
+      const m = (lo + hi) >> 1;
+      if (p[m][0] < c) lo = m + 1; else hi = m;
+    }
+    return lo;
+  };
+  let end = pos.i + 1; // the most recent piece reaches the current position
+  for (let k = 0; k < TRAIL_PIECES; k++) {
+    const start = k === TRAIL_PIECES - 1 ? 0 : Math.max(0, idx(now - (k + 1) * step) - 1);
+    const pts = d.ll.slice(start, end);
+    if (k === 0) pts.push(cur); // pieces touch: each one ends at the first point of the more recent piece
+    const seg = pts.length > 1 ? pts : [];
+    d.trail[k].setLatLngs(seg);
+    const off = (px[start] % DASH_PERIOD).toFixed(1);
+    if (d.trail[k]._dashOff !== off) {
+      d.trail[k].setStyle({ dashOffset: off });
+      d.trail[k]._dashOff = off;
+    }
+    d.halo[k].setLatLngs(seg);
+    end = Math.max(start + 1, 1);
+    if (start === 0) {
+      for (let r = k + 1; r < TRAIL_PIECES; r++) { d.trail[r].setLatLngs([]); d.halo[r].setLatLngs([]); }
+      break;
+    }
+  }
+}
+
 function render(forceIcons = false, skipFollow = false) {
   const t = S.t;
   const vis = visibleInds();
@@ -411,7 +537,7 @@ function render(forceIcons = false, skipFollow = false) {
   let focus = null;
   for (const d of vis) {
     const pos = posAt(d, timeOf(d, t));
-    // grigio = non ancora partito, oppure viaggio finito (per gli animali in diretta resta colorato: è l'ultima posizione nota)
+    // gray = not started yet, or journey over (live animals stay colored: it's the last known position)
     const inactive = small && !!(pos.before || (pos.after && !S.animal.live));
     if (forceIcons || d._small !== small || d._inactive !== inactive) {
       d.marker.setIcon(pinIcon(d, small, inactive));
@@ -419,9 +545,7 @@ function render(forceIcons = false, skipFollow = false) {
       d._inactive = inactive;
     }
     d.marker.setLatLng([pos.lat, pos.lon]);
-    const trailPts = pos.before ? [] : d.ll.slice(0, pos.i + 1).concat([[pos.lat, pos.lon]]);
-    d.trail.setLatLngs(trailPts);
-    d.halo.setLatLngs(trailPts);
+    drawTrail(d, pos, timeOf(d, t));
     d.pos = pos;
     if (!focus) focus = d;
   }
@@ -431,7 +555,7 @@ function render(forceIcons = false, skipFollow = false) {
   updatePanel();
 }
 
-// Inseguimento: un esemplare resta al centro; in "Tutti" si segue il centro del gruppo (non in modalità gara)
+// Following: one individual stays centered; in "Tutti" (all) the group's center is followed (not in race mode)
 function followTarget(vis, focus) {
   let ll;
   if (S.sel !== -1) ll = L.latLng(focus.pos.lat, focus.pos.lon);
@@ -441,12 +565,39 @@ function followTarget(vis, focus) {
     if (!ps.length) return;
     ll = L.latLng(ps.reduce((s, d) => s + d.pos.lat, 0) / ps.length, ps.reduce((s, d) => s + d.pos.lon, 0) / ps.length);
   }
-  if (S.playing) return centerOn(ll); // durante il play: ogni fotogramma, così il movimento è fluido
-  // da fermo (⏮ ⏭, barra del tempo): si sposta solo se l'animale sta per uscire dall'area libera
+  if (S.playing) return centerOn(ll); // during playback: every frame, so the motion is smooth
+  // when paused (⏮ ⏭, time bar): only pans if the animal is about to leave the free area
   const f = freeRect();
   const p = map.latLngToContainerPoint(ll);
-  const mx = 40, my = 40; // solo se sta davvero per uscire dall'area visibile
+  const mx = 40, my = 40; // only if it is really about to leave the visible area
   if (p.x < f.x0 + mx || p.x > f.x1 - mx || p.y < f.y0 + my || p.y > f.y1 - my) centerOn(ll, map.getZoom(), !reduceMotion);
+}
+
+// Name of the place where the animal is (asked to the server, which uses OpenStreetMap). During playback
+// at most one place is requested at a time, and only once the animal has moved a few km.
+const placeCache = new Map();
+let placePending = null, lastPlace = null;
+function placeText(pos) {
+  const key = `${pos.lat.toFixed(1)},${pos.lon.toFixed(1)}`; // ~10 km
+  const hit = placeCache.get(key);
+  if (hit !== undefined) return (lastPlace = hit);
+  if (!placePending) {
+    placePending = key;
+    fetch(`api/place?lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((p) => {
+        let txt = null;
+        if (p?.sea) txt = "🌊 In mare aperto";
+        else if (p?.city || p?.country) txt = "📍 " + [p.city, p.region, p.country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(", ");
+        placeCache.set(key, txt);
+      })
+      .catch(() => placeCache.set(key, null))
+      .finally(() => {
+        placePending = null;
+        if (!S.playing && S.animal) updatePanel(); // when paused, update the text right away
+      });
+  }
+  return lastPlace; // meanwhile keep the previous place
 }
 
 function updatePanel() {
@@ -469,10 +620,13 @@ function updatePanel() {
       small = `📡 Ultima posizione ricevuta · controllato alle ${fmtTime.format(new Date(S.updated || Date.now()))}`;
     }
   }
+  // instead of the small line: where the animal is (city, region, country)
+  if (vis.length === 1 && vis[0].pos && !vis[0].pos.before) small = placeText(vis[0].pos) ?? small;
+  else if (vis.length > 1 && a.live) small = "📍 Tocca un animale per sapere dove si trova";
   $("#date-big").textContent = "📅 " + big;
   $("#date-small").textContent = small;
 
-  // statistiche
+  // stats
   let kmTot = 0, kmDay = 0;
   for (const d of vis) {
     const pos = d.pos || posAt(d, timeOf(d, t));
@@ -485,7 +639,7 @@ function updatePanel() {
   $("#s-days").textContent = fmtNum.format(Math.min(dayN, totDays));
   $("#s-today").textContent = `${kmDay < 10 ? fmtNum1.format(kmDay) : fmtNum.format(kmDay)} km`;
 
-  // linea del tempo
+  // timeline
   const span = S.t1 - S.t0 || 1;
   const v = Math.round(((t - S.t0) / span) * 1000);
   const tl = $("#timeline");
@@ -494,7 +648,7 @@ function updatePanel() {
   tl.setAttribute("aria-valuetext", `${big}, giorno ${dayN}`);
 }
 
-// fumetto che si apre toccando l'animale: foto vera + chi è
+// popup that opens when tapping the animal: real photo + who it is
 function popupHtml(d) {
   const a = S.animal;
   const pos = d.pos || posAt(d, timeOf(d));
@@ -510,7 +664,7 @@ function popupHtml(d) {
     </div></div>`;
 }
 
-// =================== RIPRODUZIONE ===================
+// =================== PLAYBACK ===================
 let rafId = 0, lastTs = 0;
 function play() {
   if (S.t >= S.t1) S.t = S.t0;
@@ -567,7 +721,7 @@ function km(lat1, lon1, lat2, lon2) {
   return 12742 * Math.asin(Math.sqrt(a));
 }
 
-// =================== EVENTI ===================
+// =================== EVENTS ===================
 $("#btn-play").addEventListener("click", () => (S.playing ? stop() : play()));
 $("#btn-prev").addEventListener("click", () => step(-1));
 $("#btn-next").addEventListener("click", () => step(1));
@@ -576,12 +730,6 @@ $("#timeline").addEventListener("input", (e) => {
   S.t = S.t0 + ((S.t1 - S.t0) * +e.target.value) / 1000;
   render();
 });
-document.querySelectorAll(".speed button").forEach((b) =>
-  b.addEventListener("click", () => {
-    S.speed = +b.dataset.speed;
-    document.querySelectorAll(".speed button").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
-  }),
-);
 $("#btn-follow").addEventListener("click", () => setFollow(!S.follow));
 $("#btn-layer").addEventListener("click", () => setBase(baseIdx + 1));
 $("#btn-back").addEventListener("click", () => {
@@ -599,7 +747,7 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowLeft" && !e.target.closest("button")) step(-1);
   else if (e.key === "Escape") $("#btn-back").click();
 });
-// il fumetto con la foto non deve finire sotto il pannello
+// the photo popup must not end up under the panel
 function sheetCover() {
   const r = $("#sheet").getBoundingClientRect();
   const side = r.width < innerWidth * 0.7 && r.left > innerWidth * 0.3;
@@ -610,8 +758,8 @@ function onPopupOpen(e) {
   e.popup._adjustPan?.();
 }
 
-// rotazione del tablet/telefono: ricentra il percorso (solo se cambia l'orientamento,
-// non quando la barra del browser appare/scompare)
+// tablet/phone rotation: re-center the path (only when the orientation changes,
+// not when the browser bar appears/disappears)
 let rotTimer, wasLandscape = innerWidth > innerHeight;
 window.addEventListener("resize", () => {
   clearTimeout(rotTimer);
@@ -625,7 +773,7 @@ window.addEventListener("resize", () => {
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && S.animal?.live) refreshLive(S.animal); });
 
-// =================== NAVIGAZIONE ===================
+// =================== NAVIGATION ===================
 function showHome() {
   stop();
   clearInterval(S.refreshTimer);

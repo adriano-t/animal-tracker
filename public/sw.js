@@ -1,5 +1,5 @@
-// Service worker (attivo su localhost o https): prima prova la rete, se manca usa l'ultima copia salvata.
-// Così l'app e gli ultimi viaggi visti si aprono anche senza connessione.
+// Service worker (active on localhost or https): try the network first, fall back to the last saved copy.
+// This way the app and the most recently viewed journeys open even without a connection.
 const CACHE = "animali-v2";
 const SHELL = ["./", "index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 
