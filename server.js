@@ -24,9 +24,17 @@ if (fs.existsSync(envFile)) {
   }
 }
 const PORT = Number(process.env.PORT) || 8080;
+const HOST = process.env.HOST || "0.0.0.0";
 const LIVE_TTL = (Number(process.env.LIVE_REFRESH_MINUTES) || 60) * 60e3;
 const MB_USER = process.env.MOVEBANK_USER;
 const MB_PASS = process.env.MOVEBANK_PASSWORD;
+const TRUST_PROXY = process.env.TRUST_PROXY === "1";
+const ALLOWED_ORIGINS = new Set(
+  (process.env.ALLOWED_ORIGINS || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+);
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -41,12 +49,49 @@ const MIME = {
   ".ico": "image/x-icon",
 };
 
+// CORS is only enabled for /api/* and only for explicitly allowed origins.
+function corsHeaders(req) {
+  const origin = req.headers.origin;
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return {};
+  return { "Access-Control-Allow-Origin": origin, Vary: "Origin" };
+}
+
 function send(req, res, status, body, type = "application/json; charset=utf-8", extra = {}) {
   const buf = Buffer.isBuffer(body) ? body : Buffer.from(typeof body === "string" ? body : JSON.stringify(body));
   const gz = /gzip/.test(req.headers["accept-encoding"] || "") && /json|javascript|css|html|svg/.test(type) && buf.length > 1024;
-  res.writeHead(status, { "Content-Type": type, ...(gz ? { "Content-Encoding": "gzip" } : {}), ...extra });
+  const cors = req.url.startsWith("/api/") ? corsHeaders(req) : {};
+  res.writeHead(status, { "Content-Type": type, ...(gz ? { "Content-Encoding": "gzip" } : {}), ...cors, ...extra });
   res.end(gz ? zlib.gzipSync(buf) : buf);
 }
+
+// --- Client IP and in-memory rate limiting ------------------------------------------------
+// Behind a reverse proxy the client IP is the first X-Forwarded-For entry (only when trusted).
+function clientIp(req) {
+  if (TRUST_PROXY) {
+    const raw = req.headers["x-forwarded-for"];
+    const first = Array.isArray(raw) ? raw[0] : raw;
+    if (first && first.trim()) return first.split(",")[0].trim();
+  }
+  return req.socket.remoteAddress || "unknown";
+}
+
+const RATE_WINDOW_MS = 60e3;
+const rateWindows = new Map(); // `${bucket}|${ip}` -> { start, count }
+function rateLimited(req, bucket, limit) {
+  const now = Date.now();
+  const id = `${bucket}|${clientIp(req)}`;
+  let win = rateWindows.get(id);
+  if (!win || now - win.start >= RATE_WINDOW_MS) {
+    win = { start: now, count: 0 };
+    rateWindows.set(id, win);
+  }
+  win.count++;
+  return win.count > limit;
+}
+setInterval(() => {
+  const now = Date.now();
+  for (const [id, win] of rateWindows) if (now - win.start >= 2 * RATE_WINDOW_MS) rateWindows.delete(id);
+}, RATE_WINDOW_MS).unref();
 
 function photoMeta(id) {
   try {
@@ -132,6 +177,7 @@ async function liveTrack(a) {
       if (!individuals.length) throw new Error("no data received");
       const buf = Buffer.from(JSON.stringify({ id: a.id, updated: Date.now(), live: true, individuals }));
       fs.writeFileSync(file, buf);
+      scheduleTrackCellsRefresh();
       console.log(`🔄 ${a.name}: updated (${individuals.length} individuals)`);
       return buf;
     } catch (e) {
@@ -147,6 +193,43 @@ async function liveTrack(a) {
   inflight.set(a.id, job);
   return job;
 }
+
+// --- Tracked areas for /api/place ------------------------------------------------------
+// Place names are only useful next to an animal, so keep a Set of rounded 0.5° grid cells
+// covering every known track (live cache + public/data). It is rebuilt after track updates.
+const GRID = 0.5;
+let trackCells = new Set();
+function addTrackCells(cells, file) {
+  try {
+    const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    for (const ind of data.individuals || []) {
+      for (const [, lat, lon] of ind.points || []) {
+        if (!Number.isFinite(lat) || !Number.isFinite(lon)) continue;
+        const lonN = ((((lon + 180) % 360) + 360) % 360) - 180;
+        cells.add(`${Math.round(lat / GRID)},${Math.round(lonN / GRID)}`);
+      }
+    }
+  } catch { /* file missing or being written: ignore it */ }
+}
+function rebuildTrackCells() {
+  const cells = new Set();
+  for (const dir of [LIVE_CACHE, path.join(PUB, "data")]) {
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch { continue; }
+    for (const name of names) if (name.endsWith(".json")) addTrackCells(cells, path.join(dir, name));
+  }
+  trackCells = cells;
+}
+let trackCellsTimer = null;
+function scheduleTrackCellsRefresh() {
+  if (trackCellsTimer) return;
+  trackCellsTimer = setTimeout(() => { trackCellsTimer = null; rebuildTrackCells(); }, 2000);
+  trackCellsTimer.unref();
+}
+function isNearTrack(lat, lon) {
+  return trackCells.has(`${Math.round(lat / GRID)},${Math.round(lon / GRID)}`);
+}
+rebuildTrackCells();
 
 // --- Place name (city) from coordinates: OpenStreetMap's Nominatim, free ---------------
 // Usage policy: at most 1 request per second and cached results. Responses are saved to disk.
@@ -183,11 +266,31 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://x");
     const p = decodeURIComponent(url.pathname);
 
+    if (req.method === "OPTIONS" && p.startsWith("/api/")) {
+      res.writeHead(204, {
+        ...corsHeaders(req),
+        "Access-Control-Allow-Methods": "GET, OPTIONS",
+        "Access-Control-Max-Age": "86400",
+      });
+      return res.end();
+    }
+
+    if (p.startsWith("/api/")) {
+      const isPlace = p === "/api/place";
+      if (rateLimited(req, isPlace ? "place" : "api", isPlace ? 30 : 120)) {
+        return send(req, res, 429, { error: "too many requests" }, undefined, { "Retry-After": "60" });
+      }
+    }
+
     if (p === "/api/place") {
       const lat = Number(url.searchParams.get("lat"));
       let lon = Number(url.searchParams.get("lon"));
       if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90) return send(req, res, 400, { error: "invalid coordinates" });
       lon = ((((lon + 180) % 360) + 360) % 360) - 180; // tracks can go beyond ±180°
+      // Cached places are always fine; new lookups only near known tracks.
+      if (!(`${lat.toFixed(2)},${lon.toFixed(2)}` in places) && !isNearTrack(lat, lon)) {
+        return send(req, res, 403, { error: "outside tracked areas" });
+      }
       try {
         return send(req, res, 200, await placeName(lat, lon), undefined, { "Cache-Control": "max-age=86400" });
       } catch (e) {
@@ -233,7 +336,7 @@ setInterval(refreshAllLive, LIVE_TTL + 5000);
 setInterval(() => catalog(), 5 * 60e3);
 setTimeout(() => catalog(), 30e3);
 
-server.listen(PORT, "0.0.0.0", () => {
+server.listen(PORT, HOST, () => {
   refreshAllLive();
   const ips = Object.values(os.networkInterfaces())
     .flat()
@@ -241,7 +344,9 @@ server.listen(PORT, "0.0.0.0", () => {
     .map((i) => i.address);
   console.log(`\n🐾  Animal Tracker is ready!\n`);
   console.log(`   On this computer:  http://localhost:${PORT}`);
-  for (const ip of ips) console.log(`   On your phone:     http://${ip}:${PORT}   (same Wi-Fi network)`);
-  console.log(MB_USER ? `\n   Movebank account: active (${MB_USER})` : `\n   Movebank account: not configured (optional, see README)`);
+  if (HOST === "0.0.0.0" || HOST === "::") {
+    for (const ip of ips) console.log(`   On your phone:     http://${ip}:${PORT}   (same Wi-Fi network)`);
+  }
+  console.log(MB_USER ? `\n   Movebank account: active` : `\n   Movebank account: not configured (optional, see README)`);
   console.log(`   Live animals refreshed every ${LIVE_TTL / 60e3} minutes.\n`);
 });
