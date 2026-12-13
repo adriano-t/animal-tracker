@@ -103,6 +103,9 @@ function photoMeta(id) {
 
 // "Live" = Movebank study with a window of recent days; the others are journeys saved on disk
 const isLive = (a) => (a.source.type === "live" && !!a.source.days) || a.source.type === "movebank";
+// A live animal silent for a month moves to "Grandi viaggi del passato"; it returns to Live as soon as new positions arrive
+const LIVE_MAX_SILENCE = 30 * 86400; // seconds
+const isActive = (a, span) => isLive(a) && !!span.last && Date.now() / 1000 - span.last < LIVE_MAX_SILENCE;
 
 // First and last date of each animal (to sort by most recent). Re-read only when the file changes.
 const spanCache = new Map();
@@ -147,24 +150,28 @@ function italyNow(a) {
 }
 
 function catalog() {
-  return ANIMALS.filter((a) => a.source.type !== "movebank" || (MB_USER && MB_PASS)).map((a) => ({
+  return ANIMALS.filter((a) => a.source.type !== "movebank" || (MB_USER && MB_PASS)).map((a) => {
+    const span = dateSpan(a);
+    const live = isActive(a, span);
+    return {
     id: a.id,
     name: a.name,
     color: a.color,
     habitat: a.habitat,
     move: a.move,
     fact: a.fact,
-    live: isLive(a),
-    italy: italyNow(a),
+    live,
+    italy: live ? italyNow(a) : [],
     crop: a.crop || null,
     icon: fs.existsSync(path.join(PUB, "icons", `${a.id}.svg`)) ? `icons/${a.id}.svg` : null,
     photo: fs.existsSync(path.join(PUB, "img", `${a.id}.jpg`)) ? `img/${a.id}.jpg` : null,
     photoCredit: photoMeta(a.id),
-    ...dateSpan(a),
+    ...span,
     credit: a.source.credit,
     license: a.source.license,
     ready: isLive(a) || fs.existsSync(path.join(PUB, "data", `${a.id}.json`)),
-  }));
+    };
+  });
 }
 
 const inflight = new Map();
@@ -238,6 +245,12 @@ rebuildTrackCells();
 const PLACES_FILE = path.join(ROOT, ".cache", "places.json");
 let places = {};
 try { places = JSON.parse(fs.readFileSync(PLACES_FILE, "utf8")); } catch { /* first run */ }
+// Old entries (without the Italian-name pass) are looked up again
+const PLACES_V = 2;
+for (const k of Object.keys(places)) if (!places[k].sea && places[k].v !== PLACES_V) delete places[k];
+// Country names always in Italian (from the ISO code), place names cleaned of administrative notes in brackets
+const COUNTRY_IT = new Intl.DisplayNames(["it"], { type: "region" });
+const cleanName = (s) => (s ? s.replace(/\s*\([^)]*\)/g, "").replace(/^(Parroquia|Municipio|Comune di|Provincia di|Province of|County of)\s+/i, "").trim() || null : null);
 let placesDirty = false;
 setInterval(() => {
   if (placesDirty) { fs.writeFileSync(PLACES_FILE, JSON.stringify(places)); placesDirty = false; }
@@ -248,13 +261,21 @@ function placeName(lat, lon) {
   if (key in places) return Promise.resolve(places[key]);
   const job = nominatimQueue.then(async () => {
     if (key in places) return places[key];
-    const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&accept-language=it&lat=${lat}&lon=${lon}`;
+    const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&namedetails=1&accept-language=it&lat=${lat}&lon=${lon}`;
     const r = await fetch(u, { headers: { "User-Agent": "animal-tracker-local/1.0 (personal, non-commercial)" } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     const j = await r.json();
     const a = j.address || {};
-    const city = a.city || a.town || a.village || a.municipality || a.hamlet || a.county || a.state_district || a.state || null;
-    const out = j.error ? { sea: true } : { city, region: city === a.state ? null : a.state || null, country: a.country || null, cc: a.country_code || null };
+    const nd = j.namedetails || {};
+    let city = a.city || a.town || a.village || a.municipality || a.hamlet || a.county || a.state_district || a.state || null;
+    // the found place's own Italian name, when OpenStreetMap has it (e.g. "Monaco di Baviera")
+    if (nd["name:it"] && city && city === (nd.name || j.name)) city = nd["name:it"];
+    city = cleanName(city);
+    const region = cleanName(a.state);
+    const cc = a.country_code || null;
+    let country = a.country || null;
+    try { if (cc) country = COUNTRY_IT.of(cc.toUpperCase()) || country; } catch { /* unknown code */ }
+    const out = j.error ? { sea: true } : { v: PLACES_V, city, region: city === region ? null : region, country, cc };
     places[key] = out;
     placesDirty = true;
     return out;

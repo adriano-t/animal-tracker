@@ -150,8 +150,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: transform .3s ease;
 }
 .sheet.collapsed { transform: translateY(calc(100% - 250px - var(--safe-b))); overflow: hidden; }
-.sheet-handle { display: block; width: 100%; border: 0; background: none; padding: 8px 0 6px; }
-.sheet-handle span { display: block; width: 52px; height: 6px; border-radius: 6px; background: #cfdbe6; margin: 0 auto; }
+/* big grab area: the handle plus the chips row can be dragged up/down */
+.sheet-grip { display: contents; }
+.sheet-handle { display: block; width: 100%; border: 0; background: none; padding: 12px 0 12px; margin-top: -4px; cursor: grab; touch-action: none; }
+.sheet-handle span { display: block; width: 64px; height: 7px; border-radius: 7px; background: #b9c9d8; margin: 0 auto; transition: background .2s, width .2s; }
+.sheet-handle:hover span, .sheet-handle:focus-visible span { background: #8aa3ba; width: 76px; }
+.sheet.collapsed .sheet-handle span { background: #8aa3ba; }
+.who { touch-action: pan-x; } /* vertical drags on the chips move the panel */
 
 @media (min-width: 900px) {
   .sheet {

@@ -163,6 +163,17 @@ function initMap() {
   });
 }
 
+// A Leaflet zoom/pan animation interrupted while the map was hidden (back to the home, switching animal)
+// never receives its "transitionend": the map stays "animating" and stops loading tiles until the next
+// non-animated move (e.g. ▶). Here we close it explicitly and re-measure the container.
+function resetMapView() {
+  map.stop();
+  if (map._animatingZoom) map._onZoomTransitionEnd?.();
+  userZooming = false;
+  map.invalidateSize({ pan: false });
+  map.setView(map.getCenter(), map.getZoom(), { animate: false });
+}
+
 // custom crop (from the catalog): centers the face/body and zooms around that point
 function cropStyle(a) {
   if (!a.crop) return "";
@@ -199,7 +210,7 @@ async function openAnimal(id) {
   $("#sheet").classList.toggle("collapsed", small);
   $("#sheet-handle").setAttribute("aria-expanded", String(!small));
   initMap();
-  map.invalidateSize();
+  resetMapView();
   $("#tracker").style.setProperty("--c", a.color);
   $(".topbar-title").style.setProperty("--c", a.color);
   $("#t-name").textContent = a.name;
@@ -288,7 +299,7 @@ function setupData(data, firstTime, keepAtEnd = true) {
     if (k >= 0) sel = k;
     pendingTag = null;
   }
-  selectInd(sel, { fit: firstTime, keepTime: !firstTime, toEnd: firstTime ? a.live : keepAtEnd && a.live });
+  selectInd(sel, { fit: firstTime, jump: firstTime, keepTime: !firstTime, toEnd: firstTime ? a.live : keepAtEnd && a.live });
 }
 
 function renderChips() {
@@ -347,9 +358,10 @@ function selectInd(i, opts = {}) {
 
   lastPlace = null; // new individual: no stale place name
   setFollow(S.follow, true); // following is controlled only by the 🎯 button (off at start)
-  if (opts.fit !== false && i === -1) fitTo(vis);
+  const anim = opts.jump ? false : undefined;
+  if (opts.fit !== false && i === -1) fitTo(vis, anim);
   render(true, opts.fit !== false && i !== -1);
-  if (opts.fit !== false && i !== -1 && vis[0].pos) focusInd(vis[0]);
+  if (opts.fit !== false && i !== -1 && vis[0].pos) fitBoundsFree(vis[0].ghost.getBounds(), anim);
 }
 
 // Part of the map that is actually visible: excludes the top bar and the panel (bottom or side)
@@ -377,7 +389,7 @@ function centerOn(ll, zoom = map.getZoom(), animate = false) {
 // Fits a path (bbox) inside the free area, leaving a small margin
 // (enough not to cut off markers and labels at the edges)
 const FIT_PAD = 50;
-function fitBoundsFree(b) {
+function fitBoundsFree(b, animate = !reduceMotion) {
   if (!b.isValid()) return;
   const f = freeRect();
   const size = map.getSize();
@@ -385,7 +397,7 @@ function fitBoundsFree(b) {
     paddingTopLeft: [f.x0 + FIT_PAD, f.y0 + FIT_PAD],
     paddingBottomRight: [size.x - f.x1 + FIT_PAD, size.y - f.y1 + FIT_PAD],
     maxZoom: 18, // even tiny paths (turtles move only a few hundred meters)
-    animate: !reduceMotion,
+    animate,
   });
 }
 
@@ -394,10 +406,10 @@ function focusInd(d) {
   fitBoundsFree(d.ghost.getBounds());
 }
 
-function fitTo(vis) {
+function fitTo(vis, animate) {
   const b = L.latLngBounds([]);
   vis.forEach((d) => b.extend(d.ghost.getBounds()));
-  fitBoundsFree(b);
+  fitBoundsFree(b, animate);
 }
 
 // "real" time of an individual (in race mode S.t counts seconds since its start)
@@ -740,9 +752,70 @@ $("#btn-back").addEventListener("click", () => {
   if (history.state?.fromHome) history.back();
   else location.hash = "";
 });
+function setSheet(open) {
+  $("#sheet").classList.toggle("collapsed", !open);
+  $("#sheet-handle").setAttribute("aria-expanded", String(open));
+  setTimeout(() => map?.invalidateSize({ pan: false }), 320);
+}
+let sheetDragged = false;
 $("#sheet-handle").addEventListener("click", () => {
-  const c = $("#sheet").classList.toggle("collapsed");
-  $("#sheet-handle").setAttribute("aria-expanded", String(!c));
+  if (sheetDragged) return (sheetDragged = false);
+  setSheet($("#sheet").classList.contains("collapsed"));
+});
+// Bottom sheet: drag it up/down with the finger (or mouse) from the top strip; a tap still opens/closes it
+(function sheetDrag() {
+  const sheet = $("#sheet");
+  const grip = $("#sheet-grip");
+  let drag = null;
+  const ty = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
+  grip.addEventListener("pointerdown", (e) => {
+    if (getComputedStyle($("#sheet-handle")).display === "none") return; // side panel: nothing to drag
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest(".chip")) return; // taps on the chips stay taps
+    const collapsed = sheet.classList.contains("collapsed");
+    sheet.style.transition = "none";
+    sheet.classList.add("collapsed");
+    const closedY = ty();
+    sheet.classList.toggle("collapsed", collapsed);
+    drag = { id: e.pointerId, y0: e.clientY, from: collapsed ? closedY : 0, closedY, moved: false, last: e.clientY, lastT: e.timeStamp, v: 0 };
+  });
+  sheet.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dy = e.clientY - drag.y0;
+    if (!drag.moved) {
+      if (Math.abs(dy) < 6) return;
+      drag.moved = true;
+      sheet.setPointerCapture(e.pointerId);
+      sheet.classList.remove("collapsed"); // full height while dragging
+    }
+    const y = Math.min(drag.closedY, Math.max(0, drag.from + dy));
+    sheet.style.transform = `translateY(${y}px)`;
+    const dt = e.timeStamp - drag.lastT;
+    if (dt > 0) drag.v = (e.clientY - drag.last) / dt;
+    drag.last = e.clientY;
+    drag.lastT = e.timeStamp;
+    e.preventDefault();
+  });
+  const end = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    sheet.style.transition = "";
+    sheet.style.transform = "";
+    if (!d.moved) { sheet.classList.toggle("collapsed", d.from > 0); return; }
+    sheetDragged = true; // the click that follows (on the handle) is not a tap
+    setTimeout(() => (sheetDragged = false), 50);
+    const y = Math.min(d.closedY, Math.max(0, d.from + (e.clientY - d.y0)));
+    // a quick flick decides, otherwise the nearest position
+    const open = Math.abs(d.v) > 0.4 ? d.v < 0 : y < d.closedY / 2;
+    setSheet(open);
+  };
+  sheet.addEventListener("pointerup", end);
+  sheet.addEventListener("pointercancel", end);
+})();
+// keyboard: arrow up/down on the handle opens/closes the panel
+$("#sheet-handle").addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); setSheet(e.key === "ArrowUp"); }
 });
 document.addEventListener("keydown", (e) => {
   if ($("#tracker").hidden || e.target.closest("input, textarea")) return;
@@ -780,6 +853,7 @@ document.addEventListener("visibilitychange", () => { if (!document.hidden && S.
 // =================== NAVIGATION ===================
 function showHome() {
   stop();
+  if (map) { map.stop(); if (map._animatingZoom) map._onZoomTransitionEnd?.(); }
   clearInterval(S.refreshTimer);
   S.animal = null;
   $("#tracker").hidden = true;
