@@ -765,25 +765,28 @@ $("#sheet-handle").addEventListener("click", () => {
 // Bottom sheet: drag it up/down with the finger (or mouse) from the top strip; a tap still opens/closes it
 (function sheetDrag() {
   const sheet = $("#sheet");
-  const grip = $("#sheet-grip");
   let drag = null;
   const ty = () => new DOMMatrixReadOnly(getComputedStyle(sheet).transform).m42;
-  grip.addEventListener("pointerdown", (e) => {
+  // the whole top strip (handle, chips row, date) grabs the panel; buttons and the timeline do not
+  const grab = (e) => e.target.closest("#sheet-grip, .when") && !e.target.closest(".live-badge, input");
+  sheet.addEventListener("pointerdown", (e) => {
+    if (!grab(e)) return;
     if (getComputedStyle($("#sheet-handle")).display === "none") return; // side panel: nothing to drag
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (e.target.closest(".chip")) return; // taps on the chips stay taps
     const collapsed = sheet.classList.contains("collapsed");
     sheet.style.transition = "none";
     sheet.classList.add("collapsed");
     const closedY = ty();
     sheet.classList.toggle("collapsed", collapsed);
-    drag = { id: e.pointerId, y0: e.clientY, from: collapsed ? closedY : 0, closedY, moved: false, last: e.clientY, lastT: e.timeStamp, v: 0 };
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, from: collapsed ? closedY : 0, closedY, moved: false, last: e.clientY, lastT: e.timeStamp, v: 0 };
   });
   sheet.addEventListener("pointermove", (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const dy = e.clientY - drag.y0;
     if (!drag.moved) {
-      if (Math.abs(dy) < 6) return;
+      const dx = e.clientX - drag.x0;
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+      if (Math.abs(dx) > Math.abs(dy)) { end(e, true); return; } // sideways: it is scrolling the chips
       drag.moved = true;
       sheet.setPointerCapture(e.pointerId);
       sheet.classList.remove("collapsed"); // full height while dragging
@@ -796,15 +799,19 @@ $("#sheet-handle").addEventListener("click", () => {
     drag.lastT = e.timeStamp;
     e.preventDefault();
   });
-  const end = (e) => {
+  // after a real drag, swallow the click that follows (on the handle, a chip or the date)
+  const eatClick = (c) => { c.stopPropagation(); c.preventDefault(); };
+  function end(e) {
     if (!drag || e.pointerId !== drag.id) return;
     const d = drag;
     drag = null;
     sheet.style.transition = "";
     sheet.style.transform = "";
     if (!d.moved) { sheet.classList.toggle("collapsed", d.from > 0); return; }
-    sheetDragged = true; // the click that follows (on the handle) is not a tap
+    sheetDragged = true;
     setTimeout(() => (sheetDragged = false), 50);
+    window.addEventListener("click", eatClick, true);
+    setTimeout(() => window.removeEventListener("click", eatClick, true), 50);
     const y = Math.min(d.closedY, Math.max(0, d.from + (e.clientY - d.y0)));
     // a quick flick decides, otherwise the nearest position
     const open = Math.abs(d.v) > 0.4 ? d.v < 0 : y < d.closedY / 2;

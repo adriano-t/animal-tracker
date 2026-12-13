@@ -127,7 +127,7 @@ function dateSpan(a) {
 
 // Who is in Italy right now: last position of each live individual.
 // A quick first filter with a bounding box around Italy, then confirmed by country name (Nominatim, cached).
-const ITALY_MAX_AGE = 3 * 86400; // seconds
+const ITALY_MAX_AGE = LIVE_MAX_SILENCE; // same rule as the Live section: any live individual whose last fix is in Italy
 const IT_BOX = { s: 35.3, n: 47.2, w: 6.5, e: 18.8 };
 function italyNow(a) {
   if (!isLive(a)) return [];

@@ -157,6 +157,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .sheet-handle:hover span, .sheet-handle:focus-visible span { background: #8aa3ba; width: 76px; }
 .sheet.collapsed .sheet-handle span { background: #8aa3ba; }
 .who { touch-action: pan-x; } /* vertical drags on the chips move the panel */
+.sheet .when { touch-action: none; cursor: grab; }
 
 @media (min-width: 900px) {
   .sheet {
