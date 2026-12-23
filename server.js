@@ -8,7 +8,7 @@ import os from "node:os";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "./animals.config.mjs";
-import { buildTracks, fetchMovebankPublic, fetchMovebankAuth } from "./lib/tracks.mjs";
+import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, UA } from "./lib/tracks.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(ROOT, "public");
@@ -47,6 +47,7 @@ const MIME = {
   ".png": "image/png",
   ".jpg": "image/jpeg",
   ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg",
 };
 
 // CORS is only enabled for /api/* and only for explicitly allowed origins.
@@ -92,6 +93,12 @@ setInterval(() => {
   const now = Date.now();
   for (const [id, win] of rateWindows) if (now - win.start >= 2 * RATE_WINDOW_MS) rateWindows.delete(id);
 }, RATE_WINDOW_MS).unref();
+
+// The version in the URL changes with the file, so browsers don't keep showing a replaced photo (img/ is cached for a week)
+function photoUrl(id) {
+  const f = path.join(PUB, "img", `${id}.jpg`);
+  return fs.existsSync(f) ? `img/${id}.jpg?v=${Math.round(fs.statSync(f).mtimeMs / 1000).toString(36)}` : null;
+}
 
 function photoMeta(id) {
   try {
@@ -143,8 +150,9 @@ function italyNow(a) {
     if (lat < IT_BOX.s || lat > IT_BOX.n || lon < IT_BOX.w || lon > IT_BOX.e) continue;
     const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
     const pl = places[key];
-    if (!pl) { placeName(lat, lon).catch(() => {}); continue; } // will be known on the next pass
-    if (pl.cc === "it" || (!pl.cc && pl.country === "Italia")) out.push({ tag: i.tag, name: i.name, city: pl.city || pl.region || null });
+    if (!pl || staleOffshore(pl)) placeName(lat, lon).catch(() => {}); // will be known on the next pass
+    if (!pl) continue;
+    if (pl.cc === "it" || (!pl.cc && pl.country === "Italia")) out.push({ tag: i.tag, name: i.name, city: pl.city || (pl.near ? null : pl.region) || null, near: pl.near || null, last: t });
   }
   return out;
 }
@@ -164,7 +172,7 @@ function catalog() {
     italy: live ? italyNow(a) : [],
     crop: a.crop || null,
     icon: fs.existsSync(path.join(PUB, "icons", `${a.id}.svg`)) ? `icons/${a.id}.svg` : null,
-    photo: fs.existsSync(path.join(PUB, "img", `${a.id}.jpg`)) ? `img/${a.id}.jpg` : null,
+    photo: photoUrl(a.id),
     photoCredit: photoMeta(a.id),
     ...span,
     credit: a.source.credit,
@@ -174,10 +182,18 @@ function catalog() {
   });
 }
 
-const inflight = new Map();
+// Movebank answers one request at a time, so a refresh may wait minutes for its turn: whoever opens an animal
+// gets the last saved copy right away, while the refresh goes on in the background (the page re-reads it later).
+// Only an animal never downloaded before has to wait.
 async function liveTrack(a) {
   const file = path.join(LIVE_CACHE, `${a.id}.json`);
-  if (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < LIVE_TTL) return fs.readFileSync(file);
+  if (!fs.existsSync(file)) return refreshTrack(a, file);
+  if (Date.now() - fs.statSync(file).mtimeMs >= LIVE_TTL) refreshTrack(a, file).catch(() => {});
+  return fs.readFileSync(file);
+}
+
+const inflight = new Map();
+function refreshTrack(a, file) {
   if (inflight.has(a.id)) return inflight.get(a.id);
   const job = (async () => {
     try {
@@ -255,12 +271,28 @@ let placesDirty = false;
 setInterval(() => {
   if (placesDirty) { fs.writeFileSync(PLACES_FILE, JSON.stringify(places)); placesDirty = false; }
 }, 10000);
+// A few km off the coast (territorial waters) Nominatim only knows the country, with no city: we then ask
+// Photon (OpenStreetMap data, free, no key) for the closest town. `near` = that town, null = none within range.
+const NEAR_KM = 40;
+async function nearestTown(lat, lon) {
+  const r = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lon}&radius=${NEAR_KM}&layer=city&limit=1`, {
+    headers: { "User-Agent": UA },
+    signal: AbortSignal.timeout(10e3),
+  });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const p = (await r.json()).features?.[0]?.properties;
+  return p ? { city: cleanName(p.name), region: cleanName(p.state) } : null;
+}
+// Offshore entry whose nearest town could not be asked yet (older cache, or Photon was down): try again
+const staleOffshore = (pl) => !pl.sea && !pl.city && pl.near === undefined && !(pl.retry > Date.now());
+
 let nominatimQueue = Promise.resolve();
 function placeName(lat, lon) {
   const key = `${lat.toFixed(2)},${lon.toFixed(2)}`; // ~1 km
-  if (key in places) return Promise.resolve(places[key]);
+  const known = () => key in places && !staleOffshore(places[key]);
+  if (known()) return Promise.resolve(places[key]);
   const job = nominatimQueue.then(async () => {
-    if (key in places) return places[key];
+    if (known()) return places[key];
     const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=10&namedetails=1&accept-language=it&lat=${lat}&lon=${lon}`;
     const r = await fetch(u, { headers: { "User-Agent": "animal-tracker-local/1.0 (personal, non-commercial)" } });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -276,6 +308,16 @@ function placeName(lat, lon) {
     let country = a.country || null;
     try { if (cc) country = COUNTRY_IT.of(cc.toUpperCase()) || country; } catch { /* unknown code */ }
     const out = j.error ? { sea: true } : { v: PLACES_V, city, region: city === region ? null : region, country, cc };
+    if (!out.sea && !out.city) {
+      try {
+        const town = await nearestTown(lat, lon);
+        out.near = town?.city || null;
+        out.region ||= town?.region || null;
+      } catch (e) {
+        out.retry = Date.now() + 3600e3; // Photon unreachable: keep the country, ask again in an hour
+        console.warn(`⚠ nearest town: ${e.message}`);
+      }
+    }
     places[key] = out;
     placesDirty = true;
     return out;
@@ -340,8 +382,19 @@ const server = http.createServer(async (req, res) => {
     if (!f.startsWith(PUB)) return send(req, res, 403, "forbidden", "text/plain");
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return send(req, res, 404, "not found", "text/plain");
     const type = MIME[path.extname(f).toLowerCase()] || "application/octet-stream";
-    const cache = /\/(vendor|img|icons)\//.test(f.replaceAll("\\", "/")) ? "public, max-age=604800" : "no-cache";
-    send(req, res, 200, fs.readFileSync(f), type, { "Cache-Control": cache });
+    const cache = /\/(vendor|img|icons|audio)\//.test(f.replaceAll("\\", "/")) ? "public, max-age=604800" : "no-cache";
+    const body = fs.readFileSync(f);
+    // iPhone and iPad only play audio from servers that answer partial requests ("Range: bytes=0-1")
+    const range = type.startsWith("audio/") && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
+    if (range && (range[1] || range[2])) {
+      const from = range[1] ? Number(range[1]) : Math.max(0, body.length - Number(range[2]));
+      const to = range[1] && range[2] ? Math.min(Number(range[2]), body.length - 1) : body.length - 1;
+      if (from > to) return send(req, res, 416, "", type, { "Content-Range": `bytes */${body.length}` });
+      return send(req, res, 206, body.subarray(from, to + 1), type, {
+        "Cache-Control": cache, "Accept-Ranges": "bytes", "Content-Range": `bytes ${from}-${to}/${body.length}`, "Content-Length": to - from + 1,
+      });
+    }
+    send(req, res, 200, body, type, { "Cache-Control": cache, ...(type.startsWith("audio/") ? { "Accept-Ranges": "bytes", "Content-Length": body.length } : {}) });
   } catch (e) {
     console.error(e);
     send(req, res, 500, { error: e.message });

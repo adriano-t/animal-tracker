@@ -1,6 +1,9 @@
 /* global L */
 // Where are the animals? — main app
 
+import { TRIVIA } from "./trivia.js";
+import { SOUNDS } from "./sounds.js";
+
 const $ = (s) => document.querySelector(s);
 const COLORS = ["#ff5d5d", "#2f9bff", "#2fbf71", "#f7b500", "#a855f7", "#ff8a1f", "#14b8a6", "#ec4899"];
 // API base URL (see config.js): "" = same server, on GitHub Pages the Oracle Cloud server
@@ -61,12 +64,24 @@ async function loadHome() {
   $("#italy-title").hidden = $("#italy-sub").hidden = !italy.length;
   $("#cards-italy").innerHTML = italy.map(({ a, it }) => card(a, it)).join("");
   askRefresh();
+  document.querySelectorAll(".card-trivia").forEach((b) => b.addEventListener("click", () => openTrivia(b.dataset.trivia)));
   document.querySelectorAll(".card").forEach((b) =>
     b.addEventListener("click", () => {
       pendingTag = b.dataset.tag || null;
       location.hash = "#/" + b.dataset.id;
     }),
   );
+}
+
+// "Oggi alle 10:33", "Ieri alle 10:33", "21 dicembre alle 10:33" (with the year only when it is not the current one).
+// Calendar days in local time (not 24h windows): yesterday 13:31 must read "Ieri", not "Oggi"
+const fmtDayMonth = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long" });
+const fmtDayMonthShort = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short" });
+function whenText(date, short = false) {
+  const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const ago = Math.round((midnight(new Date()) - midnight(date)) / 86400e3);
+  const day = ago < 1 ? "Oggi" : ago < 2 ? "Ieri" : (short ? fmtDayMonthShort : date.getFullYear() === new Date().getFullYear() ? fmtDayMonth : fmtDate).format(date);
+  return `${day} alle ${fmtTime.format(date)}`;
 }
 
 function years(a) {
@@ -78,9 +93,12 @@ function years(a) {
 
 let pendingTag = null; // individual to select right away (from the "In Italia adesso" cards)
 
+// point of the photo to keep in view (the face) wherever the photo gets cropped
+const photoFocus = (a) => a.crop?.focus || "50% 50%";
+
 function card(a, it = null) {
   const photo = a.photo
-    ? `<div class="card-photo" style="background-image:url('${esc(a.photo)}')"></div>`
+    ? `<div class="card-photo" style="background-image:url('${esc(a.photo)}');background-position:${esc(photoFocus(a))}"></div>`
     : `<div class="card-photo no-photo"></div>`;
   return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
       aria-label="${esc(a.name)}, ${esc(a.habitat)}${a.live ? ", in diretta" : ""}">
@@ -88,11 +106,12 @@ function card(a, it = null) {
     ${a.live ? `<span class="live-badge"><span class="live-dot"></span> LIVE</span>` : ""}
     <div class="card-body">
       <p class="card-name">${it ? `${esc(it.name)} <span class="card-kind">· ${esc(a.name)}</span>` : esc(a.name)}</p>
-      <p class="card-habitat">📍 ${esc(it ? it.city || "Italia" : a.habitat)}</p>
-      ${a.last ? `<p class="card-years">📅 ${years(a)}</p>` : ""}
+      <p class="card-habitat">${it && !it.city && it.near ? "🌊" : "📍"} ${esc(it ? it.city || (it.near ? `In mare, vicino a ${it.near}` : "Italia") : a.habitat)}</p>
+      ${it?.last ? `<p class="card-years">📅 ${whenText(new Date(it.last * 1000))}</p>` : a.last ? `<p class="card-years">📅 ${years(a)}</p>` : ""}
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
-  </button></li>`;
+  </button>
+  ${TRIVIA[a.id] ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
 }
 
 // =================== MAP ===================
@@ -216,6 +235,8 @@ async function openAnimal(id) {
   $("#t-name").textContent = a.name;
   $("#t-habitat").textContent = `📍 ${a.habitat}`;
   $("#t-photo").src = a.photo || "icon.svg";
+  $("#t-photo").style.objectPosition = photoFocus(a);
+  $("#btn-trivia").hidden = !TRIVIA[a.id];
   $("#credit").innerHTML = `${esc(a.credit)}<br>Licenza: ${esc(a.license)}`;
   $("#photo-credit").innerHTML = a.photoCredit?.file
     ? `Foto: <a href="${esc(a.photoCredit.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`
@@ -602,6 +623,7 @@ function placeText(pos) {
       .then((p) => {
         let txt = null;
         if (p?.sea) txt = "🌊 In mare aperto";
+        else if (p?.near) txt = "🌊 Vicino a " + [p.near, p.country].filter(Boolean).join(", ");
         else if (p?.city || p?.country) txt = "📍 " + [p.city, p.region, p.country].filter(Boolean).filter((v, i, arr) => arr.indexOf(v) === i).join(", ");
         placeCache.set(key, txt);
       })
@@ -628,11 +650,8 @@ function updatePanel() {
     big = `Giorno ${fmtNum.format(Math.min(dayN, totDays))} del viaggio`;
     small = "🏁 Gara! Partono tutti insieme (in anni diversi)";
   } else if (a.live) {
-    // calendar days in local time (not 24h windows): yesterday 13:31 must read "Ieri", not "Oggi"
-    const midnight = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const ago = Math.round((midnight(new Date()) - midnight(date)) / 86400e3);
     if (S.t >= S.t1 - 60) {
-      big = ago < 1 ? `Oggi alle ${fmtTime.format(date)}` : ago < 2 ? `Ieri alle ${fmtTime.format(date)}` : big;
+      big = whenText(date, true); // short month, so it stays on one line on phones; the last position always shows its time too, even if it is a few days old
       small = `📡 Ultima posizione ricevuta · controllato alle ${fmtTime.format(new Date(S.updated || Date.now()))}`;
     }
   }
@@ -671,7 +690,7 @@ function popupHtml(d) {
   const from = fmtDate.format(new Date(d.start * 1000));
   const to = fmtDate.format(new Date(d.end * 1000));
   return `<div class="pop" style="--c:${d.color}">
-    ${a.photo ? `<img class="pop-photo" src="${esc(a.photo)}" alt="Foto di ${esc(a.name)}">` : ""}
+    ${a.photo ? `<img class="pop-photo" style="object-position:${esc(photoFocus(a))}" src="${esc(a.photo)}" alt="Foto di ${esc(a.name)}">` : ""}
     <div class="pop-body">
       <p class="pop-name">${esc(d.name)}</p>
       <p class="pop-kind">${esc(a.name)} · collare ${esc(d.tag)}</p>
@@ -679,6 +698,67 @@ function popupHtml(d) {
       <p class="pop-line">🗓️ Seguito dal ${from}<br>al ${to}</p>
     </div></div>`;
 }
+
+// =================== TRIVIA ===================
+// One screen of fun facts per kind of animal (trivia.js). It adds a history entry, so the phone's "back" closes it.
+const triviaDlg = $("#trivia");
+function openTrivia(id) {
+  const t = TRIVIA[id];
+  const a = animals.find((x) => x.id === id);
+  if (!t || !a || triviaDlg.open) return;
+  stop();
+  triviaDlg.style.setProperty("--c", a.color);
+  $("#trivia-title").textContent = t.name || a.name;
+  const img = $("#trivia-photo");
+  img.hidden = !a.photo;
+  if (a.photo) { img.src = a.photo; img.style.objectPosition = photoFocus(a); }
+  $("#trivia-id").innerHTML = t.id.map(([ico, label, val]) => `<div><dt><span aria-hidden="true">${ico}</span> ${esc(label)}</dt><dd>${esc(val)}</dd></div>`).join("");
+  $("#trivia-list").innerHTML = t.facts.map(([ico, title, text]) => `<li><span class="trivia-ico" aria-hidden="true">${ico === "🇮🇹" ? '<span class="flag-it"></span>' : ico}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join("");
+  setupSound(id);
+  history.pushState({ ...history.state, trivia: true }, "");
+  triviaDlg.showModal();
+  triviaDlg.scrollTop = 0;
+}
+// The animal's voice (sounds.js, made by scripts/sounds.mjs). Animals without a free recording have no player.
+const audio = $("#sound-audio");
+function setupSound(id) {
+  const s = SOUNDS[id];
+  $("#sound").hidden = !s;
+  audio.pause();
+  if (!s) return;
+  audio.src = `audio/${s.file}?v=${s.v}`;
+  $("#sound-note").textContent = s.note || "";
+  const by = esc(s.author || "");
+  $("#sound-credit").innerHTML = by ? `Registrazione: ${s.page ? `<a href="${esc(s.page)}" target="_blank" rel="noopener">${by}</a>` : by}${s.license ? ` · ${esc(s.license)}` : ""}, accorciata` : "";
+  soundUi();
+}
+function soundUi() {
+  const on = !audio.paused && !audio.ended;
+  $("#sound-ico").textContent = on ? "⏸" : "▶";
+  $("#sound-label").textContent = on ? "Ferma" : "Ascolta il verso";
+  $("#sound-btn").style.setProperty("--p", `${audio.duration ? (audio.currentTime / audio.duration) * 100 : 0}%`);
+}
+$("#sound-btn").addEventListener("click", () => {
+  if (!audio.paused) return audio.pause();
+  if (audio.ended) audio.currentTime = 0;
+  audio.play().catch((e) => {
+    if (e.name === "AbortError") return; // closed before it started
+    console.warn("Sound failed:", e.message);
+    $("#sound-label").textContent = "Non riesco a farlo sentire 😕";
+  });
+});
+for (const ev of ["play", "pause", "ended", "timeupdate"]) audio.addEventListener(ev, soundUi);
+triviaDlg.addEventListener("close", () => audio.pause());
+
+function closeTrivia() {
+  if (history.state?.trivia) history.back(); // popstate closes the dialog
+  else triviaDlg.close();
+}
+window.addEventListener("popstate", () => { if (triviaDlg.open) triviaDlg.close(); });
+triviaDlg.addEventListener("cancel", (e) => { e.preventDefault(); closeTrivia(); }); // Esc
+triviaDlg.addEventListener("click", (e) => { if (e.target === triviaDlg) closeTrivia(); }); // tap outside
+$("#trivia-close").addEventListener("click", closeTrivia);
+$("#btn-trivia").addEventListener("click", () => S.animal && openTrivia(S.animal.id));
 
 // =================== PLAYBACK ===================
 let rafId = 0, lastTs = 0;
@@ -825,7 +905,7 @@ $("#sheet-handle").addEventListener("keydown", (e) => {
   if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); setSheet(e.key === "ArrowUp"); }
 });
 document.addEventListener("keydown", (e) => {
-  if ($("#tracker").hidden || e.target.closest("input, textarea")) return;
+  if ($("#tracker").hidden || triviaDlg.open || e.target.closest("input, textarea")) return;
   if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); S.playing ? stop() : play(); }
   else if (e.key === "ArrowRight" && !e.target.closest("button")) step(1);
   else if (e.key === "ArrowLeft" && !e.target.closest("button")) step(-1);

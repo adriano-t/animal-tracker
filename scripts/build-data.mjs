@@ -4,6 +4,7 @@
 // Usage:  npm run data                (everything)
 //         npm run data -- lupo zebra  (only some animals)
 //         npm run data -- --force     (re-download files that are already cached too)
+//         npm run data -- --photos --force lupo   (only photo and illustration, tracks untouched)
 
 import fs from "node:fs";
 import path from "node:path";
@@ -25,6 +26,7 @@ for (const d of [CACHE, OUT, IMG, VENDOR, ICONS]) fs.mkdirSync(d, { recursive: t
 
 const args = process.argv.slice(2);
 const FORCE = args.includes("--force");
+const PHOTOS_ONLY = args.includes("--photos");
 const only = args.filter((a) => !a.startsWith("--"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log(...a);
@@ -133,11 +135,22 @@ async function readUsgsKml(src, id) {
   return byInd;
 }
 
+/** Photo chosen by hand on Wikimedia Commons (`photo` field), instead of the one on the Wikipedia page. */
+async function commonsPhoto(a, dest, meta) {
+  const q = new URLSearchParams({ action: "query", format: "json", formatversion: "2", prop: "imageinfo", iiprop: "url", iiurlwidth: "500", titles: `File:${a.photo}` });
+  const info = JSON.parse(await fetchText(`https://commons.wikimedia.org/w/api.php?${q}`)).query?.pages?.[0]?.imageinfo?.[0];
+  if (!info) throw new Error(`"${a.photo}" not found on Commons`);
+  await download(info.thumburl.split("?")[0], dest);
+  fs.writeFileSync(meta, JSON.stringify({ page: `https://en.wikipedia.org/wiki/${a.wiki}`, file: `https://commons.wikimedia.org/wiki/File:${a.photo.replace(/ /g, "_")}` }));
+  log(`   📷 photo ok`);
+}
+
 async function photo(a) {
   const dest = path.join(IMG, `${a.id}.jpg`);
   const meta = path.join(IMG, `${a.id}.json`);
   if (!FORCE && fs.existsSync(dest) && fs.existsSync(meta)) return;
   try {
+    if (a.photo) return await commonsPhoto(a, dest, meta);
     const s = JSON.parse(await fetchText(`https://en.wikipedia.org/api/rest_v1/page/summary/${a.wiki}`));
     const thumb = s.thumbnail?.source || s.originalimage?.source;
     if (!thumb) throw new Error("no image");
@@ -181,14 +194,17 @@ async function vendor() {
 }
 
 async function main() {
-  log("🗺  Leaflet…");
-  await vendor();
+  if (!PHOTOS_ONLY) {
+    log("🗺  Leaflet…");
+    await vendor();
+  }
   const list = ANIMALS.filter((a) => !only.length || only.includes(a.id));
   const report = [];
   for (const a of list) {
     log(`\n▸ ${a.name}`);
     await photo(a);
     await icon(a);
+    if (PHOTOS_ONLY) continue;
     const src = a.source;
     try {
       let byInd;

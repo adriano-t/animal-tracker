@@ -12,7 +12,12 @@
 //  maxSpeed   : km/h above which a point is considered a sensor error
 //  taxon      : filters CSV rows by species (when a file contains more than one)
 //  wiki       : title of the (English) Wikipedia page to take the photo from
+//  photo      : (optional) name of a Wikimedia Commons file to use instead of the photo on the Wikipedia page.
+//               Best in landscape format (about 4:3) with the face well inside the frame: the cards are 4:3
 //  crop       : { focus: "x% y%", zoom } point of the photo to center in the map marker, and zoom level
+//  sound      : (optional) the animal's voice: { file: Wikimedia Commons file, start, dur (seconds), highpass (Hz, cuts wind and rumble),
+//               note (shown under the button), author (only if missing on Commons) }
+//               or, for a recording that is not on Commons, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
 //  icon       : Twemoji illustration code (SVG), used on the map only if the photo is missing
 
 const REPO = "https://datarepository.movebank.org/server/api/core/bitstreams/";
@@ -49,7 +54,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "Ha un fiuto eccezionale: sente l'odore del cibo da chilometri di distanza. Questi avvoltoi sono seguiti IN DIRETTA!",
     wiki: "Turkey_vulture",
-    crop: { focus: "30% 62%", zoom: 1.6 }, // photo crop inside the map marker
+    photo: "20230607 turkey vulture PD26408 1.jpg",
+    crop: { focus: "52% 42%", zoom: 1.4 }, // photo crop inside the map marker
     names: ["Rubino", "Zorro", "Pepe", "Cometa", "Fiamma", "Razzo", "Bruno", "Vento"],
     source: {
       type: "live",
@@ -73,7 +79,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "Questi gabbiani fanno il nido in Olanda e portano un piccolo GPS a energia solare. D'inverno volano a sud, fino in Spagna, Portogallo e Marocco!",
     wiki: "Lesser_black-backed_gull",
-    crop: { focus: "33% 30%", zoom: 1.5 }, // photo crop inside the map marker
+    crop: { focus: "22% 22%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Gaviota sombría (Larus fuscus).wav", highpass: 300 },
     names: ["Spruzzo", "Vela", "Faro", "Ancora", "Gelato", "Porto", "Bussola", "Molo", "Remo", "Boa", "Scia", "Marea"],
     source: {
       type: "live",
@@ -97,6 +104,7 @@ export const ANIMALS = [
     fact: "Queste cicogne vivono in Baviera e d'inverno volano verso sud. Oggi molte si fermano in Spagna invece di arrivare fino in Africa!",
     wiki: "White_stork",
     crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Ciconia ciconia bill-clattering.ogg", start: 8, note: "Non è una voce: sono i becchi che battono!" },
     names: ["Lulù", "Gioia", "Fiocco", "Becco", "Piuma", "Nuvola", "Volo", "Nido", "Aria", "Zampa", "Bianca", "Cielo"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -121,6 +129,7 @@ export const ANIMALS = [
     fact: "Il fenicottero è rosa perché mangia piccoli gamberetti pieni di colore! Dorme in piedi su una zampa sola.",
     wiki: "Greater_flamingo",
     crop: { focus: "55% 45%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Phoenicopterus roseus - Greater Flamingo XC432217.mp3", start: 1 },
     names: ["Rosa", "Confetto", "Fragola", "Zucchero", "Petalo", "Lampone", "Corallo", "Ciliegia", "Pesca", "Fucsia", "Gomma", "Tulipano"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -145,6 +154,7 @@ export const ANIMALS = [
     fact: "È il simbolo degli Stati Uniti. Pesca i salmoni afferrandoli al volo con i suoi artigli fortissimi!",
     wiki: "Bald_eagle",
     crop: { focus: "45% 40%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { local: "aquila-calva.mp3", start: 6.9, highpass: 500, author: "YouTube, «Call of a Bald Eagle»", note: "Eccola senza doppiaggio: è proprio la sua voce!" }, // TODO: add channel, license and page (video link)
     names: ["Artiglio", "Capitano", "Salmone", "Vetta", "Fulmine", "Nuvola"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -169,6 +179,7 @@ export const ANIMALS = [
     fact: "Il nibbio reale ha la coda a forma di forbice e plana nel cielo come un aquilone, quasi senza muovere le ali.",
     wiki: "Red_kite",
     crop: { focus: "50% 55%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { file: "Milvus milvus - Red Kite XC518958.mp3", start: 16, dur: 13, highpass: 700 },
     names: ["Aquilone", "Forbice", "Ruggine", "Brezza", "Vortice", "Picco", "Planata", "Girandola"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -192,7 +203,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "D'estate vive nella tundra dell'Artico e d'inverno vola per migliaia di chilometri verso laghi più caldi.",
     wiki: "Tundra_swan",
-    crop: { focus: "28% 35%", zoom: 1.4 }, // photo crop inside the map marker
+    crop: { focus: "16% 28%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { local: "cigno.mp3", dur: 32, author: "YouTube" }, // TODO: add channel, license and page (video link)
     names: ["Neve", "Piuma", "Lago", "Perla", "Seta"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -217,6 +229,7 @@ export const ANIMALS = [
     fact: "Le oche delle nevi viaggiano in stormi enormi a forma di V: a turno, una fa da capofila e le altre si riposano!",
     wiki: "Snow_goose",
     crop: { focus: "60% 30%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { file: "Chen caerulescens Lue0063 01.wav", start: 9.2, highpass: 250 },
     names: ["Fiocco", "Ghiaccio", "Bufera", "Cristallo", "Inverno", "Slitta", "Pupazzo", "Brina", "Gelo", "Valanga"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -263,7 +276,7 @@ export const ANIMALS = [
     move: "camminato",
     fact: "Le tartarughe giganti possono vivere più di 100 anni e pesare quanto un pianoforte! Camminano piano piano su e giù per il vulcano, seguendo l'erba più buona.",
     wiki: "Galápagos_tortoise",
-    crop: { focus: "55% 50%", zoom: 1.3 }, // photo crop inside the map marker
+    crop: { focus: "88% 45%", zoom: 1.5 }, // photo crop inside the map marker
     names: [],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -288,6 +301,7 @@ export const ANIMALS = [
     fact: "La spatola ha il becco piatto come un cucchiaio! Lo muove a destra e sinistra nell'acqua bassa per pescare pesciolini e gamberetti.",
     wiki: "Eurasian_spoonbill",
     crop: { focus: "42% 40%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Platalea leucorodia - Eurasian Spoonbill XC432229.mp3", start: 6, highpass: 300 },
     names: ["Cucchiaio", "Paletta", "Neve", "Spruzzo", "Laguna", "Piuma", "Ondina", "Remo", "Fango", "Riva"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -312,6 +326,7 @@ export const ANIMALS = [
     fact: "Il mignattaio sembra nero, ma al sole le sue piume brillano di verde e viola come un arcobaleno di metallo!",
     wiki: "Glossy_ibis",
     crop: { focus: "50% 38%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { local: "mignattaio.mp3", author: "YouTube, «Glossy ibis call»" }, // TODO: add channel, license and page (video link)
     names: ["Riflesso", "Bronzo", "Falce", "Smeraldo", "Ombra", "Lucciola", "Viola", "Ricciolo", "Ramato", "Notte"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -335,7 +350,7 @@ export const ANIMALS = [
     move: "volato",
     fact: "Il chiurlo americano ha un becco lunghissimo e curvo: lo infila nel fango come una cannuccia per trovare vermi e granchietti.",
     wiki: "Long-billed_curlew",
-    crop: { focus: "50% 38%", zoom: 1.8 }, // photo crop inside the map marker
+    crop: { focus: "60% 18%", zoom: 1.8 }, // photo crop inside the map marker
     names: ["Cannuccia", "Sabbia", "Ricurvo", "Becco", "Duna", "Fango"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -359,7 +374,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "L'avvoltoio cappuccino è lo spazzino della savana: tiene pulita la natura e, quando si emoziona, la sua faccia diventa rossa!",
     wiki: "Hooded_vulture",
-    crop: { focus: "40% 25%", zoom: 1.5 }, // photo crop inside the map marker
+    photo: "Hooded Vulture.JPG",
+    crop: { focus: "47% 32%", zoom: 2.2 }, // photo crop inside the map marker
     names: ["Cappuccio", "Savana", "Spazzino", "Polvere", "Baobab", "Sole"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -384,6 +400,7 @@ export const ANIMALS = [
     fact: "Le cornacchie sono tra gli uccelli più intelligenti del mondo: sanno usare gli attrezzi e si ricordano la faccia delle persone!",
     wiki: "Carrion_crow",
     crop: { focus: "45% 50%", zoom: 1.3 }, // photo crop inside the map marker
+    sound: { file: "Corvus corone - Carrion Crow XC459813.mp3" },
     names: ["Carbone", "Furbetta", "Notte", "Inchiostro", "Pepe", "Liquirizia", "Ombretta", "Moka"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -407,7 +424,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "Il grillaio è un piccolo falco che mangia soprattutto grilli e cavallette. D'inverno vola fino in Africa!",
     wiki: "Lesser_kestrel",
-    crop: { focus: "63% 55%", zoom: 2.0 }, // photo crop inside the map marker
+    crop: { focus: "54% 38%", zoom: 2.0 }, // photo crop inside the map marker
+    sound: { file: "Falco naumanni.ogg" },
     names: ["Grillo", "Cavalletta", "Scintilla", "Zefiro"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -431,7 +449,9 @@ export const ANIMALS = [
     move: "volato",
     fact: "Il falco pecchiaiolo scava nei nidi delle vespe per mangiarne le larve. Le sue piume sul muso sono dure come una corazza contro le punture!",
     wiki: "European_honey_buzzard",
-    crop: { focus: "50% 35%", zoom: 1.5 }, // photo crop inside the map marker
+    photo: "Honey Buzzard Portrait.jpg",
+    crop: { focus: "42% 40%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { file: "Pernis apivorus - European Honey Buzzard XC580934.mp3" },
     names: ["Miele", "Vespa", "Favo", "Ronzio"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -455,7 +475,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "In estate il gabbiano comune ha la testa color cioccolato, ma d'inverno diventa bianca con solo una macchiolina dietro l'occhio.",
     wiki: "Black-headed_gull",
-    crop: { focus: "48% 42%", zoom: 1.5 }, // photo crop inside the map marker
+    crop: { focus: "32% 20%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Chroicocephalus ridibundus - Black-headed Gull XC143894.mp3", highpass: 400, note: "Senti la risata?" },
     names: ["Cioccolato", "Onda", "Schiuma", "Vela", "Spruzzo", "Gelato"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -467,6 +488,155 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 278258431 \"Black-headed gull - Chroicocephalus ridibundus - PP382\"",
+      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+    },
+  },
+  {
+    id: "grifone",
+    name: "Grifone",
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
+    color: "#92400e",
+    habitat: "Montagne del nord della Spagna",
+    move: "volato",
+    fact: "Il grifone plana per ore sopra le montagne quasi senza battere le ali: è uno degli uccelli più grandi d'Europa!",
+    wiki: "Griffon_vulture",
+    crop: { focus: "72% 45%", zoom: 1.4 }, // photo crop inside the map marker
+    names: ["Nuvola", "Vetta", "Vento", "Roccia"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 186178781,
+      sensorTypeId: 653, // GPS
+      taxon: "Gyps fulvus",
+      days: 30,
+      maxInd: 6,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 186178781 \"Raptors NABU Moessingen public\"",
+      license: "CC BY (licenza dello studio accettata tramite l'account)",
+    },
+  },
+  {
+    id: "poiana",
+    name: "Poiana",
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
+    color: "#78350f",
+    habitat: "Austria e Ungheria",
+    move: "volato",
+    fact: "La poiana sta spesso ferma su un palo o un ramo ad aspettare che passi un topolino. Il suo verso sembra un miagolio!",
+    wiki: "Common_buzzard",
+    photo: "Buteo buteo 1 (Lukasz Lukasik).jpg",
+    crop: { focus: "50% 32%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { file: "Buteo buteo - Common Buzzard XC538277.mp3", note: "Sembra un gatto, vero?" },
+    names: ["Miagolio", "Palo", "Bosco", "Ruga"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 7634109701,
+      sensorTypeId: 653, // GPS
+      taxon: "Buteo buteo",
+      days: 30,
+      maxInd: 4,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 7634109701 \"Buteo SumasgutnerLab Austria 2025\"",
+      license: "CC BY-NC (licenza dello studio accettata tramite l'account)",
+    },
+  },
+  {
+    id: "poiana-codarossa",
+    name: "Poiana codarossa",
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
+    color: "#b45309",
+    habitat: "Saint Louis, USA",
+    move: "volato",
+    fact: "Il suo grido è così bello che nei film lo usano per far parlare le aquile!",
+    wiki: "Red-tailed_hawk",
+    crop: { focus: "60% 35%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { file: "Buteo jamaicensis - Red-tailed Hawk XC71575.mp3", note: "Riconosci il grido dei film?" },
+    names: ["Hollywood", "Ruggine", "Attore", "Fulva", "Stella", "Regista"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 1605024900,
+      sensorTypeId: 653, // GPS
+      taxon: "Buteo jamaicensis",
+      days: 30,
+      maxInd: 6,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 1605024900 \"Forest Park Living Lab\"",
+      license: "CC0 (licenza dello studio accettata tramite l'account)",
+    },
+  },
+  {
+    id: "poiana-grigia",
+    name: "Poiana grigia",
+    icon: "1f985", // fallback SVG illustration (if the photo is missing)
+    color: "#64748b",
+    habitat: "Confine tra Texas e Messico",
+    move: "volato",
+    fact: "La poiana grigia è specializzata in lucertole: le sorprende sui rami tuffandosi tra gli alberi.",
+    wiki: "Gray_hawk",
+    photo: "Buteo plagiatus Tamaulipas.jpg",
+    crop: { focus: "45% 32%", zoom: 1.8 }, // photo crop inside the map marker
+    names: ["Cenere", "Argento", "Nebbia", "Lucertola", "Texas", "Mezquite", "Fumo", "Perla"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 1233933180,
+      sensorTypeId: 653, // GPS
+      taxon: "Buteo plagiatus",
+      days: 30,
+      maxInd: 8,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 1233933180 \"Multi-Scale Spatial and Movement Ecology of Gray Hawks in a Fragmented Subtropical Landscape\"",
+      license: "CC0 (licenza dello studio accettata tramite l'account)",
+    },
+  },
+  {
+    id: "gabbiano-corallino",
+    name: "Gabbiano corallino",
+    icon: "1f54a", // fallback SVG illustration (if the photo is missing)
+    color: "#dc2626",
+    habitat: "Coste della Spagna",
+    move: "volato",
+    fact: "Ha il becco e le zampe rosso corallo, e in primavera un cappuccio nero come la notte.",
+    wiki: "Mediterranean_gull",
+    crop: { focus: "72% 45%", zoom: 1.8 }, // photo crop inside the map marker
+    names: ["Corallo", "Rubino", "Scoglio", "Conchiglia"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 1552820885,
+      sensorTypeId: 653, // GPS
+      taxon: "Ichthyaetus melanocephalus",
+      days: 30,
+      maxInd: 6,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
+      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+    },
+  },
+  {
+    id: "sterna",
+    name: "Sterna zampenere",
+    icon: "1f54a", // fallback SVG illustration (if the photo is missing)
+    color: "#475569",
+    habitat: "Dalla Francia al Senegal",
+    move: "volato",
+    fact: "Vola leggera come una rondine e acchiappa gli insetti in volo. D'inverno va fino in Africa!",
+    wiki: "Gull-billed_tern",
+    crop: { focus: "52% 25%", zoom: 1.7 }, // photo crop inside the map marker
+    sound: { file: "Gelochelidon nilotica - Gull-billed Tern XC431990.mp3" },
+    names: ["Rondine", "Sahel", "Saetta", "Zefiro"],
+    source: {
+      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
+      studyId: 1552820885,
+      sensorTypeId: 653, // GPS
+      taxon: "Gelochelidon nilotica",
+      days: 60,
+      maxInd: 4,
+      gapHours: 3,
+      maxSpeed: 120,
+      credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
       license: "Dati Movebank visibili con account (uso personale, non commerciale)",
     },
   },
@@ -501,6 +671,7 @@ export const ANIMALS = [
     fact: "È l'animale più grande mai esistito: lunga come 3 autobus e con un cuore grande come un'automobilina!",
     wiki: "Blue_whale",
     crop: { focus: "50% 45%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { file: "Blue whale atlantic1.ogg", author: "NOAA", note: "Accelerato: dal vivo è troppo grave per le nostre orecchie." },
     names: ["Oceano", "Gigante", "Blu", "Abisso", "Tempesta", "Mare", "Azzurra", "Nettuno"],
     source: {
       type: "repo",
@@ -523,6 +694,7 @@ export const ANIMALS = [
     fact: "Le megattere cantano canzoni lunghissime sott'acqua e d'estate nuotano fino all'Antartide per mangiare krill.",
     wiki: "Humpback_whale",
     crop: { focus: "55% 35%", zoom: 1.3 }, // photo crop inside the map marker
+    sound: { file: "Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s002.oga", note: "Un pezzo della canzone cantata nel 2009 vicino all'Australia." },
     names: ["Melodia", "Salto", "Canto", "Spruzzo", "Coda", "Krill", "Eco", "Bolla"],
     source: {
       type: "repo",
@@ -543,7 +715,8 @@ export const ANIMALS = [
     move: "nuotato",
     fact: "Questi sono pinguini giovani al loro primo grande viaggio in mare aperto, lontano dalla colonia dove sono nati.",
     wiki: "Emperor_penguin",
-    crop: { focus: "50% 55%", zoom: 1.3 }, // photo crop inside the map marker
+    photo: "Aptenodytes forsteri -Snow Hill Island, Antarctica -juvenile-8c.jpg",
+    crop: { focus: "42% 40%", zoom: 1.7 }, // photo crop inside the map marker
     names: ["Pingu", "Frac", "Ghiaccio", "Tuffo", "Polo", "Fiocco", "Brina", "Iceberg"],
     source: {
       type: "repo",
@@ -565,6 +738,7 @@ export const ANIMALS = [
     fact: "Gli elefanti ricordano dove trovare l'acqua anche dopo molti anni, e fanno avanti e indietro tra le pozze.",
     wiki: "African_bush_elephant",
     crop: { focus: "35% 50%", zoom: 1.3 }, // photo crop inside the map marker
+    sound: { local: "elefante.mp3", author: "YouTube, «Elephant trumpet»", note: "È il barrito: fa la tromba con la proboscide!" }, // TODO: add channel, license and page (video link)
     names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Nala"],
     source: {
       type: "repo",
@@ -608,6 +782,7 @@ export const ANIMALS = [
     fact: "I lupi vivono in branco, come una grande famiglia, e possono percorrere anche 50 km in un giorno.",
     wiki: "Wolf",
     crop: { focus: "62% 40%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { file: "Wolf howls.ogg", author: "U.S. Fish and Wildlife Service" },
     names: ["Akela", "Fang", "Ombra", "Luna", "Grigio", "Artiglio", "Balto", "Stella"],
     source: {
       type: "repo",
@@ -629,6 +804,7 @@ export const ANIMALS = [
     fact: "Il giaguaro è un grande nuotatore: nel Pantanal, la palude più grande del mondo, attraversa fiumi pieni di caimani!",
     wiki: "Jaguar",
     crop: { focus: "75% 45%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Jaguar saw.flac", note: "Sembra una sega nel legno!" },
     names: ["Macchia", "Onça", "Tigre", "Ambra", "Felix", "Giungla", "Ruggito", "Sole"],
     source: {
       type: "repo",
@@ -650,6 +826,7 @@ export const ANIMALS = [
     fact: "Le cicogne migrano ogni anno dall'Europa all'Africa e ritorno, planando sulle correnti d'aria calda senza quasi sbattere le ali.",
     wiki: "White_stork",
     crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { file: "Ciconia ciconia bill-clattering.ogg", start: 8, note: "Non è una voce: sono i becchi che battono!" },
     names: ["Piuma", "Becco", "Nuvola", "Zampalunga", "Bianca", "Volo", "Nido", "Aria"],
     source: {
       type: "repo",
@@ -671,6 +848,7 @@ export const ANIMALS = [
     fact: "L'aquila reale ha una vista 8 volte più potente della nostra: vede un coniglio da più di 3 km!",
     wiki: "Golden_eagle",
     crop: { focus: "55% 45%", zoom: 1.2 }, // photo crop inside the map marker
+    sound: { file: "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg", author: "Lawrence Shove, The British Library" },
     names: ["Regina", "Artemide", "Vetta", "Picco", "Falco", "Cielo", "Orione", "Ali"],
     source: {
       type: "repo",
@@ -691,7 +869,8 @@ export const ANIMALS = [
     move: "volato",
     fact: "Gli albatri planano sul mare per ore senza battere le ali, sfruttando il vento delle onde.",
     wiki: "Waved_albatross",
-    crop: { focus: "40% 60%", zoom: 1.6 }, // photo crop inside the map marker
+    photo: "Phoebastria irrorata -Waved Albatross adult and chick.jpg",
+    crop: { focus: "27% 50%", zoom: 1.5 }, // photo crop inside the map marker
     names: ["Darwin", "Brezza", "Planata", "Isola", "Gabby", "Spuma", "Marea", "Lido"],
     source: {
       type: "live",

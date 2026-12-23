@@ -1,8 +1,8 @@
 // Service worker (active on localhost or https): try the network first, fall back to the last saved copy.
 // This way the app and the most recently viewed journeys open even without a connection.
 importScripts("config.js"); // sets self.API_BASE
-const CACHE = "animali-v3";
-const SHELL = ["./", "index.html", "style.css", "app.js", "config.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const CACHE = "animali-v4";
+const SHELL = ["./", "index.html", "style.css", "app.js", "trivia.js", "sounds.js", "config.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) =>
@@ -16,7 +16,8 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     fetch(e.request)
       .then((r) => {
-        if (r.ok) { const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+        if (r.status === 200) { // not 206: pieces of audio can't be cached
+          const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
         return r;
       })
       .catch(() => caches.match(e.request)),

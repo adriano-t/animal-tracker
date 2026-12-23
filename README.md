@@ -26,12 +26,13 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 ## How to use it
 - At the top of the home page, **In Italia adesso** (in Italy right now) shows the live individuals that are currently in Italy (it updates by itself). Tap one to open it already selected.
 - Tap an animal.
+- 💡 **Curiosità** (fun facts), on every card and on the map: an identity card and six short stories about that kind of animal, plus its **voice** when a free recording exists.
 - **Tutti** (all) shows all individuals together, or tap one to follow it alone.
 - Tap the animal on the map to see its **photo** and who it is.
 - ▶ starts the journey (one day per second); ⏮ ⏭ go forward or back one day; you can also drag the time bar.
 - 🛰️ changes the map (Satellite, the default → Atlante → Strade (streets)); 🎯 makes the map follow the animal (off at start).
 - If the individuals were tracked in different years, *Tutti* mode becomes a **race**: they all start from day 1.
-- **IN DIRETTA** (live) animals update by themselves: the server re-downloads the data every hour (even if nobody has the app open) and an open page refreshes every 10 minutes. The server needs to be running.
+- **IN DIRETTA** (live) animals update by themselves: the server re-downloads the data every hour (even if nobody has the app open) and an open page refreshes every 10 minutes. While an update is waiting its turn, the last saved positions are shown. The server needs to be running.
 - Keyboard: `space` play/pause, `←` `→` previous/next day, `Esc` goes back.
 
 ## Where the data comes from (source analysis)
@@ -41,11 +42,12 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 | **Movebank – public JSON API** (`movebank.org/movebank/service/public/json`) | GPS tracks from studies the owner has made public, some **updated daily** | Free, no account | **Live:** 🦅 Turkey vulture, 🕊️ Gulls (Netherlands), 🪽 Stork (Germany). Archive: Waved albatross (Galápagos) |
 | **Movebank Data Repository** (`datarepository.movebank.org`) | ~400 archived, citable datasets, almost all CC0 | Free, no account | 🐢 🐋 🐳 🐧 🐘 🦓 🐺 🐆 🪽 🦅 |
 | **USGS Alaska Science Center** | Satellite positions of female polar bears, Beaufort Sea 1985–2015 (public domain) | Free, no account | 🐻‍❄️ Polar bear |
-| **Movebank – API with account** (`direct-read`) | Thousands of studies, many with **live** data | Free, **account required** | **Live:** 🦩 Greater flamingo, 🪽 Storks (Bavaria), 🦅 Bald eagle, 🪁 Red kite, 🦢 Tundra swan, 🪿 Snow goose, 🦅 Bateleur, 🐢 Galápagos giant tortoise, spoonbill, glossy ibis, long-billed curlew, hooded vulture, carrion crow, lesser kestrel, honey buzzard, black-headed gull |
+| **Movebank – API with account** (`direct-read`) | Thousands of studies, many with **live** data | Free, **account required** | **Live:** 🦩 Greater flamingo, 🪽 Storks (Bavaria), 🦅 Bald eagle, 🪁 Red kite, 🦢 Tundra swan, 🪿 Snow goose, 🦅 Bateleur, 🐢 Galápagos giant tortoise, spoonbill, glossy ibis, long-billed curlew, hooded vulture, carrion crow, lesser kestrel, honey buzzard, black-headed gull, griffon vulture, common buzzard, red-tailed hawk, gray hawk, Mediterranean gull, gull-billed tern |
 | Wikipedia / Wikimedia Commons | Animal photos | Free | Photos on the cards and popups |
 | Twemoji (CC-BY 4.0) | Animal illustrations | Free | Map markers |
 | Esri, OpenStreetMap | Base maps | Free, no key | Map |
 | OpenStreetMap Nominatim | Place name from coordinates | Free, no key (max 1 request/s, cached in `.cache/places.json`) | City/country where the animal is |
+| Photon (komoot, OpenStreetMap data) | Closest town to a point | Free, no key | Animals just off the coast, where Nominatim only knows the country ("In mare, vicino a Cervia") |
 
 **Evaluated and rejected:**
 - **OCEARCH** (sharks, live turtles): the data goes through Mapotic, protected by Cloudflare. It is not an open API, so it can't be used.
@@ -54,6 +56,7 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 - **Animal Telemetry Network (NOAA)**: the data is open, but it's an archive without recent positions.
 - **Dryad**: API downloads require a (free) token; the useful datasets were already covered by USGS anyway.
 - **CARTO basemaps**: now require an API key; replaced by Esri and OpenStreetMap.
+- **INBO studies (Belgium: turtle doves, harriers, Mediterranean, Armenian and herring gulls)**: Movebank lists them as updated today, but the account API returned no positions for the last 30 days (checked December 2026), so they weren't added. The public API confirmed it for two of the five studies checked and didn't answer for the others, so they're worth another try.
 - **GBIF / eBird**: these are sightings, not tracks of individual animals.
 
 > Movebank accepts **only one request at a time** per IP address: the server queues the refreshes and, if it gets "too many requests" (429), waits a minute and retries.
@@ -95,7 +98,13 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 }
 ```
 
-**Photos on the map:** each animal has `crop: { focus: "40% 30%", zoom: 1.4 }`. `focus` is the point of the photo to keep at the center of the marker, measured as a percentage from the left and from the top; `zoom` says how much to enlarge it. After a change, just restart the server.
+**Fun facts:** add an entry with the same `id` in `public/trivia.js` (4 identity-card values + 6 facts). Without it the animal simply has no 💡 button.
+
+**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
+
+**Photo:** by default it is the one on the `wiki` page. If the face gets cut off (cards are 4:3), pick another Wikimedia Commons file with `photo: "File name.jpg"`, then run `npm run data -- --photos --force <id>` and `npm run credits`.
+
+**Photos on the map:** each animal has `crop: { focus: "40% 30%", zoom: 1.4 }`. `focus` is the point of the photo to keep at the center of the marker, measured as a percentage from the left and from the top; `zoom` says how much to enlarge it. The same `focus` point also stays in view on the cards and popups. After a change, just restart the server.
 
 For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run data -- <id>`.
 
@@ -107,7 +116,9 @@ lib/tracks.mjs         track cleaning, Movebank reading
 lib/names.mjs          shared pool of individual names
 scripts/build-data.mjs download and preparation of data/photos/Leaflet
 scripts/find-live.mjs  list live Movebank studies your account can download
+scripts/sounds.mjs     animal voices -> public/audio/, public/sounds.js (needs ffmpeg)
 scripts/photo-credits.mjs  author/license of each photo -> public/img/CREDITS.md
+public/trivia.js       fun facts of each animal ("Curiosità" button)
 public/                web app (HTML/CSS/JS, PWA); public/config.js = API base URL
 ```
 
@@ -130,6 +141,7 @@ Data, photos and third-party files are **not** covered by the GPL and keep their
 |---|---|---|
 | Animal tracks | `public/data/` | see the table below and *"Da dove vengono i dati?"* in each card |
 | Animal photos (resized) | `public/img/` | CC BY / CC BY-SA / public domain, author per photo in [`public/img/CREDITS.md`](public/img/CREDITS.md) |
+| Animal sounds (shortened) | `public/audio/` | CC BY / CC BY-SA / CC0 / public domain (those added by hand: see the list), author per recording in [`public/audio/CREDITS.md`](public/audio/CREDITS.md) |
 | Map fallback illustrations | `public/icons/` | [Twemoji](https://github.com/jdecked/twemoji), CC-BY 4.0 |
 | Leaflet | `public/vendor/leaflet/` | BSD-2-Clause |
 | Base maps (loaded at runtime) | Esri, OpenStreetMap | their terms of use |

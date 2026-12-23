@@ -52,7 +52,7 @@
     </main>
 
     <footer class="home-foot">
-      <p>Dati aperti da <a href="https://www.movebank.org" target="_blank" rel="noopener">Movebank</a> e <a href="https://alaska.usgs.gov" target="_blank" rel="noopener">USGS</a>. Foto da Wikimedia Commons. Illustrazioni <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0). Mappe © Esri, National Geographic, OpenStreetMap.</p>
+      <p>Dati aperti da <a href="https://www.movebank.org" target="_blank" rel="noopener">Movebank</a> e <a href="https://alaska.usgs.gov" target="_blank" rel="noopener">USGS</a>. Foto e versi da Wikimedia Commons. Illustrazioni <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0). Mappe © Esri, National Geographic, OpenStreetMap. Nomi dei luoghi © OpenStreetMap (Nominatim, Photon).</p>
     </footer>
   </section>
 
@@ -74,6 +74,8 @@
         <button class="btn-round" id="btn-follow" aria-label="Segui l'animale" aria-pressed="true" title="Segui l'animale">🎯</button>
       </div>
     </div>
+
+    <button class="btn-trivia" id="btn-trivia" hidden><span aria-hidden="true">💡</span> Curiosità</button>
 
     <div class="sheet" id="sheet">
       <div class="sheet-grip" id="sheet-grip">
@@ -112,6 +114,25 @@
 
     <div class="toast" id="toast" role="status" hidden></div>
   </section>
+
+  <!-- ============ TRIVIA ============ -->
+  <dialog id="trivia" class="trivia" aria-labelledby="trivia-title">
+    <div class="trivia-box">
+      <button class="btn-round" id="trivia-close" aria-label="Chiudi le curiosità">✕</button>
+      <div class="trivia-head">
+        <img id="trivia-photo" alt="">
+        <div class="trivia-heading"><p>💡 Lo sapevi che…</p><h2 id="trivia-title"></h2></div>
+      </div>
+      <dl class="trivia-id" id="trivia-id"></dl>
+      <div class="sound" id="sound" hidden>
+        <button class="sound-btn" id="sound-btn"><span class="sound-ico" id="sound-ico" aria-hidden="true">▶</span> <span id="sound-label">Ascolta il verso</span></button>
+        <p class="sound-note" id="sound-note"></p>
+        <p class="sound-credit" id="sound-credit"></p>
+        <audio id="sound-audio" preload="none"></audio>
+      </div>
+      <ul class="trivia-list" id="trivia-list"></ul>
+    </div>
+  </dialog>
 
   <script src="vendor/leaflet/leaflet.js"></script>
   <script src="config.js"></script>
