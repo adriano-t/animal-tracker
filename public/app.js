@@ -15,6 +15,9 @@ const fmtNum = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 0 });
 const fmtNum1 = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 1 });
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const linked = (s) => esc(s).replace(/https:\/\/[^\s()<>]+/g, (u) => `<a href="${u}" target="_blank" rel="noopener">${u.replace("https://", "")}</a>`); // text with clickable addresses
+// ♂ / ♀ next to the name, only when the scientists recorded it (\uFE0E: plain symbol, not an emoji)
+const sexMark = (d) => (d.sex === "m" ? ' <span class="sex" role="img" aria-label="maschio" title="Maschio">♂\uFE0E</span>' : d.sex === "f" ? ' <span class="sex" role="img" aria-label="femmina" title="Femmina">♀\uFE0E</span>' : "");
 
 let animals = [];
 const S = {
@@ -108,7 +111,7 @@ function card(a, it = null) {
     ${photo}
     ${a.live ? `<span class="live-badge"><span class="live-dot"></span> LIVE</span>` : ""}
     <div class="card-body">
-      <p class="card-name">${it ? `${esc(it.name)} <span class="card-kind">· ${esc(a.name)}</span>` : esc(a.name)}</p>
+      <p class="card-name">${it ? `${esc(it.name)}${sexMark(it)} <span class="card-kind">· ${esc(a.name)}</span>` : esc(a.name)}</p>
       <p class="card-habitat">${it && !it.city && it.near ? "🌊" : "📍"} ${esc(it ? it.city || (it.near ? `In mare, vicino a ${it.near}` : "Italia") : a.habitat)}</p>
       ${it?.last ? `<p class="card-years">📅 ${whenText(new Date(it.last * 1000))}</p>` : a.last ? `<p class="card-years">📅 ${years(a)}</p>` : ""}
     </div>
@@ -215,7 +218,7 @@ function pinIcon(ind, small, inactive) {
     iconSize: small ? [52, 52] : [66, 66],
     iconAnchor: small ? [26, 26] : [33, 33],
     html: `<div class="pin-wrap ${small ? "small" : ""} ${inactive ? "inactive" : ""}" style="--c:${ind.color}">
-      <div class="pin">${face}</div><span class="pin-name">${esc(ind.name)}</span></div>`,
+      <div class="pin">${face}</div><span class="pin-name">${esc(ind.name)}${sexMark(ind)}</span></div>`,
   });
 }
 
@@ -240,7 +243,7 @@ async function openAnimal(id) {
   $("#t-photo").src = a.photo || "icon.svg";
   $("#t-photo").style.objectPosition = photoFocus(a);
   $("#btn-trivia").hidden = !TRIVIA[kindOf(a)];
-  $("#credit").innerHTML = `${esc(a.credit)}<br>Licenza: ${esc(a.license)}`;
+  $("#credit").innerHTML = `${linked(a.credit)}<br>Licenza: ${linked(a.license)}`;
   $("#photo-credit").innerHTML = a.photoCredit?.file
     ? `Foto: <a href="${esc(a.photoCredit.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`
     : "";
@@ -333,7 +336,7 @@ function renderChips() {
   }
   S.inds.forEach((d, i) => {
     chips.push(`<button class="chip" role="radio" data-i="${i}" style="--c:${d.color}" aria-checked="false" title="Collare ${esc(d.tag)}">
-      <span class="dot" aria-hidden="true">${esc(d.name[0])}</span>${esc(d.name)}</button>`);
+      <span class="dot" aria-hidden="true">${esc(d.name[0])}</span><span>${esc(d.name)}${sexMark(d)}</span></button>`);
   });
   $("#who").innerHTML = chips.join("");
   $("#who").querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => selectInd(+c.dataset.i)));
@@ -695,7 +698,7 @@ function popupHtml(d) {
   return `<div class="pop" style="--c:${d.color}">
     ${a.photo ? `<img class="pop-photo" style="object-position:${esc(photoFocus(a))}" src="${esc(a.photo)}" alt="Foto di ${esc(a.name)}">` : ""}
     <div class="pop-body">
-      <p class="pop-name">${esc(d.name)}</p>
+      <p class="pop-name">${esc(d.name)}${sexMark(d)}</p>
       <p class="pop-kind">${esc(a.name)} · collare ${esc(d.tag)}</p>
       <p class="pop-line">📏 ${fmtNum.format(pos.km)} km ${esc(a.move)} finora</p>
       <p class="pop-line">🗓️ Seguito dal ${from}<br>al ${to}</p>

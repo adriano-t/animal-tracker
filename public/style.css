@@ -181,6 +181,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .chip .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 1.05rem; }
 .chip[aria-checked="true"] { border-color: var(--c); background: #fff; box-shadow: var(--shadow-sm); }
+.sex { font-family: system-ui, "Segoe UI Symbol", sans-serif; font-weight: 800; }
 .chip.all .dot { background: linear-gradient(135deg, #ff8a3d, #ff3b5c, #8b5cf6, #3aa0ff); }
 
 .player, .who, .when, .stats { max-width: 100%; }

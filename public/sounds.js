@@ -262,6 +262,24 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1059103"
   },
+  "leone": {
+    "file": "leone.mp3",
+    "v": "4c33ae",
+    "note": "Questo leone vive in uno zoo: ruggisce proprio come i suoi cugini liberi.",
+    "author": "த*உழவன்",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg"
+  },
+  "bisonte": {
+    "file": "bisonte.mp3",
+    "v": "911620",
+    "note": "Sembra un leone? È un bisonte che fa sapere a tutti che c'è!",
+    "author": "National Park Service / Shan Burson",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm"
+  },
   "lupo": {
     "file": "lupo.mp3",
     "v": "9c0d38",

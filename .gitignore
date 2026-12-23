@@ -2,6 +2,5 @@ node_modules/
 .cache/
 .env
 dist-php/
-# public Movebank studies without an open license: built locally by `npm run data`
+# public Movebank study, live: built locally by `npm run data`
 public/data/avvoltoio.json
-public/data/albatro.json

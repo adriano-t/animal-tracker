@@ -371,6 +371,50 @@ export const TRIVIA = {
       ["🗺️", "Una strada dimenticata", "In Botswana per decenni una recinzione bloccò la migrazione. Quando fu tolta le zebre ripresero il cammino, anche se nessuna di loro lo aveva mai fatto!"],
     ],
   },
+  leone: {
+    id: [["⚖️", "Peso", "120–190 kg le femmine, fino a 250 i maschi"], ["📏", "Lunghezza", "1,4–2,5 metri, più la coda"], ["🎂", "Quanto vive", "10–15 anni in natura"], ["🍽️", "Cosa mangia", "antilopi, zebre, bufali"]],
+    facts: [
+      ["🔊", "Si sente a 8 chilometri", "Il ruggito del leone è il più forte tra tutti i felini. Serve a chiamare la famiglia e a dire agli altri leoni \"qui ci siamo noi\"."],
+      ["👨‍👩‍👧‍👦", "Il felino con la famiglia grande", "Quasi tutti i felini vivono da soli, il leone no: sta in un branco con mamme, zie, sorelle, cuccioli e pochi maschi."],
+      ["🦁", "Una criniera che parla", "Solo i maschi hanno la criniera. Con l'età di solito diventa più scura, e una criniera folta e scura fa colpo sulle leonesse!"],
+      ["😴", "Un gran dormiglione", "Può riposare anche 20 ore al giorno. Si muove soprattutto di notte, quando fa più fresco."],
+      ["🐾", "Cuccioli a macchie", "I leoncini nascono con il pelo maculato, che li aiuta a nascondersi nell'erba. Crescendo le macchie quasi spariscono."],
+      ["🏜️", "I camminatori del Kalahari", "Qui le prede sono poche, così ogni leone gira in un territorio enorme: in media più di 2.000 chilometri quadrati, più grande di tutta la città di Roma!"],
+    ],
+  },
+  "volpe-artica": {
+    id: [["⚖️", "Peso", "3–5 kg, a volte di più"], ["📏", "Lunghezza", "50–65 centimetri, più la coda"], ["🎂", "Quanto vive", "3–4 anni in natura"], ["🍽️", "Cosa mangia", "lemming, uova, uccelli, avanzi degli orsi"]],
+    facts: [
+      ["🎨", "Cambia vestito", "D'inverno il pelo è bianco come la neve, d'estate diventa marrone e grigio come le rocce. Così è sempre ben nascosta!"],
+      ["🥶", "Non sente il freddo", "La sua pelliccia è tra le più calde del mondo animale. Sopporta anche temperature di 40 gradi sotto zero."],
+      ["🧣", "Una coda che fa da sciarpa", "Quando dorme si arrotola e si copre il muso con la coda folta, come con una coperta."],
+      ["🐾", "Pantofole di pelo", "Ha il pelo anche sotto le zampe: tiene i piedi al caldo e aiuta a non scivolare sul ghiaccio."],
+      ["👂", "Tuffi nella neve", "Sente i lemming muoversi sotto la neve. Poi salta in alto e si tuffa di testa per prenderli!"],
+      ["🐻‍❄️", "Amica interessata", "D'inverno a volte segue gli orsi polari sul mare ghiacciato, per mangiare quello che avanzano."],
+    ],
+  },
+  cervo: {
+    id: [["⚖️", "Peso", "40–90 kg le femmine, 60–130 i maschi"], ["📏", "Altezza alla spalla", "55–120 centimetri"], ["🎂", "Quanto vive", "di solito meno di 10 anni in natura"], ["🍽️", "Cosa mangia", "foglie, germogli, ghiande"]],
+    facts: [
+      ["🏳️", "Una bandierina di allarme", "Se vede un pericolo scappa con la coda dritta: il bianco che c'è sotto si vede da lontano e avvisa gli altri."],
+      ["🦌", "Corna nuove ogni anno", "Le hanno quasi solo i maschi. Cadono in inverno e in primavera ricominciano a crescere, coperte da una pelle morbida come il velluto."],
+      ["🏃", "Un campione di salto", "Corre fino a quasi 50 chilometri all'ora e salta ostacoli più alti di due metri."],
+      ["🌿", "Cuccioli invisibili", "I piccoli hanno il mantello a macchie bianche, come la luce tra le foglie. Restano fermi e nascosti mentre la mamma va a mangiare."],
+      ["🍃", "Quattro stanze nello stomaco", "Mangia in fretta e poi si mette al sicuro a ruminare: riporta il cibo in bocca e lo mastica di nuovo, come le mucche."],
+      ["🏙️", "Una cerva di città", "Quella che segui qui è stata studiata nel 2026 intorno al Forest Park di Saint Louis, un grande parco cittadino dove gli scienziati studiano gli animali selvatici."],
+    ],
+  },
+  bisonte: {
+    id: [["⚖️", "Peso", "400–500 kg le femmine, fino a 900 i maschi"], ["📏", "Altezza alla spalla", "1,5–1,8 metri"], ["🎂", "Quanto vive", "circa 15 anni in natura"], ["🍽️", "Cosa mangia", "erba"]],
+    facts: [
+      ["🏃", "Un gigante velocissimo", "Sembra lento, ma può correre a più di 50 chilometri all'ora: molto più veloce di qualsiasi persona!"],
+      ["❄️", "Uno spazzaneve con le corna", "D'inverno usa la testa come una pala: la muove a destra e a sinistra per spostare la neve e trovare l'erba."],
+      ["💪", "A cosa serve la gobba", "Dentro non c'è grasso come nel cammello, ma muscoli fortissimi che reggono la testa enorme."],
+      ["🧡", "Cuccioli arancioni", "I piccoli nascono con il pelo rossiccio. Dopo qualche mese diventano marroni come i grandi."],
+      ["🛁", "Il bagno di polvere", "Si rotola per terra per grattarsi e liberarsi degli insetti. Lascia delle conche che con la pioggia diventano piccole pozze!"],
+      ["🌾", "Salvato per un soffio", "Un tempo erano decine di milioni. Alla fine dell'Ottocento la caccia ne aveva lasciati meno di mille: poi le persone hanno iniziato a proteggerli."],
+    ],
+  },
   lupo: {
     id: [["⚖️", "Peso", "30–50 kg"], ["📏", "Lunghezza", "1–1,6 metri, più la coda"], ["🎂", "Quanto vive", "6–8 anni in natura"], ["🍽️", "Cosa mangia", "cervi, cinghiali e altri animali"]],
     facts: [

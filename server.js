@@ -10,13 +10,14 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "./animals.config.mjs";
 import { MAX_SILENCE, mergeArchive, splitTracks } from "./lib/split.mjs";
-import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, UA } from "./lib/tracks.mjs";
+import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, fetchMovebankSexes, UA } from "./lib/tracks.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(ROOT, "public");
 const LIVE_CACHE = path.join(ROOT, ".cache", "live");
 const PAST_CACHE = path.join(ROOT, ".cache", "past"); // journeys of the live individuals, kept after they fall silent (don't delete: Movebank data older than the live window is not downloaded again)
-for (const d of [LIVE_CACHE, PAST_CACHE]) fs.mkdirSync(d, { recursive: true });
+const SEX_CACHE = path.join(ROOT, ".cache", "sex"); // one file per study: { tag: "m" | "f" }
+for (const d of [LIVE_CACHE, PAST_CACHE, SEX_CACHE]) fs.mkdirSync(d, { recursive: true });
 
 // --- .env (optional) ------------------------------------------------------
 const envFile = path.join(ROOT, ".env");
@@ -136,13 +137,35 @@ const readTrack = (file) => { try { return JSON.parse(fs.readFileSync(file, "utf
 const readInds = (file) => readTrack(file).individuals || [];
 const mtime = (file) => { try { return fs.statSync(file).mtimeMs; } catch { return 0; } };
 
+// Males and females: Movebank tells in a separate request, repeated once a week per study.
+// It is added when the tracks are read, so the journeys archived before get it too.
+const SEX_TTL = 7 * 86400e3;
+const sexFile = (studyId) => path.join(SEX_CACHE, `${studyId}.json`);
+const studiesOf = (a) => [a.source, a.live].filter((s) => s?.studyId && s.type !== "movebank-archive").map((s) => s.studyId);
+function withSex(a, inds) {
+  const sexes = new Map(studiesOf(a).flatMap((id) => Object.entries(readTrack(sexFile(id)))));
+  return inds.map((i) => (!i.sex && sexes.has(i.tag) ? { ...i, sex: sexes.get(i.tag) } : i));
+}
+const sexInflight = new Set();
+function refreshSexes() {
+  if (!MB_USER || !MB_PASS) return;
+  for (const id of new Set(ANIMALS.flatMap(studiesOf))) {
+    if (sexInflight.has(id) || Date.now() - mtime(sexFile(id)) < SEX_TTL) continue;
+    sexInflight.add(id);
+    fetchMovebankSexes(id, MB_USER, MB_PASS)
+      .then((sexes) => fs.writeFileSync(sexFile(id), JSON.stringify(Object.fromEntries(sexes))))
+      .catch((e) => console.warn(`⚠ study ${id}: sex of the individuals not available (${e.message})`))
+      .finally(() => sexInflight.delete(id));
+  }
+}
+
 // Individuals of a species: those transmitting now and those of the past (lib/split.mjs). Rebuilt when a file changes
 // and every 10 minutes, because an individual moves to the past just by being silent.
 const splitCache = new Map();
 function tracksOf(a) {
   const [live, past, fixed] = [path.join(LIVE_CACHE, `${a.id}.json`), path.join(PAST_CACHE, `${a.id}.json`), path.join(PUB, "data", `${a.id}.json`)];
   const src = liveSource(a);
-  const key = [live, past, fixed].map(mtime).join() + (src ? `,${Math.floor(Date.now() / 600e3)}` : "");
+  const key = [live, past, fixed, ...studiesOf(a).map(sexFile)].map(mtime).join() + (src ? `,${Math.floor(Date.now() / 600e3)}` : "");
   const hit = splitCache.get(a.id);
   if (hit?.key === key) return hit;
   const downloaded = !!src && mtime(live) > 0;
@@ -154,6 +177,8 @@ function tracksOf(a) {
   const out = src
     ? { ...splitTracks(downloaded ? last.individuals || [] : saved, readInds(past), saved, asOf) }
     : { live: [], past: saved };
+  out.live = withSex(a, out.live);
+  out.past = withSex(a, out.past);
   Object.assign(out, { key, downloaded, updated: last.updated || null });
   splitCache.set(a.id, out);
   return out;
@@ -177,7 +202,7 @@ function italyNow(inds) {
     const pl = places[key];
     if (!pl || staleOffshore(pl)) placeName(lat, lon).catch(() => {}); // will be known on the next pass
     if (!pl) continue;
-    if (pl.cc === "it" || (!pl.cc && pl.country === "Italia")) out.push({ tag: i.tag, name: i.name, city: pl.city || (pl.near ? null : pl.region) || null, near: pl.near || null, last: t });
+    if (pl.cc === "it" || (!pl.cc && pl.country === "Italia")) out.push({ tag: i.tag, name: i.name, sex: i.sex, city: pl.city || (pl.near ? null : pl.region) || null, near: pl.near || null, last: t });
   }
   return out;
 }
@@ -457,6 +482,7 @@ function refreshAllLive() {
   for (const a of ANIMALS) {
     if (liveSource(a)) ensureLive(a).catch(() => {}); // they go through the queue anyway, one at a time
   }
+  refreshSexes(); // after the positions, in the same queue
 }
 setInterval(refreshAllLive, LIVE_TTL + 5000);
 // after refreshes, pre-fetch place names for the "In Italia adesso" section

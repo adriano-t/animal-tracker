@@ -5,11 +5,17 @@
 //  - "usgs-kml" : KML files from the USGS Alaska Science Center (public domain)
 //  - "live"     : Movebank public JSON API, read by the server and refreshed every hour
 //  - "movebank" : Movebank API with a free account (MOVEBANK_USER / MOVEBANK_PASSWORD in the .env file)
+//  - "movebank-archive" : a finished study read with the same account, downloaded once by `npm run data` (open licenses only: the result is committed)
 //
 // Useful fields:
 //  gapHours   : minimum gap (hours) between two kept points, to slim down the tracks
 //  maxInd     : maximum number of individuals to show
+//  tags       : shows only these individuals (collar tags), when the study has many
+//  minKm      : leaves out who travelled less than this in total (e.g. a collar that fell off and lies on the ground)
+//  since/until: ("movebank-archive" only) first day to download and first day to leave out, "YYYY-MM-DD"
 //  maxSpeed   : km/h above which a point is considered a sensor error
+//  ref        : ("repo" only) the "reference-data" CSV of the same dataset, which says who is male and who is female
+//  sex        : "m" or "f" when the whole dataset is of one sex. Movebank studies need neither: the account API tells
 //  taxon      : filters CSV rows by species (when a file contains more than one)
 //  wiki       : title of the (English) Wikipedia page to take the photo from
 //  photo      : (optional) name of a Wikimedia Commons file to use instead of the photo on the Wikipedia page.
@@ -41,6 +47,7 @@ export const ANIMALS = [
       type: "usgs-kml",
       base: "https://alaska.usgs.gov/products/data/tracking/PolarBear_satellite_location_data_southernBeaufortSea_1985_2015/",
       index: "https://alaska.usgs.gov/products/data/tracking/tracking.php?groupid=13",
+      sex: "f", // the USGS page says they are all adult females
       maxInd: 8,
       gapHours: 20,
       maxSpeed: 15,
@@ -71,7 +78,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 481458 \"Turkey vultures in North and South America\" (Bildstein, Bechard et al.)",
-      license: "Dati pubblici Movebank (uso personale/non commerciale)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -109,7 +116,7 @@ export const ANIMALS = [
     wiki: "White_stork",
     crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
     sound: { file: "Ciconia ciconia bill-clattering.ogg", start: 8, note: "Non è una voce: sono i becchi che battono!" },
-    names: ["Lulù", "Gioia", "Fiocco", "Becco", "Piuma", "Nuvola", "Volo", "Nido", "Aria", "Zampa", "Bianca", "Cielo"],
+    names: ["Lulù", "Gioia", "Fiocco", "Becco", "Piuma", "Nuvola", "Volo", "Nido", "Aria", "Zampa", "Campanile", "Cielo"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 24442409,
@@ -120,7 +127,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 24442409 \"LifeTrack White Stork Bavaria\" (MPI of Animal Behavior – Fiedler, Wikelski et al.)",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -145,7 +152,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1552820885 \"MigraLion\" (programma di marcatura del Golfo del Leone, Francia)",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -170,7 +177,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 430263960 \"Bald Eagle in the Pacific Northwest\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -195,7 +202,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 501903109 \"Red Kite MPI-AB Baden-Wuerttemberg\" (MPI of Animal Behavior)",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC0",
     },
   },
   {
@@ -220,7 +227,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 2021208867 \"Idaho Bunker Hill Tundra Swans\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "Nessuna licenza aperta: valgono le condizioni dell'autore dello studio",
     },
   },
   {
@@ -245,7 +252,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1442516400 \"Greater snow goose migration\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -269,7 +276,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1941203363 \"South Africa vultures VfA MPIAB\" (MPI of Animal Behavior)",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC0",
     },
   },
   {
@@ -294,7 +301,7 @@ export const ANIMALS = [
       maxSpeed: 5,
       realNames: true, // the scientists gave each turtle a name
       credit: "Movebank – Study 2928116 \"Galapagos Tortoise Movement Ecology Programme\" (Blake, Cabrera, Bastille-Rousseau et al.)",
-      license: "CC BY (licenza dello studio accettata tramite l'account)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -319,7 +326,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -344,7 +351,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -369,7 +376,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 42451582 \"Long-billed Curlew Migration from the Intermountain West\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -395,7 +402,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 14671003 \"Hooded Vulture Africa\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -420,7 +427,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1266784970 \"Corvus corone [ID_PROG 883]\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -445,7 +452,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 2961927604 \"(EBD) Lesser Kestrel (Falco naumanni) Spain, MERCURIO-SUMHAL\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -471,7 +478,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 2201086728 \"European Honey Buzzard_Finland\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -496,7 +503,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 278258431 \"Black-headed gull - Chroicocephalus ridibundus - PP382\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -521,7 +528,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 186178781 \"Raptors NABU Moessingen public\"",
-      license: "CC BY (licenza dello studio accettata tramite l'account)",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
     },
   },
   {
@@ -547,7 +554,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 7634109701 \"Buteo SumasgutnerLab Austria 2025\"",
-      license: "CC BY-NC (licenza dello studio accettata tramite l'account)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -572,7 +579,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1605024900 \"Forest Park Living Lab\"",
-      license: "CC0 (licenza dello studio accettata tramite l'account)",
+      license: "CC0",
     },
   },
   {
@@ -598,7 +605,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1233933180 \"Multi-Scale Spatial and Movement Ecology of Gray Hawks in a Fragmented Subtropical Landscape\"",
-      license: "CC0 (licenza dello studio accettata tramite l'account)",
+      license: "CC0",
     },
   },
   {
@@ -623,7 +630,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -648,7 +655,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 1552820885 \"MigraLion [ID_PROG 1190]\"",
-      license: "Dati Movebank visibili con account (uso personale, non commerciale)",
+      license: "CC BY-NC 4.0 (https://creativecommons.org/licenses/by-nc/4.0/)",
     },
   },
   {
@@ -665,6 +672,7 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "cd8fe255-d496-4a55-b6c6-e6953562386d/content",
+      ref: REPO + "955baa76-7eb0-4e08-8d3c-f8a424d72c0b/content",
       maxInd: 8,
       gapHours: 12,
       maxSpeed: 12,
@@ -687,6 +695,7 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "715d54f1-08ee-45eb-98a7-92c24026ae59/content",
+      ref: REPO + "2886e8dc-f94f-41e8-9bd1-82f29f862ea7/content",
       taxon: "Balaenoptera musculus",
       maxInd: 8,
       gapHours: 8,
@@ -710,6 +719,7 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "aca1254b-7574-4677-a4d0-5fc23415859f/content",
+      ref: REPO + "b1e098cf-cafa-447e-9338-9079b093fbd5/content",
       maxInd: 8,
       gapHours: 12,
       maxSpeed: 20,
@@ -733,6 +743,7 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "4c1e9a5a-9f31-4f45-9ba7-d95f37e2b85b/content",
+      ref: REPO + "fd8ea925-8d82-43ba-8782-7c94fa8524ef/content",
       maxInd: 8,
       gapHours: 12,
       maxSpeed: 15,
@@ -751,10 +762,11 @@ export const ANIMALS = [
     wiki: "African_bush_elephant",
     crop: { focus: "35% 50%", zoom: 1.3 }, // photo crop inside the map marker
     sound: { local: "elefante.mp3", start: 5.8, dur: 5.6, author: "YouTube, «Elephant trumpet»", note: "È il barrito: fa la tromba con la proboscide!" }, // TODO: add channel, license and page (video link)
-    names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Nala"],
+    names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Acacia"],
     source: {
       type: "repo",
       url: REPO + "b0eb0919-9265-40c5-953c-770abc223e08/content",
+      ref: REPO + "a6b84691-a1e1-4cc5-a3d3-4bed21d6d670/content",
       zip: true,
       maxInd: 8,
       gapHours: 12,
@@ -778,10 +790,111 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "9672ab98-93db-4943-bbb0-ef1a9435545d/content",
+      ref: REPO + "2f9f6e10-d570-4f83-bee8-98acf20ec8c2/content",
       maxInd: 8,
       gapHours: 6,
       maxSpeed: 40,
       credit: "Movebank Data Repository – \"Migratory Burchell's zebra in northern Botswana\" (Bartlam-Brooks et al.)",
+      license: "CC0",
+    },
+  },
+  {
+    id: "leone",
+    name: "Leone",
+    icon: "1f981", // fallback SVG illustration (if the photo is missing)
+    color: "#c8922e",
+    habitat: "Kalahari, Botswana",
+    move: "camminato",
+    fact: "Nel Kalahari le prede sono poche e sparse: per trovarle un leone può camminare anche 48 km in un giorno solo!",
+    wiki: "Lion",
+    crop: { focus: "39% 42%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { file: "Lion raring-sound1TamilNadu178.ogg", note: "Questo leone vive in uno zoo: ruggisce proprio come i suoi cugini liberi." },
+    names: ["Savana", "Tau", "Kalahari", "Duna", "Zampa", "Acacia", "Tramonto", "Sabbia"],
+    source: {
+      type: "movebank-archive",
+      studyId: 3809257699,
+      taxon: "Panthera leo",
+      sensorTypeId: 653,
+      maxInd: 8,
+      gapHours: 6,
+      maxSpeed: 30,
+      credit: "MacFarlane K. (2014), \"The ecology and management of Kalahari lions in a conflict area in central Botswana\", tesi, Australian National University, https://doi.org/10.25911/5d78d54c1a50c – Movebank, studio \"African lions in Central Kalahari Botswana\" (ID 3809257699), consultato a dicembre 2026. Tracce semplificate, nomi inventati.",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    },
+  },
+  {
+    id: "bisonte",
+    name: "Bisonte americano",
+    icon: "1f9ac", // fallback SVG illustration (if the photo is missing)
+    color: "#8b5a3c",
+    habitat: "Praterie del Missouri, USA",
+    move: "camminato",
+    fact: "Il bisonte è l'animale terrestre più pesante del Nord America: un maschio può pesare quasi una tonnellata, ma corre più veloce di te!",
+    wiki: "American_bison",
+    crop: { focus: "72% 48%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { local: "bisonte.mp3", dur: 11, author: "National Park Service / Shan Burson", license: "Public domain", page: "https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm", note: "Sembra un leone? È un bisonte che fa sapere a tutti che c'è!" },
+    names: ["Prateria", "Nuvola", "Tuono", "Cannella", "Trifoglio", "Vento", "Cometa", "Quercia"],
+    source: {
+      type: "movebank-archive", // the last collar went silent on 26 October 2026: if they transmit again, add a `live` source
+      studyId: 8019591,
+      taxon: "Bison bison",
+      sensorTypeId: 653,
+      since: "2025-08-01",
+      minKm: 100,
+      maxInd: 8,
+      gapHours: 6,
+      maxSpeed: 40,
+      credit: "Movebank – studio \"Missouri Bison Tracking Project\" (ID 8019591), Stephen Blake; collari del Max Planck Institute, con The Nature Conservancy e Missouri Department of Natural Resources. Consultato a dicembre 2026. Tracce semplificate, nomi inventati.",
+      license: "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    },
+  },
+  {
+    id: "cervo",
+    name: "Cervo dalla coda bianca",
+    icon: "1f98c", // fallback SVG illustration (if the photo is missing)
+    color: "#a8672f",
+    habitat: "Saint Louis, USA",
+    move: "camminato",
+    fact: "Quando si spaventa alza la coda: sotto è tutta bianca, come una bandierina che avvisa gli altri del pericolo!",
+    wiki: "White-tailed_deer",
+    photo: "White tailed doe odocoileus virginianus standing alertly in low brush and looking.jpg", // a female, like the one on the map
+    crop: { focus: "40% 8%", zoom: 2.2 }, // photo crop inside the map marker
+    names: ["Ghianda", "Foglia", "Castagna", "Radura"],
+    source: {
+      type: "movebank-archive", // the collar still transmits, but it has not moved since the first days of October 2026
+      studyId: 1605024900,
+      sensorTypeId: 653, // GPS
+      taxon: "Odocoileus virginianus",
+      since: "2026-03-12",
+      until: "2026-10-03",
+      maxInd: 6,
+      gapHours: 2,
+      maxSpeed: 50,
+      credit: "Movebank – Study 1605024900 \"Forest Park Living Lab\"",
+      license: "CC0",
+    },
+  },
+  {
+    id: "volpe-artica",
+    name: "Volpe artica",
+    icon: "1f98a", // fallback SVG illustration (if the photo is missing)
+    color: "#5b8fb0",
+    habitat: "Isola di Bylot, Canada",
+    move: "camminato",
+    fact: "È piccola come un gatto grande, ma cammina tantissimo sul mare ghiacciato: alcune di queste volpi sono arrivate a più di 1.000 km da casa!",
+    wiki: "Arctic_fox",
+    photo: "Sleepy Arctic Fox (41624435701).jpg",
+    crop: { focus: "15% 52%", zoom: 1.3 }, // photo crop inside the map marker
+    names: ["Fiocco", "Brina", "Ghiaccio", "Nebbia", "Boreale", "Pepita", "Batuffolo", "Artico"],
+    source: {
+      type: "movebank-archive",
+      studyId: 942774711,
+      sensorTypeId: 82798, // Argos: less precise than GPS, errors up to some km
+      taxon: "Vulpes lagopus",
+      tags: ["OORO", "BOBJ", "BORJ", "BRRO", "BROB", "VOOB", "JVRB", "JRJO"], // of 170 foxes, long journeys without big gaps
+      gapHours: 20,
+      maxSpeed: 8,
+      credit: "Berteaux D. (2021), Movebank – studio \"Arctic fox Bylot - Argos tracking\" (ID 942774711), https://www.doi.org/10.5441/001/1.3gg33bd4. Tracce semplificate, nomi inventati.",
       license: "CC0",
     },
   },
@@ -796,10 +909,11 @@ export const ANIMALS = [
     wiki: "Wolf",
     crop: { focus: "62% 40%", zoom: 1.6 }, // photo crop inside the map marker
     sound: { file: "Wolf howls.ogg", author: "U.S. Fish and Wildlife Service" },
-    names: ["Akela", "Fang", "Ombra", "Luna", "Grigio", "Artiglio", "Balto", "Stella"],
+    names: ["Akela", "Fang", "Ombra", "Luna", "Grigio", "Artiglio", "Bosco", "Stella"],
     source: {
       type: "repo",
       url: REPO + "4640a4f8-4fb3-4415-b8ea-3101050236cb/content",
+      ref: REPO + "af08602e-e6f9-4890-81f8-595473165a6b/content",
       maxInd: 8,
       gapHours: 6,
       maxSpeed: 40,
@@ -822,6 +936,7 @@ export const ANIMALS = [
     source: {
       type: "repo",
       url: REPO + "6e6e50c2-5ca9-4092-af15-d3bf967dd8e5/content",
+      ref: REPO + "36c08be6-c879-4655-aebc-f9eafc4df17c/content",
       maxInd: 8,
       gapHours: 6,
       maxSpeed: 30,
@@ -840,10 +955,11 @@ export const ANIMALS = [
     wiki: "White_stork",
     crop: { focus: "68% 48%", zoom: 1.5 }, // photo crop inside the map marker
     sound: { file: "Ciconia ciconia bill-clattering.ogg", start: 8, note: "Non è una voce: sono i becchi che battono!" },
-    names: ["Piuma", "Becco", "Nuvola", "Zampalunga", "Bianca", "Volo", "Nido", "Aria"],
+    names: ["Piuma", "Becco", "Nuvola", "Zampalunga", "Campanile", "Volo", "Nido", "Aria"],
     source: {
       type: "repo",
       url: REPO + "ae24a70e-d5b4-482d-90ff-40b849842c25/content",
+      ref: REPO + "da77d56d-3b83-450e-9433-b76e96a5e490/content",
       maxInd: 8,
       gapHours: 6,
       maxSpeed: 120,
@@ -862,10 +978,11 @@ export const ANIMALS = [
     wiki: "Golden_eagle",
     crop: { focus: "55% 45%", zoom: 1.2 }, // photo crop inside the map marker
     sound: { file: "Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg", author: "Lawrence Shove, The British Library" },
-    names: ["Regina", "Artemide", "Vetta", "Picco", "Falco", "Cielo", "Orione", "Ali"],
+    names: ["Roccia", "Artemide", "Vetta", "Picco", "Falco", "Cielo", "Orione", "Ali"],
     source: {
       type: "repo",
       url: REPO + "a989c4a6-a66f-4614-84f1-35d7876c63aa/content",
+      ref: REPO + "05e7ce68-7ffc-4f6d-a83f-d2ffb713f8b5/content",
       maxInd: 8,
       gapHours: 12,
       maxSpeed: 120,
@@ -894,7 +1011,7 @@ export const ANIMALS = [
       gapHours: 3,
       maxSpeed: 120,
       credit: "Movebank – Study 2911040 \"Galapagos Albatrosses\" (Cruz, Wikelski et al.)",
-      license: "Dati pubblici Movebank",
+      license: "CC0",
     },
   },
 ];

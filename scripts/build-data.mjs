@@ -14,7 +14,7 @@ import { pipeline } from "node:stream/promises";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "../animals.config.mjs";
-import { buildTracks, parseCsvLine, parseMovebankTime, fetchText, fetchMovebankPublic, UA } from "../lib/tracks.mjs";
+import { buildTracks, parseCsvLine, parseMovebankTime, fetchText, fetchMovebankPublic, fetchMovebankAuth, fetchMovebankSexes, parseSexes, UA } from "../lib/tracks.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE = path.join(ROOT, ".cache", "raw");
@@ -23,6 +23,8 @@ const IMG = path.join(ROOT, "public", "img");
 const VENDOR = path.join(ROOT, "public", "vendor", "leaflet");
 const ICONS = path.join(ROOT, "public", "icons");
 for (const d of [CACHE, OUT, IMG, VENDOR, ICONS]) fs.mkdirSync(d, { recursive: true });
+
+try { process.loadEnvFile(path.join(ROOT, ".env")); } catch { /* optional: only "movebank-archive" sources need the account */ }
 
 const args = process.argv.slice(2);
 const FORCE = args.includes("--force");
@@ -193,6 +195,24 @@ async function vendor() {
   }
 }
 
+/** Adds `sex` ("m" / "f") to the individuals, when the source gives it. */
+async function addSex(a, individuals) {
+  const src = a.source;
+  const { MOVEBANK_USER: user, MOVEBANK_PASSWORD: pass } = process.env;
+  try {
+    let sexes = new Map();
+    if (src.ref) sexes = parseSexes(fs.readFileSync(await download(src.ref, path.join(CACHE, `${a.id}-ref.csv`)), "utf8"), "animal-id", "animal-sex");
+    else if (src.studyId && user && pass) sexes = await fetchMovebankSexes(src.studyId, user, pass);
+    for (const i of individuals) {
+      const sex = src.sex || sexes.get(i.tag);
+      if (sex) i.sex = sex;
+    }
+    log(`   ⚥ sex known for ${individuals.filter((i) => i.sex).length} of ${individuals.length}`);
+  } catch (e) {
+    log(`   ⚠ sex not available (${e.message})`);
+  }
+}
+
 async function main() {
   if (!PHOTOS_ONLY) {
     log("🗺  Leaflet…");
@@ -216,8 +236,16 @@ async function main() {
       } else if (src.type === "live") {
         // "live" data is read by the server in real time: here we only save a backup copy
         byInd = await fetchMovebankPublic(src);
+      } else if (src.type === "movebank-archive") {
+        const { MOVEBANK_USER: user, MOVEBANK_PASSWORD: pass } = process.env;
+        if (!user || !pass) {
+          log("   ⚠ needs MOVEBANK_USER / MOVEBANK_PASSWORD in .env: keeping the saved tracks");
+          continue;
+        }
+        byInd = await fetchMovebankAuth(src, user, pass);
       } else continue;
       const individuals = buildTracks(byInd, src, a.names);
+      await addSex(a, individuals);
       fs.writeFileSync(path.join(OUT, `${a.id}.json`), JSON.stringify({ id: a.id, updated: Date.now(), individuals }));
       const kb = Math.round(fs.statSync(path.join(OUT, `${a.id}.json`)).size / 1024);
       log(`   ✅ ${individuals.length} individuals saved (${kb} KB)`);

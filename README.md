@@ -29,6 +29,7 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 - 💡 **Curiosità** (fun facts), on every card and on the map: an identity card and six short stories about that kind of animal, plus its **voice** when a free recording exists.
 - **Tutti** (all) shows all individuals together, or tap one to follow it alone.
 - Tap the animal on the map to see its **photo** and who it is.
+- **♂ / ♀** next to a name means male or female. It only appears when the scientists recorded it (for Movebank studies it needs the account).
 - ▶ starts the journey (one day per second); ⏮ ⏭ go forward or back one day; you can also drag the time bar.
 - 🛰️ changes the map (Satellite, the default → Atlante → Strade (streets)); 🎯 makes the map follow the animal (off at start).
 - If the individuals were tracked in different years, *Tutti* mode becomes a **race**: they all start from day 1.
@@ -158,4 +159,4 @@ Data, photos and third-party files are **not** covered by the GPL and keep their
 Live Movebank data is downloaded at runtime and is never stored in the repository (`.cache/` is ignored).
 
 ## Data licenses
-Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all bundled data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0 (attribution, non-commercial use only). Tracks from public Movebank studies without an open license (vulture, albatross) are not committed: `npm run data` builds them locally.
+Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all bundled data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0 (attribution, non-commercial use only). The Kalahari lions are CC BY 4.0: MacFarlane K. (2014), [The ecology and management of Kalahari lions in a conflict area in central Botswana](https://doi.org/10.25911/5d78d54c1a50c), Movebank study 3809257699. The Missouri bison are CC BY 4.0: Stephen Blake, "Missouri Bison Tracking Project", Movebank study 8019591. The Saint Louis deer (study 1605024900) and the Bylot arctic foxes (Berteaux D. 2021, [doi:10.5441/001/1.3gg33bd4](https://www.doi.org/10.5441/001/1.3gg33bd4)) are CC0. For the lions and the bison, tracks are simplified and names invented. The live Movebank studies are CC0, CC BY 4.0 or CC BY-NC 4.0, as chosen by their owners (checked in December 2026). The only exception is the tundra swan, whose study has no open license. The vulture tracks are not committed: `npm run data` builds them locally.
