@@ -37,6 +37,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Zebra (`zebra.mp3`) | [XC1059103](https://xeno-canto.org/1059103) | Bernard BOUSQUET | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Leone (`leone.mp3`) | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | த*உழவன் | Public domain |
 | Bisonte americano (`bisonte.mp3`) | [bisonte.mp3 (added by hand)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm) | National Park Service / Shan Burson | Public domain |
+| Cormorano di Brandt (`cormorano.mp3`) | [XC560035](https://xeno-canto.org/560035) | Paul Marvin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Lupo (`lupo.mp3`) | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | U.S. Fish and Wildlife Service | Public domain |
 | Giaguaro (`giaguaro.mp3`) | [Jaguar saw.flac](https://commons.wikimedia.org/wiki/File:Jaguar_saw.flac) | About Zoos | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |

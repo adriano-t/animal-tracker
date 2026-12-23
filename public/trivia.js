@@ -382,6 +382,17 @@ export const TRIVIA = {
       ["🏜️", "I camminatori del Kalahari", "Qui le prede sono poche, così ogni leone gira in un territorio enorme: in media più di 2.000 chilometri quadrati, più grande di tutta la città di Roma!"],
     ],
   },
+  cormorano: {
+    id: [["⚖️", "Peso", "1,4–2,7 kg"], ["🪽", "Apertura alare", "circa 1,2 metri"], ["🎂", "Quanto vive", "anche più di 15 anni"], ["🍽️", "Cosa mangia", "pesci e calamari"]],
+    facts: [
+      ["🤿", "Un sub con le piume", "Si tuffa dalla superficie e insegue i pesci sott'acqua. Per spingersi usa le zampe, non le ali!"],
+      ["🌬️", "Ad asciugare le ali", "Le sue piume si bagnano più di quelle delle anatre: così scende meglio sott'acqua. Dopo però deve stare al sole con le ali aperte."],
+      ["💙", "Una gola blu", "Quando cerca una compagna, il maschio mostra una macchia blu brillante sotto il becco e punta la testa verso il cielo."],
+      ["🏠", "Un nido di alghe", "Costruisce il nido sulle rocce con alghe e piante marine, che spesso va a prendere sott'acqua."],
+      ["👣", "Dita tutte unite", "Le anatre hanno la pelle tra tre dita, lui tra tutte e quattro. È come avere pinne più grandi!"],
+      ["🐟", "Pesca in compagnia", "Spesso si riunisce in gruppi enormi, anche con pellicani e leoni marini, dove ci sono tanti pesci."],
+    ],
+  },
   "volpe-artica": {
     id: [["⚖️", "Peso", "3–5 kg, a volte di più"], ["📏", "Lunghezza", "50–65 centimetri, più la coda"], ["🎂", "Quanto vive", "3–4 anni in natura"], ["🍽️", "Cosa mangia", "lemming, uova, uccelli, avanzi degli orsi"]],
     facts: [

@@ -280,6 +280,15 @@ export const SOUNDS = {
     "licenseUrl": null,
     "page": "https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm"
   },
+  "cormorano": {
+    "file": "cormorano.mp3",
+    "v": "6514e6",
+    "note": "Non canta: brontola! Qui è in mezzo alla sua colonia.",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/560035"
+  },
   "lupo": {
     "file": "lupo.mp3",
     "v": "9c0d38",

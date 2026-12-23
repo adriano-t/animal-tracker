@@ -875,6 +875,30 @@ export const ANIMALS = [
     },
   },
   {
+    id: "cormorano",
+    name: "Cormorano di Brandt",
+    icon: "1f426", // fallback SVG illustration (if the photo is missing)
+    color: "#2563a8",
+    habitat: "Costa del Pacifico, Canada e USA",
+    move: "volato",
+    fact: "È un sub bravissimo: si tuffa e insegue i pesci sott'acqua spingendosi con le zampe palmate!",
+    wiki: "Brandt's_cormorant",
+    crop: { focus: "38% 6%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { xc: 560035, start: 2, dur: 15, highpass: 200, author: "Paul Marvin", license: "CC BY-NC-SA 4.0", note: "Non canta: brontola! Qui è in mezzo alla sua colonia." },
+    names: ["Tuffo", "Scoglio", "Alga", "Spruzzo", "Marea", "Corrente", "Boa", "Salsedine"],
+    source: {
+      type: "movebank-archive",
+      studyId: 3066962629,
+      sensorTypeId: 653,
+      taxon: "Phalacrocorax penicillatus",
+      tags: ["112802260", "112802259", "112802267", "112802255", "112802258", "112802273", "112802279", "112802256"], // of 30 birds, the longest journeys
+      gapHours: 3,
+      maxSpeed: 90,
+      credit: "Canadian Wildlife Service, Environment and Climate Change Canada (G. McClelland) – Movebank, studio \"Brandt's Cormorant BRAC, Salish Sea BC Canada (GPS)\" (ID 3066962629). Tracce semplificate, nomi inventati.",
+      license: "CC0",
+    },
+  },
+  {
     id: "volpe-artica",
     name: "Volpe artica",
     icon: "1f98a", // fallback SVG illustration (if the photo is missing)
