@@ -135,7 +135,7 @@ public/                web app (HTML/CSS/JS, PWA); public/config.js = API base U
 
 Nobody has to clear the cache by hand: every release has its own number, written in place of `__VERSION__` in `public/sw.js`
 and `public/config.js` by the GitHub workflow (or by `server.js`, when it serves the page). Browsers see that the service worker
-changed, drop the old files and reload the open app as soon as nobody is looking at a journey. Don't edit the number by hand.
+changed, drop the old files and reload the open app as soon as nobody is looking at a journey. Don't edit the number by hand. The bottom of the home page shows the version (`1.` + number of the GitHub publication) and its date.
 
 ## License
 

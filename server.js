@@ -101,13 +101,18 @@ function photoUrl(id) {
   return fs.existsSync(f) ? `img/${id}.jpg?v=${Math.round(fs.statSync(f).mtimeMs / 1000).toString(36)}` : null;
 }
 
-// Release number written into sw.js and config.js (see public/sw.js): changes whenever a file of the page changes
+// Writes the release number and date into sw.js and config.js (see public/sw.js): they change whenever a file of the page changes
 const STAMPED = new Set(["sw.js", "config.js"]);
-function appVersion() {
+function stamp(text) {
   const files = fs.readdirSync(PUB, { withFileTypes: true }).filter((d) => d.isFile()).map((d) => d.name).sort();
   const h = crypto.createHash("sha1");
-  for (const n of files) { const s = fs.statSync(path.join(PUB, n)); h.update(`${n}:${s.size}:${s.mtimeMs};`); }
-  return h.digest("hex").slice(0, 12);
+  let last = 0; // the newest file tells when the page was updated
+  for (const n of files) {
+    const s = fs.statSync(path.join(PUB, n));
+    h.update(`${n}:${s.size}:${s.mtimeMs};`);
+    last = Math.max(last, s.mtimeMs);
+  }
+  return text.replace("__VERSION__", h.digest("hex").slice(0, 12)).replace("__NUMBER__", "locale").replace("__DATE__", new Date(last).toISOString());
 }
 
 function photoMeta(id) {
@@ -395,7 +400,7 @@ const server = http.createServer(async (req, res) => {
     const type = MIME[path.extname(f).toLowerCase()] || "application/octet-stream";
     const cache = /\/(vendor|img|icons|audio)\//.test(f.replaceAll("\\", "/")) ? "public, max-age=604800" : "no-cache";
     let body = fs.readFileSync(f);
-    if (STAMPED.has(path.relative(PUB, f))) body = Buffer.from(body.toString().replace("__VERSION__", appVersion()));
+    if (STAMPED.has(path.relative(PUB, f))) body = Buffer.from(stamp(body.toString()));
     // iPhone and iPad only play audio from servers that answer partial requests ("Range: bytes=0-1")
     const range = type.startsWith("audio/") && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
     if (range && (range[1] || range[2])) {

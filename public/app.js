@@ -959,6 +959,16 @@ window.addEventListener("hashchange", (e) => {
   route();
 });
 
+// =================== VERSION ===================
+// Filled in at every release (see config.js). Nothing is shown if the numbers are missing.
+{
+  const date = new Date(self.APP_DATE);
+  if (!isNaN(date)) {
+    $("#app-version").textContent = `Versione ${self.APP_NUMBER} · aggiornata il ${fmtDate.format(date)} alle ${fmtTime.format(date)}`;
+    $("#app-version").hidden = false;
+  }
+}
+
 // =================== AUTOMATIC UPDATES ===================
 // An installed app can stay open for days: every time it comes back on screen (and every 15 minutes) we look for a
 // new release. The service worker (sw.js) downloads it and tells us; the page then reloads by itself, but never

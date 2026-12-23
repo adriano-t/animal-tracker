@@ -29,6 +29,8 @@ jobs:
       - name: Write the release number
         run: |
           sed -i "s/__VERSION__/${GITHUB_SHA::12}/" public/sw.js public/config.js
+          sed -i "s/__NUMBER__/1.${GITHUB_RUN_NUMBER}/; s/__DATE__/$(date -u +%Y-%m-%dT%H:%M:%SZ)/" public/config.js
+          if grep -q "__" public/config.js; then echo "release number not written"; exit 1; fi
           grep -q "${GITHUB_SHA::12}" public/sw.js && grep -q "${GITHUB_SHA::12}" public/config.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
