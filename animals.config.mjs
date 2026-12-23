@@ -43,6 +43,7 @@ export const ANIMALS = [
     fact: "Le mamme orso polare portano un collare GPS: così gli scienziati scoprono come cambia il ghiaccio marino. Sanno nuotare per giorni interi!",
     wiki: "Polar_bear",
     crop: { focus: "30% 45%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { local: "orso-polare.mp3", start: 42.4, dur: 8.1 }, // TODO: add author, license and page
     names: ["Nanuk", "Aurora", "Neve", "Kira", "Luna", "Siku", "Bianca", "Tundra"],
     source: {
       type: "usgs-kml",
@@ -862,6 +863,7 @@ export const ANIMALS = [
     wiki: "White-tailed_deer",
     photo: "White tailed doe odocoileus virginianus standing alertly in low brush and looking.jpg", // a female, like the one on the map
     crop: { focus: "40% 8%", zoom: 2.2 }, // photo crop inside the map marker
+    sound: { local: "cervo.mp3", dur: 5.7 }, // TODO: add author, license and page
     names: ["Ghianda", "Foglia", "Castagna", "Radura"],
     source: {
       type: "movebank-archive", // the collar still transmits, but it has not moved since the first days of October 2026
@@ -912,6 +914,7 @@ export const ANIMALS = [
     wiki: "Arctic_fox",
     photo: "Sleepy Arctic Fox (41624435701).jpg",
     crop: { focus: "15% 52%", zoom: 1.3 }, // photo crop inside the map marker
+    sound: { local: "volpe-artica.mp3", start: 1.2, dur: 2.7 }, // TODO: add author, license and page
     names: ["Fiocco", "Brina", "Ghiaccio", "Nebbia", "Boreale", "Pepita", "Batuffolo", "Artico"],
     source: {
       type: "movebank-archive",
@@ -958,7 +961,7 @@ export const ANIMALS = [
     fact: "Il giaguaro è un grande nuotatore: nel Pantanal, la palude più grande del mondo, attraversa fiumi pieni di caimani!",
     wiki: "Jaguar",
     crop: { focus: "75% 45%", zoom: 1.5 }, // photo crop inside the map marker
-    sound: { file: "Jaguar saw.flac", note: "Sembra una sega nel legno!" },
+    sound: { local: "giaguaro.mp3", dur: 21, note: "Sembra una sega nel legno!" }, // TODO: add author, license and page
     names: ["Macchia", "Onça", "Tigre", "Ambra", "Felix", "Giungla", "Ruggito", "Sole"],
     source: {
       type: "repo",
