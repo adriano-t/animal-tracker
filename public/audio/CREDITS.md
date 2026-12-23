@@ -6,7 +6,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 
 | Animal | Recording | Author | License |
 |---|---|---|---|
-| Orso polare (`orso-polare.mp3`) | orso-polare.mp3 (added by hand) | to be specified | to be specified |
+| Orso polare (`orso-polare.mp3`) | orso-polare.mp3 (added by hand) | to be specified | Free license |
 | Avvoltoio collorosso (`avvoltoio.mp3`) | [XC520288](https://xeno-canto.org/520288) | Cristian Pinto | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano (`gabbiano.mp3`) | [Gaviota sombría (Larus fuscus).wav](https://commons.wikimedia.org/wiki/File:Gaviota_sombr%C3%ADa_(Larus_fuscus).wav) | Tanguy Loïs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Cicogna in diretta (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
@@ -38,11 +38,11 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Zebra (`zebra.mp3`) | [XC1059103](https://xeno-canto.org/1059103) | Bernard BOUSQUET | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Leone (`leone.mp3`) | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | த*உழவன் | Public domain |
 | Bisonte americano (`bisonte.mp3`) | [bisonte.mp3 (added by hand)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm) | National Park Service / Shan Burson | Public domain |
-| Cervo dalla coda bianca (`cervo.mp3`) | cervo.mp3 (added by hand) | to be specified | to be specified |
+| Cervo dalla coda bianca (`cervo.mp3`) | cervo.mp3 (added by hand) | to be specified | Free license |
 | Cormorano di Brandt (`cormorano.mp3`) | [XC560035](https://xeno-canto.org/560035) | Paul Marvin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Volpe artica (`volpe-artica.mp3`) | volpe-artica.mp3 (added by hand) | to be specified | to be specified |
+| Volpe artica (`volpe-artica.mp3`) | volpe-artica.mp3 (added by hand) | to be specified | Free license |
 | Lupo (`lupo.mp3`) | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | U.S. Fish and Wildlife Service | Public domain |
-| Giaguaro (`giaguaro.mp3`) | giaguaro.mp3 (added by hand) | to be specified | to be specified |
+| Giaguaro (`giaguaro.mp3`) | giaguaro.mp3 (added by hand) | to be specified | Free license |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Aquila reale (`aquila-reale.mp3`) | [Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg](https://commons.wikimedia.org/wiki/File:Golden_Eagle_(Aquila_chrysaetos)_(W1CDR0001387_BD6).ogg) | Lawrence Shove, The British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Albatro delle Galápagos (`albatro.mp3`) | [XC236435](https://xeno-canto.org/236435) | Niels Krabbe | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |

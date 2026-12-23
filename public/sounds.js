@@ -5,7 +5,7 @@ export const SOUNDS = {
     "v": "77d174",
     "note": "",
     "author": null,
-    "license": null,
+    "license": "Free license",
     "licenseUrl": null,
     "page": null
   },
@@ -294,7 +294,7 @@ export const SOUNDS = {
     "v": "408c96",
     "note": "",
     "author": null,
-    "license": null,
+    "license": "Free license",
     "licenseUrl": null,
     "page": null
   },
@@ -312,7 +312,7 @@ export const SOUNDS = {
     "v": "b292ac",
     "note": "",
     "author": null,
-    "license": null,
+    "license": "Free license",
     "licenseUrl": null,
     "page": null
   },
@@ -330,7 +330,7 @@ export const SOUNDS = {
     "v": "0a8d23",
     "note": "Sembra una sega nel legno!",
     "author": null,
-    "license": null,
+    "license": "Free license",
     "licenseUrl": null,
     "page": null
   },
