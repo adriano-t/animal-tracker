@@ -9,12 +9,14 @@ import zlib from "node:zlib";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "./animals.config.mjs";
+import { MAX_SILENCE, mergeArchive, splitTracks } from "./lib/split.mjs";
 import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, UA } from "./lib/tracks.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(ROOT, "public");
 const LIVE_CACHE = path.join(ROOT, ".cache", "live");
-fs.mkdirSync(LIVE_CACHE, { recursive: true });
+const PAST_CACHE = path.join(ROOT, ".cache", "past"); // journeys of the live individuals, kept after they fall silent (don't delete: Movebank data older than the live window is not downloaded again)
+for (const d of [LIVE_CACHE, PAST_CACHE]) fs.mkdirSync(d, { recursive: true });
 
 // --- .env (optional) ------------------------------------------------------
 const envFile = path.join(ROOT, ".env");
@@ -123,41 +125,48 @@ function photoMeta(id) {
   }
 }
 
-// "Live" = Movebank study with a window of recent days; the others are journeys saved on disk
-const isLive = (a) => (a.source.type === "live" && !!a.source.days) || a.source.type === "movebank";
-// A live animal silent for a month moves to "Grandi viaggi del passato"; it returns to Live as soon as new positions arrive
-const LIVE_MAX_SILENCE = 30 * 86400; // seconds
-// (just added and not downloaded yet: it counts as live, the first download can take a while in the Movebank queue)
-const isActive = (a, span) => isLive(a) && (!fs.existsSync(path.join(LIVE_CACHE, `${a.id}.json`)) || (!!span.last && Date.now() / 1000 - span.last < LIVE_MAX_SILENCE));
-
-// First and last date of each animal (to sort by most recent). Re-read only when the file changes.
-const spanCache = new Map();
-function dateSpan(a) {
-  const live = path.join(LIVE_CACHE, `${a.id}.json`);
-  const file = isLive(a) && fs.existsSync(live) ? live : path.join(PUB, "data", `${a.id}.json`);
-  if (!fs.existsSync(file)) return { first: null, last: null };
-  const mtime = fs.statSync(file).mtimeMs;
-  const hit = spanCache.get(file);
-  if (hit && hit.mtime === mtime) return hit.span;
-  let span = { first: null, last: null };
-  try {
-    const inds = JSON.parse(fs.readFileSync(file, "utf8")).individuals || [];
-    if (inds.length) span = { first: Math.min(...inds.map((i) => i.start)), last: Math.max(...inds.map((i) => i.end)) };
-  } catch { /* file being written: retry on the next request */ }
-  spanCache.set(file, { mtime, span });
-  return span;
+// Where the live positions of a species come from: its own source or, for a dataset of the past, the optional `live` one
+function liveSource(a) {
+  const s = a.live || a.source;
+  if (s.type === "movebank") return MB_USER && MB_PASS ? s : null;
+  return s.type === "live" && s.days ? s : null;
 }
+
+const readTrack = (file) => { try { return JSON.parse(fs.readFileSync(file, "utf8")); } catch { return {}; } };
+const readInds = (file) => readTrack(file).individuals || [];
+const mtime = (file) => { try { return fs.statSync(file).mtimeMs; } catch { return 0; } };
+
+// Individuals of a species: those transmitting now and those of the past (lib/split.mjs). Rebuilt when a file changes
+// and every 10 minutes, because an individual moves to the past just by being silent.
+const splitCache = new Map();
+function tracksOf(a) {
+  const [live, past, fixed] = [path.join(LIVE_CACHE, `${a.id}.json`), path.join(PAST_CACHE, `${a.id}.json`), path.join(PUB, "data", `${a.id}.json`)];
+  const src = liveSource(a);
+  const key = [live, past, fixed].map(mtime).join() + (src ? `,${Math.floor(Date.now() / 600e3)}` : "");
+  const hit = splitCache.get(a.id);
+  if (hit?.key === key) return hit;
+  const downloaded = !!src && mtime(live) > 0;
+  const saved = readInds(fixed);
+  const last = readTrack(live);
+  // Silence is counted up to the last download: if Movebank or this server were down for days, nobody was really silent
+  const now = Date.now() / 1000;
+  const asOf = last.updated && now - last.updated / 1000 < MAX_SILENCE ? last.updated / 1000 : now;
+  const out = src
+    ? { ...splitTracks(downloaded ? last.individuals || [] : saved, readInds(past), saved, asOf) }
+    : { live: [], past: saved };
+  Object.assign(out, { key, downloaded, updated: last.updated || null });
+  splitCache.set(a.id, out);
+  return out;
+}
+
+// A species with both kinds of individuals has two cards: "lupo" (live) and "lupo-passato"
+const PAST_ID = "-passato";
 
 // Who is in Italy right now: last position of each live individual.
 // A quick first filter with a bounding box around Italy, then confirmed by country name (Nominatim, cached).
-const ITALY_MAX_AGE = LIVE_MAX_SILENCE; // same rule as the Live section: any live individual whose last fix is in Italy
+const ITALY_MAX_AGE = MAX_SILENCE; // same rule as the Live section: any live individual whose last fix is in Italy
 const IT_BOX = { s: 35.3, n: 47.2, w: 6.5, e: 18.8 };
-function italyNow(a) {
-  if (!isLive(a)) return [];
-  const file = path.join(LIVE_CACHE, `${a.id}.json`);
-  if (!fs.existsSync(file)) return [];
-  let inds = [];
-  try { inds = JSON.parse(fs.readFileSync(file, "utf8")).individuals || []; } catch { return []; }
+function italyNow(inds) {
   const out = [];
   for (const i of inds) {
     const [t, lat, lon0] = i.points[i.points.length - 1];
@@ -174,38 +183,58 @@ function italyNow(a) {
 }
 
 function catalog() {
-  return ANIMALS.filter((a) => a.source.type !== "movebank" || (MB_USER && MB_PASS)).map((a) => {
-    const span = dateSpan(a);
-    const live = isActive(a, span);
-    return {
-    id: a.id,
+  return ANIMALS.filter((a) => a.source.type !== "movebank" || (MB_USER && MB_PASS)).flatMap((a) => {
+    const t = tracksOf(a);
+    const src = liveSource(a);
+    // just added and not downloaded yet: it counts as live, the first download can take a while in the Movebank queue
+    const live = !!src && (t.live.length > 0 || !t.downloaded);
+    const cards = [];
+    if (live) cards.push(cardData(a, a.id, true, t.live, [src]));
+    if (t.past.length || !live) cards.push(cardData(a, live ? a.id + PAST_ID : a.id, false, t.past, a.live ? [a.source, ...(src ? [src] : [])] : [a.source]));
+    return cards;
+  });
+}
+
+function cardData(a, id, live, inds, sources) {
+  return {
+    id,
+    kind: a.id, // same photo, trivia and sound for both cards of a species
     name: a.name,
     color: a.color,
     habitat: a.habitat,
     move: a.move,
     fact: a.fact,
     live,
-    italy: live ? italyNow(a) : [],
+    italy: live ? italyNow(inds) : [],
     crop: a.crop || null,
     icon: fs.existsSync(path.join(PUB, "icons", `${a.id}.svg`)) ? `icons/${a.id}.svg` : null,
     photo: photoUrl(a.id),
     photoCredit: photoMeta(a.id),
-    ...span,
-    credit: a.source.credit,
-    license: a.source.license,
-    ready: isLive(a) || fs.existsSync(path.join(PUB, "data", `${a.id}.json`)),
-    };
-  });
+    first: inds.length ? Math.min(...inds.map((i) => i.start)) : null, // to sort by most recent
+    last: inds.length ? Math.max(...inds.map((i) => i.end)) : null,
+    credit: sources.map((s) => s.credit).join(" · "),
+    license: [...new Set(sources.map((s) => s.license))].join(" · "),
+    ready: live || inds.length > 0 || !!liveSource(a),
+  };
 }
 
 // Movebank answers one request at a time, so a refresh may wait minutes for its turn: whoever opens an animal
 // gets the last saved copy right away, while the refresh goes on in the background (the page re-reads it later).
 // Only an animal never downloaded before has to wait.
-async function liveTrack(a) {
+async function ensureLive(a) {
   const file = path.join(LIVE_CACHE, `${a.id}.json`);
   if (!fs.existsSync(file)) return refreshTrack(a, file);
   if (Date.now() - fs.statSync(file).mtimeMs >= LIVE_TTL) refreshTrack(a, file).catch(() => {});
-  return fs.readFileSync(file);
+}
+
+// Journeys of one card: "lupo" = the live ones (or the past ones when nobody is live), "lupo-passato" = only the past ones
+async function cardTracks(a, pastOnly) {
+  if (liveSource(a) && !pastOnly) {
+    try { await ensureLive(a); } catch (e) { if (!tracksOf(a).live.length && !tracksOf(a).past.length) throw e; }
+  }
+  const t = tracksOf(a);
+  const live = !pastOnly && t.live.length > 0;
+  return { id: pastOnly ? a.id + PAST_ID : a.id, updated: t.updated, live, individuals: live ? t.live : t.past };
 }
 
 const inflight = new Map();
@@ -213,20 +242,21 @@ function refreshTrack(a, file) {
   if (inflight.has(a.id)) return inflight.get(a.id);
   const job = (async () => {
     try {
-      const byInd = a.source.type === "movebank" ? await fetchMovebankAuth(a.source, MB_USER, MB_PASS) : await fetchMovebankPublic(a.source);
-      const individuals = buildTracks(byInd, a.source, a.names);
+      const src = liveSource(a);
+      const byInd = src.type === "movebank" ? await fetchMovebankAuth(src, MB_USER, MB_PASS) : await fetchMovebankPublic(src);
+      const individuals = buildTracks(byInd, src, a.names);
       if (!individuals.length) throw new Error("no data received");
-      const buf = Buffer.from(JSON.stringify({ id: a.id, updated: Date.now(), live: true, individuals }));
-      fs.writeFileSync(file, buf);
+      // first the archive: the previous download may still have points that are missing from the new one
+      const past = path.join(PAST_CACHE, `${a.id}.json`);
+      const archive = mergeArchive(mergeArchive(readInds(past), readInds(file)), individuals, byInd);
+      fs.writeFileSync(`${past}.tmp`, JSON.stringify({ id: a.id, individuals: archive }));
+      fs.renameSync(`${past}.tmp`, past); // never leaves a half-written archive
+      fs.writeFileSync(file, JSON.stringify({ id: a.id, updated: Date.now(), live: true, individuals }));
       scheduleTrackCellsRefresh();
       console.log(`🔄 ${a.name}: updated (${individuals.length} individuals)`);
-      return buf;
     } catch (e) {
       console.warn(`⚠ ${a.name}: refresh failed (${e.message}), using the last available copy`);
-      if (fs.existsSync(file)) return fs.readFileSync(file);
-      const fallback = path.join(PUB, "data", `${a.id}.json`);
-      if (fs.existsSync(fallback)) return fs.readFileSync(fallback);
-      throw e;
+      if (!fs.existsSync(file)) throw e;
     } finally {
       inflight.delete(a.id);
     }
@@ -237,7 +267,7 @@ function refreshTrack(a, file) {
 
 // --- Tracked areas for /api/place ------------------------------------------------------
 // Place names are only useful next to an animal, so keep a Set of rounded 0.5° grid cells
-// covering every known track (live cache + public/data). It is rebuilt after track updates.
+// covering every known track (live cache + archive + public/data). It is rebuilt after track updates.
 const GRID = 0.5;
 let trackCells = new Set();
 function addTrackCells(cells, file) {
@@ -254,7 +284,7 @@ function addTrackCells(cells, file) {
 }
 function rebuildTrackCells() {
   const cells = new Set();
-  for (const dir of [LIVE_CACHE, path.join(PUB, "data")]) {
+  for (const dir of [LIVE_CACHE, PAST_CACHE, path.join(PUB, "data")]) {
     let names = [];
     try { names = fs.readdirSync(dir); } catch { continue; }
     for (const name of names) if (name.endsWith(".json")) addTrackCells(cells, path.join(dir, name));
@@ -385,9 +415,13 @@ const server = http.createServer(async (req, res) => {
 
     const m = p.match(/^\/api\/track\/([a-z0-9-]+)$/);
     if (m) {
-      const a = ANIMALS.find((x) => x.id === m[1]);
+      const pastOnly = m[1].endsWith(PAST_ID);
+      const a = ANIMALS.find((x) => x.id === (pastOnly ? m[1].slice(0, -PAST_ID.length) : m[1]));
       if (!a) return send(req, res, 404, { error: "unknown animal" });
-      if (isLive(a)) return send(req, res, 200, await liveTrack(a), undefined, { "Cache-Control": "no-cache" });
+      if (liveSource(a)) {
+        const t = await cardTracks(a, pastOnly);
+        return send(req, res, t.individuals.length ? 200 : 404, t.individuals.length ? t : { error: "no journeys" }, undefined, { "Cache-Control": "no-cache" });
+      }
       const f = path.join(PUB, "data", `${a.id}.json`);
       if (!fs.existsSync(f)) return send(req, res, 404, { error: "data not downloaded yet: run npm run data" });
       return send(req, res, 200, fs.readFileSync(f), undefined, { "Cache-Control": "no-cache" });
@@ -421,7 +455,7 @@ const server = http.createServer(async (req, res) => {
 // Refresh the live animals automatically, even if nobody has the app open
 function refreshAllLive() {
   for (const a of ANIMALS) {
-    if (isLive(a)) liveTrack(a).catch(() => {}); // they go through the queue anyway, one at a time
+    if (liveSource(a)) ensureLive(a).catch(() => {}); // they go through the queue anyway, one at a time
   }
 }
 setInterval(refreshAllLive, LIVE_TTL + 5000);

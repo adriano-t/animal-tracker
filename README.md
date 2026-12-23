@@ -32,6 +32,8 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 - ▶ starts the journey (one day per second); ⏮ ⏭ go forward or back one day; you can also drag the time bar.
 - 🛰️ changes the map (Satellite, the default → Atlante → Strade (streets)); 🎯 makes the map follow the animal (off at start).
 - If the individuals were tracked in different years, *Tutti* mode becomes a **race**: they all start from day 1.
+- **Live or past, one individual at a time:** whoever has been silent for more than 30 days (`MAX_SILENCE` in `lib/split.mjs`) moves to **Grandi viaggi del passato**, and comes back if it transmits again. A species with both kinds has two cards, e.g. `#/poiana-codarossa` and `#/poiana-codarossa-passato`. The server keeps the journeys of the silent ones in `.cache/past/`: don't delete it, they are not downloaded again.
+- To add live individuals to a dataset of the past (e.g. a new polar bear), add a `live: { type: "movebank", studyId, days, … }` source next to `source` in `animals.config.mjs`.
 - **IN DIRETTA** (live) animals update by themselves: the server re-downloads the data every hour (even if nobody has the app open) and an open page refreshes every 10 minutes. While an update is waiting its turn, the last saved positions are shown. The server needs to be running.
 - Keyboard: `space` play/pause, `←` `→` previous/next day, `Esc` goes back.
 
@@ -113,6 +115,7 @@ For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run
 server.js              local server (static files + API + live data refresh)
 animals.config.mjs     animal catalog and sources
 lib/tracks.mjs         track cleaning, Movebank reading
+lib/split.mjs          who is live and who belongs to the past, archive of the silent ones
 lib/names.mjs          shared pool of individual names
 scripts/build-data.mjs download and preparation of data/photos/Leaflet
 scripts/find-live.mjs  list live Movebank studies your account can download

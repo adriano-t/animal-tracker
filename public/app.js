@@ -85,6 +85,7 @@ function whenText(date, short = false) {
 }
 
 function years(a) {
+  if (Date.now() / 1000 - a.last < 365 * 86400) return "Fino al " + fmtDate.format(new Date(a.last * 1000)); // went silent recently
   const y1 = new Date(a.first * 1000).getFullYear();
   const y2 = new Date(a.last * 1000).getFullYear();
   if (a.live) return "Aggiornato " + fmtDate.format(new Date(a.last * 1000));
@@ -93,6 +94,8 @@ function years(a) {
 
 let pendingTag = null; // individual to select right away (from the "In Italia adesso" cards)
 
+// species of a card: its live and past cards share trivia and sound
+const kindOf = (a) => a.kind || a.id;
 // point of the photo to keep in view (the face) wherever the photo gets cropped
 const photoFocus = (a) => a.crop?.focus || "50% 50%";
 
@@ -111,7 +114,7 @@ function card(a, it = null) {
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button>
-  ${TRIVIA[a.id] ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
+  ${TRIVIA[kindOf(a)] ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
 }
 
 // =================== MAP ===================
@@ -236,7 +239,7 @@ async function openAnimal(id) {
   $("#t-habitat").textContent = `📍 ${a.habitat}`;
   $("#t-photo").src = a.photo || "icon.svg";
   $("#t-photo").style.objectPosition = photoFocus(a);
-  $("#btn-trivia").hidden = !TRIVIA[a.id];
+  $("#btn-trivia").hidden = !TRIVIA[kindOf(a)];
   $("#credit").innerHTML = `${esc(a.credit)}<br>Licenza: ${esc(a.license)}`;
   $("#photo-credit").innerHTML = a.photoCredit?.file
     ? `Foto: <a href="${esc(a.photoCredit.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`
@@ -703,9 +706,9 @@ function popupHtml(d) {
 // One screen of fun facts per kind of animal (trivia.js). It adds a history entry, so the phone's "back" closes it.
 const triviaDlg = $("#trivia");
 function openTrivia(id) {
-  const t = TRIVIA[id];
   const a = animals.find((x) => x.id === id);
-  if (!t || !a || triviaDlg.open) return;
+  const t = a && TRIVIA[kindOf(a)];
+  if (!t || triviaDlg.open) return;
   stop();
   triviaDlg.style.setProperty("--c", a.color);
   $("#trivia-title").textContent = t.name || a.name;
@@ -716,7 +719,7 @@ function openTrivia(id) {
   $("#trivia-list").innerHTML = t.facts.map(([ico, title, text]) => `<li><span class="trivia-ico" aria-hidden="true">${ico === "🇮🇹" ? '<span class="flag-it"></span>' : ico}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join("");
   $("#trivia-source").hidden = !t.source; // optional: [name, page] some of the facts come from
   $("#trivia-source").innerHTML = t.source ? `Con dati di: <a href="${esc(t.source[1])}" target="_blank" rel="noopener">${esc(t.source[0])}</a>` : "";
-  setupSound(id);
+  setupSound(kindOf(a));
   history.pushState({ ...history.state, trivia: true }, "");
   triviaDlg.showModal();
   triviaDlg.scrollTop = 0;

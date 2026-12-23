@@ -19,6 +19,8 @@
 //               note (shown under the button), author (only if missing on Commons) }
 //               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true)
 //               or, for any other recording, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
+//  live       : (optional) for a dataset of the past ("repo", "usgs-kml"): a "live" or "movebank" source of the same species, same fields as
+//               `source`. The species then has two cards: who transmits now is live, the others stay in "Grandi viaggi del passato"
 //  icon       : Twemoji illustration code (SVG), used on the map only if the photo is missing
 
 const REPO = "https://datarepository.movebank.org/server/api/core/bitstreams/";
