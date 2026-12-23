@@ -9,7 +9,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Orso polare (`orso-polare.mp3`) | orso-polare.mp3 (added by hand) | to be specified | Free license |
 | Avvoltoio collorosso (`avvoltoio.mp3`) | [XC520288](https://xeno-canto.org/520288) | Cristian Pinto | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano (`gabbiano.mp3`) | [Gaviota sombría (Larus fuscus).wav](https://commons.wikimedia.org/wiki/File:Gaviota_sombr%C3%ADa_(Larus_fuscus).wav) | Tanguy Loïs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| Cicogna in diretta (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
+| Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Fenicottero rosa (`fenicottero.mp3`) | [Phoenicopterus roseus - Greater Flamingo XC432217.mp3](https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3) | Joost van Bruggen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Aquila di mare testabianca (`aquila-calva.mp3`) | aquila-calva.mp3 (added by hand) | YouTube, «Call of a Bald Eagle» | to be specified |
 | Nibbio reale (`nibbio.mp3`) | [Milvus milvus - Red Kite XC518958.mp3](https://commons.wikimedia.org/wiki/File:Milvus_milvus_-_Red_Kite_XC518958.mp3) | Pascal Christe | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |

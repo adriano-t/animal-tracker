@@ -109,7 +109,7 @@ export const ANIMALS = [
   },
   {
     id: "cicogna-live",
-    name: "Cicogna in diretta",
+    name: "Cicogna bianca",
     icon: "1f426", // fallback SVG illustration (if the photo is missing)
     color: "#d6336c",
     habitat: "Dalla Baviera alla Spagna",

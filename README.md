@@ -93,7 +93,7 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 
 ```js
 {
-  id: "cicogna-live", name: "Cicogna (in diretta)", color: "#e84f8a",
+  id: "cicogna-live", name: "Cicogna bianca", color: "#e84f8a",
   habitat: "Germania → Africa", move: "volato", fact: "…", wiki: "White_stork",
   names: ["Piuma", "Becco"],
   source: { type: "movebank", studyId: 123456, sensorTypeId: 653, days: 90,
