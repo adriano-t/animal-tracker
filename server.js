@@ -235,6 +235,7 @@ function cardData(a, id, live, inds, sources) {
     icon: fs.existsSync(path.join(PUB, "icons", `${a.id}.svg`)) ? `icons/${a.id}.svg` : null,
     photo: photoUrl(a.id),
     photoCredit: photoMeta(a.id),
+    female: a.female && photoUrl(`${a.id}-f`) ? { photo: photoUrl(`${a.id}-f`), crop: a.female.crop || null, photoCredit: photoMeta(`${a.id}-f`) } : null,
     first: inds.length ? Math.min(...inds.map((i) => i.start)) : null, // to sort by most recent
     last: inds.length ? Math.max(...inds.map((i) => i.end)) : null,
     credit: sources.map((s) => s.credit).join(" · "),

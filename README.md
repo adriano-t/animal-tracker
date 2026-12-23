@@ -107,6 +107,8 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 
 **Photo:** by default it is the one on the `wiki` page. If the face gets cut off (cards are 4:3), pick another Wikimedia Commons file with `photo: "File name.jpg"`, then run `npm run data -- --photos --force <id>` and `npm run credits`.
 
+**Photo of females:** where males and females look clearly different (lions, lesser kestrels), `female: { photo: "File name.jpg", crop: { … } }` gives the individuals known to be female their own photo.
+
 **Photos on the map:** each animal has `crop: { focus: "40% 30%", zoom: 1.4 }`. `focus` is the point of the photo to keep at the center of the marker, measured as a percentage from the left and from the top; `zoom` says how much to enlarge it. The same `focus` point also stays in view on the cards and popups. After a change, just restart the server.
 
 For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run data -- <id>`.

@@ -223,6 +223,7 @@ async function main() {
   for (const a of list) {
     log(`\n▸ ${a.name}`);
     await photo(a);
+    if (a.female) await photo({ ...a, ...a.female, id: `${a.id}-f` });
     await icon(a);
     if (PHOTOS_ONLY) continue;
     const src = a.source;

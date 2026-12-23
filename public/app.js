@@ -101,10 +101,13 @@ let pendingTag = null; // individual to select right away (from the "In Italia a
 const kindOf = (a) => a.kind || a.id;
 // point of the photo to keep in view (the face) wherever the photo gets cropped
 const photoFocus = (a) => a.crop?.focus || "50% 50%";
+// the animal with the right photo for one individual: a few species have a different one for females (e.g. lions)
+const lookOf = (a, ind) => (ind?.sex === "f" && a.female ? { ...a, ...a.female } : a);
 
 function card(a, it = null) {
-  const photo = a.photo
-    ? `<div class="card-photo" style="background-image:url('${esc(a.photo)}');background-position:${esc(photoFocus(a))}"></div>`
+  const look = lookOf(a, it);
+  const photo = look.photo
+    ? `<div class="card-photo" style="background-image:url('${esc(look.photo)}');background-position:${esc(photoFocus(look))}"></div>`
     : `<div class="card-photo no-photo"></div>`;
   return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
       aria-label="${esc(a.name)}, ${esc(a.habitat)}${a.live ? ", in diretta" : ""}">
@@ -210,7 +213,7 @@ function cropStyle(a) {
 }
 
 function pinIcon(ind, small, inactive) {
-  const a = S.animal;
+  const a = lookOf(S.animal, ind);
   // on the map, the animal's photo (if missing, the illustration)
   const face = a.photo ? `<img src="${esc(a.photo)}" alt="" style="${cropStyle(a)}">` : a.icon ? `<img class="pin-art" src="${esc(a.icon)}" alt="">` : "";
   return L.divIcon({
@@ -220,6 +223,12 @@ function pinIcon(ind, small, inactive) {
     html: `<div class="pin-wrap ${small ? "small" : ""} ${inactive ? "inactive" : ""}" style="--c:${ind.color}">
       <div class="pin">${face}</div><span class="pin-name">${esc(ind.name)}${sexMark(ind)}</span></div>`,
   });
+}
+
+function showTopPhoto(a) {
+  const src = a.photo || "icon.svg";
+  if ($("#t-photo").getAttribute("src") !== src) $("#t-photo").src = src;
+  $("#t-photo").style.objectPosition = photoFocus(a);
 }
 
 async function openAnimal(id) {
@@ -240,13 +249,11 @@ async function openAnimal(id) {
   $(".topbar-title").style.setProperty("--c", a.color);
   $("#t-name").textContent = a.name;
   $("#t-habitat").textContent = `📍 ${a.habitat}`;
-  $("#t-photo").src = a.photo || "icon.svg";
-  $("#t-photo").style.objectPosition = photoFocus(a);
+  showTopPhoto(a);
   $("#btn-trivia").hidden = !TRIVIA[kindOf(a)];
   $("#credit").innerHTML = `${linked(a.credit)}<br>Licenza: ${linked(a.license)}`;
-  $("#photo-credit").innerHTML = a.photoCredit?.file
-    ? `Foto: <a href="${esc(a.photoCredit.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`
-    : "";
+  const photoLink = (label, c) => (c?.file ? [`${label}: <a href="${esc(c.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`] : []);
+  $("#photo-credit").innerHTML = [...photoLink("Foto", a.photoCredit), ...photoLink("Foto della femmina", a.female?.photoCredit)].join("<br>");
   $("#live-badge").hidden = !a.live;
   $("#who").innerHTML = "";
   $("#date-big").textContent = "Carico il viaggio…";
@@ -379,6 +386,7 @@ function selectInd(i, opts = {}) {
   if (wasRel !== S.rel) opts.keepTime = false;
   const color = i === -1 ? S.animal.color : vis[0].color;
   $("#tracker").style.setProperty("--c", color);
+  showTopPhoto(i === -1 ? S.animal : lookOf(S.animal, vis[0]));
 
   if (opts.keepTime) S.t = opts.toEnd ? S.t1 : Math.min(Math.max(prevT, S.t0), S.t1);
   else S.t = opts.toEnd || S.animal.live ? S.t1 : S.t0;
@@ -691,7 +699,7 @@ function updatePanel() {
 
 // popup that opens when tapping the animal: real photo + who it is
 function popupHtml(d) {
-  const a = S.animal;
+  const a = lookOf(S.animal, d);
   const pos = d.pos || posAt(d, timeOf(d));
   const from = fmtDate.format(new Date(d.start * 1000));
   const to = fmtDate.format(new Date(d.end * 1000));

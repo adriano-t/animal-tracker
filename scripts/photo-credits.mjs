@@ -14,7 +14,8 @@ const strip = (html = "") => html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").t
 
 // one batched request for all photos (Commons rate-limits many small requests)
 const items = [];
-for (const a of ANIMALS) {
+const withFemales = ANIMALS.flatMap((a) => (a.female ? [a, { ...a, id: `${a.id}-f`, name: `${a.name} (femmina)` }] : [a]));
+for (const a of withFemales) {
   const metaFile = path.join(IMG, `${a.id}.json`);
   if (!fs.existsSync(metaFile)) continue;
   const meta = JSON.parse(fs.readFileSync(metaFile, "utf8"));

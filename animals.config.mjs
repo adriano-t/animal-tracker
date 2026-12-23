@@ -21,6 +21,7 @@
 //  photo      : (optional) name of a Wikimedia Commons file to use instead of the photo on the Wikipedia page.
 //               Best in landscape format (about 4:3) with the face well inside the frame: the cards are 4:3
 //  crop       : { focus: "x% y%", zoom } point of the photo to center in the map marker, and zoom level
+//  female     : (optional) { photo, crop } shown for the individuals known to be female: only for species where the difference is evident
 //  sound      : (optional) the animal's voice: { file: Wikimedia Commons file, start, dur (seconds), highpass (Hz, cuts wind and rumble),
 //               note (shown under the button), author (only if missing on Commons) }
 //               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true)
@@ -440,6 +441,7 @@ export const ANIMALS = [
     fact: "Il grillaio è un piccolo falco che mangia soprattutto grilli e cavallette. D'inverno vola fino in Africa!",
     wiki: "Lesser_kestrel",
     crop: { focus: "54% 38%", zoom: 2.0 }, // photo crop inside the map marker
+    female: { photo: "Femmina Falco Grillaio 5555.jpg", crop: { focus: "61% 5%", zoom: 1.7 } }, // brown and spotted, without the grey head
     sound: { file: "Falco naumanni.ogg" },
     names: ["Grillo", "Cavalletta", "Scintilla", "Zefiro"],
     source: {
@@ -808,6 +810,7 @@ export const ANIMALS = [
     fact: "Nel Kalahari le prede sono poche e sparse: per trovarle un leone può camminare anche 48 km in un giorno solo!",
     wiki: "Lion",
     crop: { focus: "39% 42%", zoom: 1.6 }, // photo crop inside the map marker
+    female: { photo: "A lioness aproaching towards us.jpg", crop: { focus: "50% 10%", zoom: 2.2 } }, // no mane
     sound: { file: "Lion raring-sound1TamilNadu178.ogg", note: "Questo leone vive in uno zoo: ruggisce proprio come i suoi cugini liberi." },
     names: ["Savana", "Tau", "Kalahari", "Duna", "Zampa", "Acacia", "Tramonto", "Sabbia"],
     source: {
