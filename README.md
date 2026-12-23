@@ -100,7 +100,7 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 
 **Fun facts:** add an entry with the same `id` in `public/trivia.js` (4 identity-card values + 6 facts). Without it the animal simply has no 💡 button.
 
-**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
+**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), `sound: { xc: 977785, author, license }` for a xeno-canto.org recording, or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
 
 **Photo:** by default it is the one on the `wiki` page. If the face gets cut off (cards are 4:3), pick another Wikimedia Commons file with `photo: "File name.jpg"`, then run `npm run data -- --photos --force <id>` and `npm run credits`.
 
@@ -131,6 +131,12 @@ public/                web app (HTML/CSS/JS, PWA); public/config.js = API base U
 - Server-side variables (see `.env.example`): `HOST=127.0.0.1` behind a proxy, `ALLOWED_ORIGINS` = the Pages origin
   (CORS), `TRUST_PROXY=1` to rate-limit by the real client IP. `/api/place` only answers near known tracks.
 
+### Releases and cache
+
+Nobody has to clear the cache by hand: every release has its own number, written in place of `__VERSION__` in `public/sw.js`
+and `public/config.js` by the GitHub workflow (or by `server.js`, when it serves the page). Browsers see that the service worker
+changed, drop the old files and reload the open app as soon as nobody is looking at a journey. Don't edit the number by hand.
+
 ## License
 
 The **source code** is released under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later).
@@ -141,7 +147,7 @@ Data, photos and third-party files are **not** covered by the GPL and keep their
 |---|---|---|
 | Animal tracks | `public/data/` | see the table below and *"Da dove vengono i dati?"* in each card |
 | Animal photos (resized) | `public/img/` | CC BY / CC BY-SA / public domain, author per photo in [`public/img/CREDITS.md`](public/img/CREDITS.md) |
-| Animal sounds (shortened) | `public/audio/` | CC BY / CC BY-SA / CC0 / public domain (those added by hand: see the list), author per recording in [`public/audio/CREDITS.md`](public/audio/CREDITS.md) |
+| Animal sounds (shortened) | `public/audio/` | CC BY / CC BY-SA / public domain, several **CC BY-NC-SA / BY-NC-ND (non-commercial only)**, and some added by hand; author per recording in [`public/audio/CREDITS.md`](public/audio/CREDITS.md) |
 | Map fallback illustrations | `public/icons/` | [Twemoji](https://github.com/jdecked/twemoji), CC-BY 4.0 |
 | Leaflet | `public/vendor/leaflet/` | BSD-2-Clause |
 | Base maps (loaded at runtime) | Esri, OpenStreetMap | their terms of use |

@@ -714,6 +714,8 @@ function openTrivia(id) {
   if (a.photo) { img.src = a.photo; img.style.objectPosition = photoFocus(a); }
   $("#trivia-id").innerHTML = t.id.map(([ico, label, val]) => `<div><dt><span aria-hidden="true">${ico}</span> ${esc(label)}</dt><dd>${esc(val)}</dd></div>`).join("");
   $("#trivia-list").innerHTML = t.facts.map(([ico, title, text]) => `<li><span class="trivia-ico" aria-hidden="true">${ico === "🇮🇹" ? '<span class="flag-it"></span>' : ico}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join("");
+  $("#trivia-source").hidden = !t.source; // optional: [name, page] some of the facts come from
+  $("#trivia-source").innerHTML = t.source ? `Con dati di: <a href="${esc(t.source[1])}" target="_blank" rel="noopener">${esc(t.source[0])}</a>` : "";
   setupSound(id);
   history.pushState({ ...history.state, trivia: true }, "");
   triviaDlg.showModal();
@@ -729,7 +731,7 @@ function setupSound(id) {
   audio.src = `audio/${s.file}?v=${s.v}`;
   $("#sound-note").textContent = s.note || "";
   const by = esc(s.author || "");
-  $("#sound-credit").innerHTML = by ? `Registrazione: ${s.page ? `<a href="${esc(s.page)}" target="_blank" rel="noopener">${by}</a>` : by}${s.license ? ` · ${esc(s.license)}` : ""}, accorciata` : "";
+  $("#sound-credit").innerHTML = by ? `Registrazione: ${s.page ? `<a href="${esc(s.page)}" target="_blank" rel="noopener">${by}</a>` : by}${s.license ? ` · ${esc(s.license)}` : ""}${s.asIs ? "" : ", accorciata"}` : "";
   soundUi();
 }
 function soundUi() {
@@ -946,6 +948,7 @@ function showHome() {
   $("#tracker").hidden = true;
   $("#home").hidden = false;
   document.title = "Dove sono gli animali?";
+  applyUpdate();
 }
 function route() {
   const id = location.hash.replace(/^#\/?/, "").split("@")[0];
@@ -956,7 +959,33 @@ window.addEventListener("hashchange", (e) => {
   route();
 });
 
+// =================== AUTOMATIC UPDATES ===================
+// An installed app can stay open for days: every time it comes back on screen (and every 15 minutes) we look for a
+// new release. The service worker (sw.js) downloads it and tells us; the page then reloads by itself, but never
+// while a journey or the trivia is on screen: it waits for the home page or for the app to go in the background.
+let updateReady = false;
+function applyUpdate() {
+  if (!updateReady || !(document.hidden || ($("#tracker").hidden && !triviaDlg.open))) return;
+  updateReady = false;
+  location.reload();
+}
+if ("serviceWorker" in navigator && isSecureContext) {
+  const sw = navigator.serviceWorker;
+  sw.addEventListener("message", (e) => {
+    if (!e.data?.version || e.data.version === self.APP_VERSION) return; // this page is already the new one
+    updateReady = true;
+    applyUpdate();
+  });
+  sw.startMessages();
+  sw.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+    const check = () => { if (!document.hidden) reg.update().catch(() => {}); }; // fails offline: next time
+    document.addEventListener("visibilitychange", check);
+    setInterval(check, 15 * 60e3);
+  }).catch(() => {});
+  document.addEventListener("visibilitychange", applyUpdate);
+  triviaDlg.addEventListener("close", applyUpdate);
+}
+
 await loadHome();
 route();
 
-if ("serviceWorker" in navigator && isSecureContext) navigator.serviceWorker.register("sw.js").catch(() => {});

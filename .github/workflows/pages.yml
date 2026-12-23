@@ -25,6 +25,11 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # every release gets its own number, so phones and browsers drop the old version by themselves (see public/sw.js)
+      - name: Write the release number
+        run: |
+          sed -i "s/__VERSION__/${GITHUB_SHA::12}/" public/sw.js public/config.js
+          grep -q "${GITHUB_SHA::12}" public/sw.js && grep -q "${GITHUB_SHA::12}" public/config.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

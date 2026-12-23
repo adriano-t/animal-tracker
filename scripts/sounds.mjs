@@ -1,5 +1,5 @@
 // Prepares the animal voices played in "Curiosità": downloads each recording chosen in animals.config.mjs
-// (`sound` field, a Wikimedia Commons file) and saves a short, volume-levelled MP3 in public/audio/.
+// (`sound` field: a Wikimedia Commons file, a xeno-canto.org number or a local file) and saves a short, volume-levelled MP3 in public/audio/.
 // Also writes public/sounds.js (read by the page) and public/audio/CREDITS.md (required attribution).
 //
 // Needs ffmpeg on the PATH: only here, the app itself has no dependencies.
@@ -26,8 +26,11 @@ const only = args.filter((a) => !a.startsWith("--"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const strip = (html = "") => html.replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
 
+// "CC BY-NC-SA 4.0" -> address of the license
+const ccUrl = (l) => { const m = /^CC (BY[A-Z-]*) ([\d.]+)$/.exec(l || ""); return m ? `https://creativecommons.org/licenses/${m[1].toLowerCase()}/${m[2]}/` : null; };
+
 const list = ANIMALS.filter((a) => a.sound);
-const titles = [...new Set(list.filter((a) => !a.sound.local).map((a) => `File:${a.sound.file}`))];
+const titles = [...new Set(list.filter((a) => a.sound.file).map((a) => `File:${a.sound.file}`))];
 
 // one batched request for all recordings (Commons rate-limits many small requests)
 const info = {};
@@ -44,18 +47,18 @@ for (let k = 0; k < titles.length; k += 50) {
 const made = {}; // Commons file -> mp3 name (two animals can share a recording)
 const sounds = {};
 for (const a of list) {
-  const { local, file = local, start = 0, dur = 15, highpass = 0, note = "" } = a.sound;
-  const i = local ? {} : info[`File:${file}`];
+  const { local, xc, asIs, file = local || `XC${xc}`, start = 0, dur = 15, highpass = 0, note = "" } = a.sound;
+  const i = local ? {} : xc ? { url: `https://xeno-canto.org/${xc}/download` } : info[`File:${file}`];
   if (!i || (local && !fs.existsSync(path.join(LOCAL, local)))) { console.log(`❌ ${a.name}: "${file}" not found ${local ? "in scripts/sounds/" : "on Commons"}`); continue; }
   const mp3 = (made[file] ||= `${a.id}.mp3`);
   const dest = path.join(OUT, mp3);
   if (mp3 === `${a.id}.mp3` && (!fs.existsSync(dest) || (FORCE && (!only.length || only.includes(a.id))))) {
-    const raw = local ? path.join(LOCAL, local) : path.join(RAW, a.id + path.extname(new URL(i.url).pathname));
+    const raw = local ? path.join(LOCAL, local) : path.join(RAW, a.id + (path.extname(new URL(i.url).pathname) || ".audio"));
     const src = raw + ".txt"; // which recording the cached file is
     if (!local && (!fs.existsSync(raw) || !fs.existsSync(src) || fs.readFileSync(src, "utf8") !== file)) {
       const r = await fetch(i.url, { headers: { "User-Agent": UA } });
       if (r.status === 429) { // downloading too fast: Commons says how long to wait
-        console.log(`⏳ Commons asks to wait ${r.headers.get("retry-after") || "a few"} seconds: run this again later, it resumes from here`);
+        console.log(`⏳ ${new URL(i.url).hostname} asks to wait ${r.headers.get("retry-after") || "a few"} seconds: run this again later, it resumes from here`);
         process.exit(1);
       }
       if (!r.ok) { console.log(`❌ ${a.name}: HTTP ${r.status}`); continue; }
@@ -65,7 +68,8 @@ for (const a of list) {
     }
     // fade in first and out last (reversed), so it works whatever the real length is
     const af = (highpass ? `highpass=f=${highpass},highpass=f=${highpass},` : "") + "loudnorm=I=-18:TP=-2,afade=t=in:d=0.15,areverse,afade=t=in:d=0.6,areverse";
-    try {
+    if (asIs) fs.copyFileSync(raw, dest); // must already be an MP3
+    else try {
       execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(start), "-t", String(dur), "-i", raw, "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "44100", "-af", af, "-b:a", "96k", dest], { stdio: "pipe" });
     } catch (e) {
       console.log(`❌ ${a.name}: ${String(e.stderr || e.message).trim().split("\n")[0]}`); // e.g. a video without sound
@@ -82,8 +86,9 @@ for (const a of list) {
     note,
     author: a.sound.author || strip(m.Artist?.value) || (local ? null : "Autore sconosciuto"),
     license: a.sound.license || strip(m.LicenseShortName?.value) || (local ? null : "vedi la pagina del file"),
-    licenseUrl: m.LicenseUrl?.value || null,
-    page: local ? a.sound.page || null : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`,
+    licenseUrl: m.LicenseUrl?.value || ccUrl(a.sound.license),
+    ...(asIs ? { asIs } : {}),
+    page: local ? a.sound.page || null : xc ? `https://xeno-canto.org/${xc}` : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`,
   };
 }
 
@@ -95,15 +100,16 @@ const cell = (s) => s.replace(/\|/g, "\\|");
 fs.writeFileSync(path.join(OUT, "CREDITS.md"), [
   "# Sound credits",
   "",
-  "Animal sounds come from Wikimedia Commons, except those marked as added by hand. Each one keeps its own license (not the project's GPL).",
-  "All of them were shortened, converted to mono MP3 and levelled in volume.",
+  "Animal sounds come from Wikimedia Commons and xeno-canto.org (numbers starting with XC), except those marked as added by hand. Each one keeps its own license (not the project's GPL).",
+  "All of them were shortened, converted to mono MP3 and levelled in volume, except those marked as unmodified.",
+  "Licenses with \"NC\" only allow non-commercial use: replace those recordings before adding ads or charging for the app.",
   "",
   "| Animal | Recording | Author | License |",
   "|---|---|---|---|",
   ...list.filter((a) => sounds[a.id]).map((a) => {
     const s = sounds[a.id];
     const pd = s.licenseUrl ? `[${s.license}](${s.licenseUrl})` : s.license || "to be specified";
-    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.file);
+    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : ""}` : a.sound.file);
     return `| ${a.name} (\`${s.file}\`) | ${s.page ? `[${name}](${s.page})` : name} | ${cell(s.author || "to be specified")} | ${pd} |`;
   }),
   "",

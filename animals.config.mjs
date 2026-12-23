@@ -17,7 +17,8 @@
 //  crop       : { focus: "x% y%", zoom } point of the photo to center in the map marker, and zoom level
 //  sound      : (optional) the animal's voice: { file: Wikimedia Commons file, start, dur (seconds), highpass (Hz, cuts wind and rumble),
 //               note (shown under the button), author (only if missing on Commons) }
-//               or, for a recording that is not on Commons, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
+//               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true)
+//               or, for any other recording, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
 //  icon       : Twemoji illustration code (SVG), used on the map only if the photo is missing
 
 const REPO = "https://datarepository.movebank.org/server/api/core/bitstreams/";
@@ -56,6 +57,7 @@ export const ANIMALS = [
     wiki: "Turkey_vulture",
     photo: "20230607 turkey vulture PD26408 1.jpg",
     crop: { focus: "52% 42%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { xc: 520288, start: 33, highpass: 150, author: "Cristian Pinto", license: "CC BY-NC-SA 4.0", note: "Non ha una vera voce: soffia come un gatto arrabbiato!" },
     names: ["Rubino", "Zorro", "Pepe", "Cometa", "Fiamma", "Razzo", "Bruno", "Vento"],
     source: {
       type: "live",
@@ -254,6 +256,7 @@ export const ANIMALS = [
     fact: "L'aquila giocoliera fa acrobazie in volo come un giocoliere! Qui c'è anche un avvoltoio testabianca, seguito insieme a lei.",
     wiki: "Bateleur",
     crop: { focus: "45% 38%", zoom: 2.2 }, // photo crop inside the map marker
+    sound: { xc: 940364, start: 1.4, highpass: 300, author: "Vikram", license: "CC BY-NC-SA 4.0" },
     names: ["Giocoliere", "Acrobata", "Savana", "Baobab"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -277,6 +280,7 @@ export const ANIMALS = [
     fact: "Le tartarughe giganti possono vivere più di 100 anni e pesare quanto un pianoforte! Camminano piano piano su e giù per il vulcano, seguendo l'erba più buona.",
     wiki: "Galápagos_tortoise",
     crop: { focus: "88% 45%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { local: "tartaruga-galapagos.ogg", author: "naturepedia, «Growling Galapagos giant tortoise»", note: "Una tartaruga che ringhia: chi l'avrebbe detto?" }, // TODO: add license and page (video link)
     names: [],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -351,6 +355,7 @@ export const ANIMALS = [
     fact: "Il chiurlo americano ha un becco lunghissimo e curvo: lo infila nel fango come una cannuccia per trovare vermi e granchietti.",
     wiki: "Long-billed_curlew",
     crop: { focus: "60% 18%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { xc: 386108, highpass: 500, author: "Thomas Magarian", license: "CC BY-NC-SA 4.0" },
     names: ["Cannuccia", "Sabbia", "Ricurvo", "Becco", "Duna", "Fango"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -376,6 +381,7 @@ export const ANIMALS = [
     wiki: "Hooded_vulture",
     photo: "Hooded Vulture.JPG",
     crop: { focus: "47% 32%", zoom: 2.2 }, // photo crop inside the map marker
+    sound: { xc: 277865, asIs: true, author: "Andrew Spencer", license: "CC BY-NC-ND 4.0" },
     names: ["Cappuccio", "Savana", "Spazzino", "Polvere", "Baobab", "Sole"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -501,6 +507,7 @@ export const ANIMALS = [
     fact: "Il grifone plana per ore sopra le montagne quasi senza battere le ali: è uno degli uccelli più grandi d'Europa!",
     wiki: "Griffon_vulture",
     crop: { focus: "72% 45%", zoom: 1.4 }, // photo crop inside the map marker
+    sound: { xc: 977785, start: 1, author: "Pere Josa", license: "CC BY-NC-SA 4.0" },
     names: ["Nuvola", "Vetta", "Vento", "Roccia"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -577,6 +584,7 @@ export const ANIMALS = [
     wiki: "Gray_hawk",
     photo: "Buteo plagiatus Tamaulipas.jpg",
     crop: { focus: "45% 32%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { xc: 1196602, start: 0.8, dur: 4, highpass: 500, author: "Richard E. Webster", license: "CC BY-NC-SA 4.0" },
     names: ["Cenere", "Argento", "Nebbia", "Lucertola", "Texas", "Mezquite", "Fumo", "Perla"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -601,6 +609,7 @@ export const ANIMALS = [
     fact: "Ha il becco e le zampe rosso corallo, e in primavera un cappuccio nero come la notte.",
     wiki: "Mediterranean_gull",
     crop: { focus: "72% 45%", zoom: 1.8 }, // photo crop inside the map marker
+    sound: { xc: 1091846, start: 19, highpass: 500, author: "Noé Ferrari", license: "CC BY 4.0" },
     names: ["Corallo", "Rubino", "Scoglio", "Conchiglia"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -717,6 +726,7 @@ export const ANIMALS = [
     wiki: "Emperor_penguin",
     photo: "Aptenodytes forsteri -Snow Hill Island, Antarctica -juvenile-8c.jpg",
     crop: { focus: "42% 40%", zoom: 1.7 }, // photo crop inside the map marker
+    sound: { xc: 689246, start: 0.2, dur: 2.9, highpass: 900, author: "Santiago Imberti", license: "CC BY-NC-SA 4.0" },
     names: ["Pingu", "Frac", "Ghiaccio", "Tuffo", "Polo", "Fiocco", "Brina", "Iceberg"],
     source: {
       type: "repo",
@@ -738,7 +748,7 @@ export const ANIMALS = [
     fact: "Gli elefanti ricordano dove trovare l'acqua anche dopo molti anni, e fanno avanti e indietro tra le pozze.",
     wiki: "African_bush_elephant",
     crop: { focus: "35% 50%", zoom: 1.3 }, // photo crop inside the map marker
-    sound: { local: "elefante.mp3", author: "YouTube, «Elephant trumpet»", note: "È il barrito: fa la tromba con la proboscide!" }, // TODO: add channel, license and page (video link)
+    sound: { local: "elefante.mp3", start: 5.8, dur: 5.6, author: "YouTube, «Elephant trumpet»", note: "È il barrito: fa la tromba con la proboscide!" }, // TODO: add channel, license and page (video link)
     names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Nala"],
     source: {
       type: "repo",
@@ -761,6 +771,7 @@ export const ANIMALS = [
     fact: "Le zebre del Botswana fanno una delle migrazioni più lunghe dell'Africa per trovare erba fresca dopo le piogge.",
     wiki: "Plains_zebra",
     crop: { focus: "40% 42%", zoom: 1.6 }, // photo crop inside the map marker
+    sound: { xc: 1059103, author: "Bernard BOUSQUET", license: "CC BY-NC-SA 4.0", note: "Non nitrisce come un cavallo: sembra quasi un cagnolino!" },
     names: ["Strisce", "Zig", "Zag", "Pigiama", "Lampo", "Domino", "Codice", "Barra"],
     source: {
       type: "repo",
@@ -871,6 +882,7 @@ export const ANIMALS = [
     wiki: "Waved_albatross",
     photo: "Phoebastria irrorata -Waved Albatross adult and chick.jpg",
     crop: { focus: "27% 50%", zoom: 1.5 }, // photo crop inside the map marker
+    sound: { xc: 236435, start: 61, dur: 20, highpass: 400, author: "Niels Krabbe", license: "CC BY-NC-SA 4.0", note: "Senti i colpi? Sono i becchi della coppia che si corteggia." },
     names: ["Darwin", "Brezza", "Planata", "Isola", "Gabby", "Spuma", "Marea", "Lido"],
     source: {
       type: "live",

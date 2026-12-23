@@ -1,13 +1,15 @@
 // Fun facts for each kind of animal, shown by the "💡 Curiosità" button (UI text, so it stays Italian).
 // One entry per animal id of animals.config.mjs:
 //   id    : identity card   [emoji, label, value] × 4
-//   facts : short stories   [emoji, title, text] × 6 (a bit more than one phone screen)
+//   facts : short stories   [emoji, title, text] × 6 or 7 (a bit more than one phone screen)
 //   name  : (optional) title, when the catalog name doesn't fit
+//   source: (optional) [name, page] the facts come from, linked at the bottom
 // An animal without an entry simply has no button.
 
 const CICOGNA = {
+  source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/cicogna-bianca"],
   name: "Cicogna bianca",
-  id: [["⚖️", "Peso", "2,5–4,5 kg"], ["🪽", "Apertura alare", "circa 2 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "insetti, rane, lombrichi, topolini"]],
+  id: [["⚖️", "Peso", "2,4–4 kg"], ["🪽", "Apertura alare", "1,75–1,95 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "grossi insetti, topolini, rane, pesci"]],
   facts: [
     ["🥁", "Parla battendo il becco", "La cicogna adulta è quasi muta. Per salutarsi le coppie rovesciano la testa all'indietro e battono il becco velocissime: sembra il suono delle nacchere!"],
     ["🏠", "Un nido pesantissimo", "Ogni anno torna quasi sempre allo stesso nido e aggiunge rami. Dopo molti anni può essere largo più di un metro e mezzo e pesare centinaia di chili."],
@@ -15,6 +17,7 @@ const CICOGNA = {
     ["🌡️", "L'ascensore d'aria", "Sale in cerchio dentro le colonne d'aria calda e poi plana lontano, quasi senza battere le ali. Sul mare l'aria calda non sale: per questo fa il giro da Gibilterra o dal Bosforo."],
     ["🐦‍⬛", "Da piccola ha il becco nero", "I cicognini nascono con becco e zampe scuri. Diventano rosso vivo solo crescendo, grazie ai pigmenti del cibo."],
     ["💦", "Zampe con l'aria condizionata", "Quando fa troppo caldo si fa la pipì sulle zampe! Il liquido evapora e le rinfresca, un po' come il nostro sudore."],
+    ["🇮🇹", "Tornata dopo secoli", "In Italia era scomparsa alla fine del Medioevo. È tornata a fare il nido nel 1959, in Piemonte, e oggi le coppie sono più di 300: spesso su campanili, camini e tralicci."],
   ],
 };
 
@@ -42,7 +45,8 @@ export const TRIVIA = {
     ],
   },
   gabbiano: {
-    id: [["⚖️", "Peso", "0,7–1 kg"], ["🪽", "Apertura alare", "1,2–1,5 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "pesci, granchi, insetti e un po' di tutto"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/zafferano"],
+    id: [["⚖️", "Peso", "0,7–1 kg"], ["🪽", "Apertura alare", "1,35–1,6 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "pesci, granchi, insetti e un po' di tutto"]],
     facts: [
       ["🔴", "Il pulsante della pappa", "Vedi la macchia rossa sul becco giallo? I pulcini ci picchiettano sopra e il genitore fa uscire il cibo. Funziona proprio come un campanello!"],
       ["🧂", "Beve acqua di mare", "Sopra gli occhi ha due ghiandole speciali che tolgono il sale dal sangue. Poi il sale esce in goccioline dal naso."],
@@ -50,19 +54,21 @@ export const TRIVIA = {
       ["🧥", "Quattro anni per vestirsi da grande", "Da giovane è tutto marrone a macchioline. Cambia piume un po' alla volta e diventa bianco e grigio scuro solo verso i quattro anni."],
       ["🦵", "Si riconosce dalle zampe", "I gabbiani di questo gruppo vengono da una colonia dove vivono insieme due specie: lo zafferano ha le zampe gialle, il gabbiano reale nordico le ha rosa."],
       ["🔋", "Uno zainetto a energia solare", "Il suo GPS pesa pochi grammi e si ricarica con il sole. Per questo può raccontarci i viaggi dello stesso gabbiano per anni."],
+      ["🇮🇹", "D'inverno scende da noi", "Nei mesi freddi lo zafferano arriva anche in Italia, soprattutto in Sicilia e lungo le coste del Sud. Molti vengono dalla Finlandia e dalla Danimarca."],
     ],
   },
   "cicogna-live": CICOGNA,
   cicogna: CICOGNA,
   fenicottero: {
-    id: [["⚖️", "Peso", "2–4 kg"], ["📏", "Altezza", "1,1–1,5 metri"], ["🎂", "Quanto vive", "30–40 anni, e anche di più"], ["🍽️", "Cosa mangia", "gamberetti, alghe, larve"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/fenicottero"],
+    id: [["⚖️", "Peso", "1,5–4 kg"], ["📏", "Altezza", "1,1–1,5 metri"], ["🎂", "Quanto vive", "30–40 anni, e anche di più"], ["🍽️", "Cosa mangia", "gamberetti, alghe, larve"]],
     facts: [
       ["🩶", "Nasce grigio", "I pulcini sono grigi! Il rosa arriva dopo due o tre anni, grazie ai coloranti naturali contenuti nei gamberetti e nelle alghe che mangia."],
       ["🙃", "Mangia a testa in giù", "Infila il becco nell'acqua al contrario e lo usa come un colino: la lingua pompa l'acqua dentro e fuori e il cibo resta intrappolato."],
       ["🦵", "Quello non è il ginocchio", "La parte che si piega all'indietro a metà zampa è la caviglia. Il ginocchio vero è più in alto, nascosto tra le piume."],
       ["🥛", "Un latte rosso", "Mamma e papà danno ai piccoli un \"latte\" rosso prodotto nella gola. È così nutriente che, mentre allevano i pulcini, i genitori possono diventare più pallidi."],
       ["🩰", "Ballano tutti insieme", "Per trovare un compagno, centinaia di fenicotteri marciano in gruppo, girano la testa e aprono le ali nello stesso momento. Sembra una coreografia!"],
-      ["🇮🇹", "Vive anche in Italia", "Si può vedere in Sardegna, nel delta del Po, in Toscana e in Puglia. A Cagliari nidifica vicinissimo alla città."],
+      ["🇮🇹", "Italiano dal 1993", "I primi nidi sono comparsi nel 1993 negli stagni di Cagliari, vicinissimi alla città. Oggi, negli anni migliori, in Italia ci sono più di 30.000 coppie!"],
     ],
   },
   "aquila-calva": {
@@ -77,14 +83,15 @@ export const TRIVIA = {
     ],
   },
   nibbio: {
-    id: [["⚖️", "Peso", "0,8–1,3 kg"], ["🪽", "Apertura alare", "1,6–1,8 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "carogne, topolini, lombrichi"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/nibbio-reale"],
+    id: [["⚖️", "Peso", "0,8–1,3 kg"], ["🪽", "Apertura alare", "1,55–1,8 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "carogne, topolini, lombrichi"]],
     facts: [
       ["✂️", "La coda è un timone", "Gira la coda a forbice da una parte e dall'altra per curvare nell'aria. Guardala bene: non sta ferma un attimo!"],
       ["🪁", "Ha dato il nome all'aquilone", "In inglese \"kite\" vuol dire sia nibbio sia aquilone: il giocattolo si chiama così proprio perché resta sospeso nel cielo come lui."],
       ["🧸", "Un nido pieno di sorprese", "Arreda il nido con stracci, carta, plastica e a volte perfino con giocattoli. In Inghilterra, secoli fa, si diceva di stare attenti al bucato steso!"],
       ["🏙️", "Spazzino di Londra", "Nel Medioevo i nibbi volavano sopra le strade di Londra e mangiavano i rifiuti. Erano così utili che la legge li proteggeva."],
       ["🪱", "Rapace, ma non troppo", "Sembra un grande cacciatore, ma ha zampe piuttosto deboli. Spesso si accontenta di carogne e, quando piove, di lombrichi."],
-      ["🇮🇹", "Un tesoro della Basilicata", "In Italia la regione con più nibbi reali è la Basilicata. D'inverno arrivano ospiti dal nord e dormono in gruppo sugli stessi alberi."],
+      ["🇮🇹", "Un tesoro della Basilicata", "In Italia ci sono circa 500 coppie, e la regione che ne ha di più è la Basilicata. D'inverno arrivano ospiti dal nord e dormono a decine negli stessi boschetti."],
     ],
   },
   cigno: {
@@ -132,18 +139,20 @@ export const TRIVIA = {
     ],
   },
   spatola: {
-    id: [["⚖️", "Peso", "1,1–2 kg"], ["🪽", "Apertura alare", "1,2–1,35 metri"], ["🎂", "Quanto vive", "anche più di 25 anni"], ["🍽️", "Cosa mangia", "pesciolini, gamberetti, insetti d'acqua"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/spatola"],
+    id: [["⚖️", "Peso", "1,1–1,9 kg"], ["🪽", "Apertura alare", "1,15–1,3 metri"], ["🎂", "Quanto vive", "anche più di 25 anni"], ["🍽️", "Cosa mangia", "pesciolini, gamberetti, insetti d'acqua"]],
     facts: [
       ["🥄", "Un cucchiaio che sente", "La punta del becco è sensibilissima. Anche nell'acqua torbida, appena tocca un pesciolino il becco si chiude di scatto."],
       ["🐣", "Il cucchiaio cresce dopo", "I pulcini nascono con un beccuccio corto e normale. La forma a cucchiaio arriva poco a poco, nelle prime settimane."],
       ["👑", "Pronta per la festa", "In primavera gli adulti mettono il vestito elegante: un ciuffo di piume lunghe sulla testa e una sfumatura gialla sul petto."],
       ["📏", "Vola col collo dritto", "Gli aironi volano col collo piegato a S. La spatola invece lo tiene ben teso: così la riconosci anche da lontano."],
       ["🤐", "Un uccello silenzioso", "Non canta quasi mai. Quando è emozionata, però, sbatte il becco come fanno le cicogne."],
-      ["🇮🇹", "È tornata in Italia", "Ha ricominciato a fare il nido da noi nel 1989, nelle Valli di Comacchio. D'inverno si può incontrare anche in Sardegna."],
+      ["🇮🇹", "Due nidi per cominciare", "I primi nidi italiani conosciuti sono del 1989: erano solo due, nelle Valli di Comacchio. Oggi nidifica anche in altre zone della Pianura Padana e in Toscana."],
     ],
   },
   mignattaio: {
-    id: [["⚖️", "Peso", "500–800 grammi"], ["🪽", "Apertura alare", "80–105 cm"], ["🎂", "Quanto vive", "fino a circa 20 anni"], ["🍽️", "Cosa mangia", "insetti, lumachine, sanguisughe"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/mignattaio"],
+    id: [["⚖️", "Peso", "370–655 grammi"], ["🪽", "Apertura alare", "80–95 cm"], ["🎂", "Quanto vive", "fino a circa 20 anni"], ["🍽️", "Cosa mangia", "insetti, lumachine, sanguisughe"]],
     facts: [
       ["🩸", "Da dove viene il nome", "\"Mignatta\" è un altro nome della sanguisuga. Il mignattaio si chiama così perché mangia anche quelle!"],
       ["🌈", "Piume che cambiano colore", "Il verde e il viola non sono una tinta: le piume riflettono la luce in modo speciale, come una bolla di sapone. All'ombra sembra quasi nero."],
@@ -151,6 +160,7 @@ export const TRIVIA = {
       ["🌍", "Giramondo", "È l'ibis più diffuso del pianeta: vive in Europa, Africa, Asia, Australia e nelle Americhe. Tutti i continenti tranne l'Antartide!"],
       ["🥚", "Uova azzurre", "Depone tre o quattro uova di un bellissimo verde-azzurro, in nidi costruiti tra le canne e gli alberi vicino all'acqua."],
       ["➰", "In fila indiana nel cielo", "Gli stormi volano spesso in lunghe file ondeggianti, alternando battiti veloci e brevi planate."],
+      ["🇮🇹", "Una rarità italiana", "Da noi fanno il nido solo tra 60 e 100 coppie, e ogni anno possono cambiare posto. Nel Delta del Po, però, stanno aumentando."],
     ],
   },
   chiurlo: {
@@ -176,7 +186,8 @@ export const TRIVIA = {
     ],
   },
   cornacchia: {
-    id: [["⚖️", "Peso", "400–600 grammi"], ["🪽", "Apertura alare", "85–100 cm"], ["🎂", "Quanto vive", "fino a circa 20 anni"], ["🍽️", "Cosa mangia", "di tutto!"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/cornacchia-nera"],
+    id: [["⚖️", "Peso", "380–650 grammi"], ["🪽", "Apertura alare", "93–104 cm"], ["🎂", "Quanto vive", "fino a circa 20 anni"], ["🍽️", "Cosa mangia", "di tutto!"]],
     facts: [
       ["🔢", "Sa contare ad alta voce", "In un esperimento alcune cornacchie hanno imparato a gracchiare una, due, tre o quattro volte a comando. Pochissimi animali ci riescono!"],
       ["🚗", "Lo schiaccianoci a quattro ruote", "In Giappone le cornacchie mettono le noci sulla strada, aspettano che le auto le rompano e poi vanno a prenderle."],
@@ -184,10 +195,12 @@ export const TRIVIA = {
       ["📦", "Dispense segrete", "Nasconde il cibo in tanti posti diversi e se li ricorda. Se un'altra cornacchia la guarda, a volte torna dopo e cambia nascondiglio."],
       ["🦅", "Coraggiosa", "Insieme alle compagne insegue poiane e aquile molto più grandi per allontanarle dal nido. Si chiama \"mobbing\"."],
       ["🖤", "Corvo o cornacchia?", "Il corvo imperiale è molto più grande e ha la coda a rombo. In gran parte d'Italia, poi, la cornacchia è grigia e nera, non tutta nera."],
+      ["🏔️", "Amica delle Alpi", "In Italia la cornacchia tutta nera vive soprattutto sulle Alpi, fino a 2.200 metri. Dove incontra la cornacchia grigia possono fare famiglia insieme e avere piccoli misti."],
     ],
   },
   grillaio: {
-    id: [["⚖️", "Peso", "100–200 grammi"], ["🪽", "Apertura alare", "60–70 cm"], ["🎂", "Quanto vive", "fino a circa 10 anni"], ["🍽️", "Cosa mangia", "grilli, cavallette, coleotteri"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/grillaio"],
+    id: [["⚖️", "Peso", "100–200 grammi"], ["🪽", "Apertura alare", "63–72 cm"], ["🎂", "Quanto vive", "fino a circa 10 anni"], ["🍽️", "Cosa mangia", "grilli, cavallette, coleotteri"]],
     facts: [
       ["🏛️", "Un falco di città", "Ama i tetti e i vecchi muri dei centri storici. A Matera, Altamura e Gravina in Puglia ci sono tra le colonie più grandi d'Europa!"],
       ["👫", "Gli piace la compagnia", "Molti falchi vivono da soli. Lui invece nidifica in colonia e la sera dorme su grandi alberi insieme a centinaia di amici."],
@@ -195,50 +208,55 @@ export const TRIVIA = {
       ["🎨", "Lui e lei sono diversi", "Il maschio ha la testa grigio-azzurra e la schiena color mattone. La femmina è marrone a macchioline, così si nasconde meglio nel nido."],
       ["🚁", "Fermo nell'aria", "Controvento riesce a restare sospeso nello stesso punto, come un elicottero, mentre cerca gli insetti nell'erba."],
       ["🧑‍🌾", "Amico dei contadini", "Una famiglia di grillai mangia moltissime cavallette in una stagione. Per aiutarli, in molte città si mettono nidi artificiali sui tetti."],
+      ["🇮🇹", "Un primato italiano", "Quasi un grillaio europeo su tre fa il nido in Italia: più di 10.000 coppie, quasi tutte al Sud. D'inverno vola in Africa, e qualcuno arriva fino al Capo di Buona Speranza!"],
     ],
   },
   pecchiaiolo: {
-    id: [["⚖️", "Peso", "0,6–1 kg"], ["🪽", "Apertura alare", "1,2–1,4 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "larve di vespe e calabroni"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/falco-pecchiaiolo"],
+    id: [["⚖️", "Peso", "0,6–1 kg"], ["🪽", "Apertura alare", "1,25–1,45 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "larve di vespe e calabroni"]],
     facts: [
       ["🐝", "Un nome che ronza", "\"Pecchia\" è un'antica parola italiana per dire ape. In realtà gli piacciono di più i nidi di vespe e calabroni."],
       ["🥸", "Maestro di travestimenti", "Le sue piume somigliano a quelle della poiana, più forte di lui. Forse così i rapaci più grandi ci pensano due volte prima di attaccarlo."],
       ["⛏️", "Zampe da scavatore", "Segue le vespe fino al nido e poi scava nel terreno con le zampe robuste, anche per mezz'ora, finché trova i favi."],
-      ["🇮🇹", "Migliaia sullo Stretto", "Ogni primavera decine di migliaia di pecchiaioli attraversano lo Stretto di Messina tornando dall'Africa. È uno dei grandi spettacoli della natura in Italia!"],
+      ["🇮🇹", "Migliaia sullo Stretto", "Lo Stretto di Messina è un \"collo di bottiglia\": i migratori si concentrano lì, dove il mare da attraversare è poco. Ogni anno se ne vedono passare a migliaia!"],
       ["🧭", "Primo viaggio senza genitori", "Gli adulti partono prima. I giovani, a pochi mesi di vita, devono trovare la strada per l'Africa da soli."],
       ["🌿", "Foglie fresche nel nido", "La coppia porta spesso rametti con foglie verdi nel nido. Forse servono a tenerlo più pulito, dato che lì dentro finiscono tanti favi."],
     ],
   },
   "gabbiano-comune": {
-    id: [["⚖️", "Peso", "200–400 grammi"], ["🪽", "Apertura alare", "circa 1 metro"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "insetti, vermi, pesciolini, briciole"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/gabbiano-comune"],
+    id: [["⚖️", "Peso", "235–400 grammi"], ["🪽", "Apertura alare", "100–110 cm"], ["📏", "Lunghezza", "34–37 cm"], ["🍽️", "Cosa mangia", "pesci, insetti, piccoli crostacei e molluschi"]],
     facts: [
       ["😂", "Il gabbiano che ride", "Il suo nome scientifico, \"ridibundus\", vuol dire \"che ride molto\". Ascolta il suo verso: sembra proprio una risata!"],
-      ["🎭", "Mette e toglie la maschera", "Il cappuccio marrone compare alla fine dell'inverno e sparisce dopo l'estate. Se vedi un gabbianello con un puntino scuro dietro l'occhio, è lui."],
-      ["🕵️", "Fa sparire le prove", "Appena nasce un pulcino, il genitore porta via il guscio rotto. L'interno bianco si vede da lontano e attirerebbe i ladri di uova."],
-      ["🚜", "Segue i trattori", "Quando un contadino ara il campo arrivano in tanti dietro al trattore, pronti a prendere i vermi e le larve che escono dalla terra."],
-      ["🐜", "A caccia di formiche volanti", "D'estate, quando le formiche con le ali sciamano, le acchiappa in volo una dopo l'altra."],
-      ["🏙️", "Ospite d'inverno", "Nei mesi freddi arriva in Italia dal nord Europa e lo trovi anche lontano dal mare: sui laghi, lungo i fiumi e nelle città."],
+      ["🎭", "Mette e toglie il cappuccio", "Quando fa il nido ha la testa marrone scuro e un anello bianco attorno all'occhio. D'inverno il cappuccio sparisce e resta solo una macchiolina dietro l'occhio."],
+      ["🇮🇹", "Italiano da poco", "I primi nidi in Italia sono comparsi alla fine degli anni Cinquanta nelle Valli di Comacchio. Oggi le coppie sono tra 600 e 1.000, soprattutto nel Delta del Po e nella Laguna Veneta."],
+      ["🏘️", "Gli piace avere vicini", "Fa il nido in gruppo vicino ad acque calme: lagune, saline e perfino risaie. Spesso i vicini di casa sono altri uccelli, come la sterna comune e il cavaliere d'Italia."],
+      ["🚌", "Un vero pendolare", "Ogni giorno va avanti e indietro: mangia sull'acqua, nei prati e nei campi arati, poi torna a dormire in un posto tranquillo e riparato."],
+      ["❄️", "L'inverno in Italia", "Nei mesi freddi ne arrivano tantissimi dall'Europa dell'Est e dal mar Baltico. Tra il 2001 e il 2010 se ne contavano in media 275.000 ogni inverno: tra gli uccelli acquatici contati, solo la folaga era più numerosa!"],
     ],
   },
   grifone: {
-    id: [["⚖️", "Peso", "6–11 kg"], ["🪽", "Apertura alare", "2,4–2,8 metri"], ["🎂", "Quanto vive", "20–30 anni"], ["🍽️", "Cosa mangia", "animali già morti"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/grifone"],
+    id: [["⚖️", "Peso", "7–11 kg"], ["🪽", "Apertura alare", "2,3–2,7 metri"], ["🎂", "Quanto vive", "circa 30 anni, a volte fino a 40"], ["🍽️", "Cosa mangia", "animali già morti"]],
     facts: [
-      ["🛩️", "Grande come un tavolo", "Con le ali aperte arriva quasi a 2,8 metri. Per non faticare aspetta che il sole scaldi l'aria e poi si lascia portare in alto."],
+      ["🛩️", "Grande come un tavolo", "Con le ali aperte può arrivare a 2,7 metri. Per non faticare aspetta che il sole scaldi l'aria e poi si lascia portare in alto."],
       ["👀", "Occhi puntati sugli amici", "I grifoni cercano il cibo sparsi nel cielo e si tengono d'occhio. Se uno scende, gli altri capiscono che ha trovato qualcosa e lo seguono."],
       ["🧣", "Una sciarpa di piume", "Intorno al collo ha un collare morbido. Testa e collo hanno solo un piumino corto, facile da tenere pulito."],
       ["🏢", "Condomini sulla roccia", "Fa il nido in colonia sulle pareti a picco. La coppia ha un solo uovo all'anno e i genitori si danno il cambio."],
       ["🧹", "Ripulisce in un lampo", "Un gruppo di grifoni può finire una pecora morta in pochissimo tempo. Così la natura resta pulita e circolano meno malattie."],
-      ["🇮🇹", "È tornato in Italia", "In Sardegna non è mai scomparso del tutto. In Friuli, Abruzzo, Sicilia e altre zone è stato riportato dall'uomo, e oggi vola di nuovo."],
+      ["🇮🇹", "È tornato in Italia", "Era rimasto solo in Sardegna: in Sicilia l'ultimo è scomparso intorno al 1965. Poi l'uomo lo ha riportato in Friuli, sugli Appennini e in Sicilia, e oggi in Italia sono almeno 500."],
     ],
   },
   poiana: {
-    id: [["⚖️", "Peso", "0,6–1,3 kg"], ["🪽", "Apertura alare", "1,1–1,3 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "topolini, lombrichi, insetti"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/poiana"],
+    id: [["⚖️", "Peso", "0,5–1,4 kg"], ["🪽", "Apertura alare", "1,15–1,35 metri"], ["🎂", "Quanto vive", "anche più di 20 anni"], ["🍽️", "Cosa mangia", "topolini, lombrichi, insetti"]],
     facts: [
       ["🐱", "Miagola!", "Il suo verso è un \"piiee-ii\" lamentoso che somiglia al miagolio di un gatto. Alza gli occhi: forse il gatto è in cielo!"],
       ["🎨", "Ognuna di un colore diverso", "Ci sono poiane quasi bianche, marroni o molto scure. Due vicine di casa possono sembrare di specie diverse."],
       ["🪵", "Cacciatrice paziente", "Resta ferma a lungo su un palo o su un ramo a guardare l'erba. Appena si muove un topolino, scivola giù in silenzio."],
       ["🪱", "Passeggiate nei prati", "Dopo la pioggia la puoi vedere camminare nei campi: sta cercando lombrichi, proprio come farebbe un merlo gigante."],
       ["💃", "Acrobazie di primavera", "Maschio e femmina volano in cerchio insieme, si tuffano e risalgono. A volte si passano perfino dei rametti."],
-      ["🇮🇹", "Facile da incontrare", "È uno dei rapaci più comuni d'Italia. Cercala sui pali lungo le strade di campagna, soprattutto d'inverno."],
+      ["🇮🇹", "Facile da incontrare", "È il rapace diurno più diffuso d'Italia: tra 5.000 e 9.000 coppie, e sono in aumento perché ci sono più boschi e meno bracconieri. Cercala sui pali lungo le strade di campagna."],
     ],
   },
   "poiana-codarossa": {
@@ -264,25 +282,27 @@ export const TRIVIA = {
     ],
   },
   "gabbiano-corallino": {
-    id: [["⚖️", "Peso", "200–350 grammi"], ["🪽", "Apertura alare", "circa 1 metro"], ["🎂", "Quanto vive", "anche più di 15 anni"], ["🍽️", "Cosa mangia", "insetti, pesciolini, molluschi"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/gabbiano-corallino"],
+    id: [["⚖️", "Peso", "220–390 grammi"], ["🪽", "Apertura alare", "92–100 cm"], ["🎂", "Quanto vive", "anche più di 15 anni"], ["🍽️", "Cosa mangia", "insetti, pesciolini, molluschi"]],
     facts: [
       ["🪸", "Rosso come il corallo", "Il suo nome italiano viene dal colore del becco e delle zampe degli adulti, che sembrano dipinti con il corallo."],
       ["🎩", "Il cappuccio nero nero", "In primavera la testa diventa nera, con due mezzelune bianche intorno agli occhi. Il gabbiano comune invece ha il cappuccio marrone."],
       ["🤍", "Punte delle ali bianche", "Molti gabbiani hanno la punta delle ali nera. Quella dell'adulto è tutta bianca: contro il sole sembra quasi trasparente."],
-      ["🗺️", "Da raro a viaggiatore", "Un tempo nidificava quasi solo intorno al Mar Nero. Negli ultimi decenni si è diffuso in gran parte d'Europa, Italia compresa."],
-      ["🌾", "Pescatore e contadino", "D'estate cerca insetti nei campi, d'inverno passa più tempo in mare. Sa cambiare menù a seconda della stagione."],
+      ["🗺️", "Da raro a viaggiatore", "Un tempo nidificava quasi solo intorno al Mar Nero. In Italia ha fatto i primi nidi nel 1978, nelle Valli di Comacchio, e oggi le coppie sono almeno 2.500."],
+      ["🌾", "Pescatore e contadino", "D'estate cerca insetti e vermi nei campi, anche a 80 chilometri dal nido. D'inverno passa più tempo in mare e mangia soprattutto pesci e molluschi."],
       ["😸", "Un verso buffo", "Non ride come il gabbiano comune: fa un \"iè-aah\" nasale, che sale e scende, come se fosse molto stupito."],
     ],
   },
   sterna: {
-    id: [["⚖️", "Peso", "150–300 grammi"], ["🪽", "Apertura alare", "85–100 cm"], ["🎂", "Quanto vive", "anche più di 15 anni"], ["🍽️", "Cosa mangia", "insetti, granchietti, lucertole"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/sterna-zampenere"],
+    id: [["⚖️", "Peso", "170–290 grammi"], ["🪽", "Apertura alare", "100–115 cm"], ["🎂", "Quanto vive", "anche più di 15 anni"], ["🍽️", "Cosa mangia", "insetti, granchietti, lucertole"]],
     facts: [
       ["🦗", "La sterna che non si tuffa", "Quasi tutte le sterne si buttano in acqua per pescare. Lei preferisce acchiappare cavallette e libellule in volo o raccogliere granchi sul fango."],
       ["🖤", "Zampe e becco neri", "Il nome \"zampenere\" dice tutto. Anche il becco è nero, corto e robusto, un po' come quello di un gabbiano."],
       ["🎓", "Il berretto dell'estate", "Quando fa il nido ha un berretto nero e lucido. In inverno sparisce e resta solo una macchia scura dietro l'occhio."],
       ["🌍", "Vacanze in Africa", "Passa la bella stagione nelle lagune del Mediterraneo e l'inverno in Africa. Quelle che segui qui sono arrivate fino in Senegal e Gambia!"],
       ["🐣", "Nido semplicissimo", "Fa una buchetta nella sabbia o nel fango secco, su piccole isole, vicino a tante altre coppie. Le uova macchiettate si confondono con il terreno."],
-      ["🇮🇹", "Anche da noi", "Si riproduce anche in Italia, per esempio nel delta del Po, in Puglia e in Sardegna."],
+      ["🇮🇹", "Dieci coppie coraggiose", "I primi nidi italiani furono scoperti nel 1954 nelle Valli di Comacchio: una decina di coppie. Oggi sono circa 550, soprattutto nel Delta del Po, in Puglia e in Sardegna."],
     ],
   },
   "tartaruga-caretta": {
@@ -374,14 +394,15 @@ export const TRIVIA = {
     ],
   },
   "aquila-reale": {
-    id: [["⚖️", "Peso", "3–6,5 kg"], ["🪽", "Apertura alare", "1,8–2,3 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "lepri, marmotte, scoiattoli"]],
+    source: ["Lipu", "https://www.lipu.it/uccelli/conoscerli-proteggerli/aquila-reale"],
+    id: [["⚖️", "Peso", "3–6,6 kg"], ["🪽", "Apertura alare", "1,9–2,4 metri"], ["🎂", "Quanto vive", "anche più di 30 anni"], ["🍽️", "Cosa mangia", "marmotte, lepri, volpi"]],
     facts: [
       ["🚄", "Veloce come un treno", "Quando si lancia in picchiata può superare i 240 chilometri all'ora: è tra gli animali più veloci del mondo."],
       ["🎢", "Le montagne russe dell'amore", "In primavera il maschio sale altissimo, si butta giù con le ali chiuse e risale, tante volte di fila. Vuole farsi notare!"],
-      ["🏠", "Case per tutte le stagioni", "Una coppia può avere diversi nidi sulle rocce e usarne uno diverso ogni anno. Li aggiusta e diventano sempre più grandi."],
-      ["🤍", "I giovani hanno le macchie bianche", "Sotto le ali e sulla coda i giovani hanno zone bianche ben visibili. Spariscono verso i cinque anni, quando diventano adulti."],
+      ["🏠", "Un solo amore, tante case", "La coppia resta insieme per tutta la vita. Può avere diversi nidi sulle rocce e ogni anno sceglie il più adatto."],
+      ["🤍", "I giovani hanno le macchie bianche", "Sotto le ali e sulla coda i giovani hanno zone bianche ben visibili. Spariscono un po' alla volta: per avere tutte le piume da adulti servono anche sette anni."],
       ["👑", "Perché reale?", "Da sempre è simbolo di forza: la portavano sulle insegne i soldati romani, e per i Greci era l'uccello di Zeus."],
-      ["🇮🇹", "Regina delle nostre montagne", "Vive anche in Italia, su Alpi, Appennini, Sardegna e Sicilia. Se vedi una grande sagoma scura che gira in cerchio sopra una cima, potrebbe essere lei."],
+      ["🇮🇹", "Regina delle nostre montagne", "In Italia vivono più di 600 coppie, su Alpi, Appennini, Sardegna e Sicilia. Se vedi una grande sagoma scura che gira in cerchio sopra una cima, potrebbe essere lei."],
     ],
   },
   albatro: {

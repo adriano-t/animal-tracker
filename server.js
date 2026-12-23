@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import zlib from "node:zlib";
+import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "./animals.config.mjs";
 import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, UA } from "./lib/tracks.mjs";
@@ -100,6 +101,15 @@ function photoUrl(id) {
   return fs.existsSync(f) ? `img/${id}.jpg?v=${Math.round(fs.statSync(f).mtimeMs / 1000).toString(36)}` : null;
 }
 
+// Release number written into sw.js and config.js (see public/sw.js): changes whenever a file of the page changes
+const STAMPED = new Set(["sw.js", "config.js"]);
+function appVersion() {
+  const files = fs.readdirSync(PUB, { withFileTypes: true }).filter((d) => d.isFile()).map((d) => d.name).sort();
+  const h = crypto.createHash("sha1");
+  for (const n of files) { const s = fs.statSync(path.join(PUB, n)); h.update(`${n}:${s.size}:${s.mtimeMs};`); }
+  return h.digest("hex").slice(0, 12);
+}
+
 function photoMeta(id) {
   try {
     return JSON.parse(fs.readFileSync(path.join(PUB, "img", `${id}.json`), "utf8"));
@@ -112,7 +122,8 @@ function photoMeta(id) {
 const isLive = (a) => (a.source.type === "live" && !!a.source.days) || a.source.type === "movebank";
 // A live animal silent for a month moves to "Grandi viaggi del passato"; it returns to Live as soon as new positions arrive
 const LIVE_MAX_SILENCE = 30 * 86400; // seconds
-const isActive = (a, span) => isLive(a) && !!span.last && Date.now() / 1000 - span.last < LIVE_MAX_SILENCE;
+// (just added and not downloaded yet: it counts as live, the first download can take a while in the Movebank queue)
+const isActive = (a, span) => isLive(a) && (!fs.existsSync(path.join(LIVE_CACHE, `${a.id}.json`)) || (!!span.last && Date.now() / 1000 - span.last < LIVE_MAX_SILENCE));
 
 // First and last date of each animal (to sort by most recent). Re-read only when the file changes.
 const spanCache = new Map();
@@ -383,7 +394,8 @@ const server = http.createServer(async (req, res) => {
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return send(req, res, 404, "not found", "text/plain");
     const type = MIME[path.extname(f).toLowerCase()] || "application/octet-stream";
     const cache = /\/(vendor|img|icons|audio)\//.test(f.replaceAll("\\", "/")) ? "public, max-age=604800" : "no-cache";
-    const body = fs.readFileSync(f);
+    let body = fs.readFileSync(f);
+    if (STAMPED.has(path.relative(PUB, f))) body = Buffer.from(body.toString().replace("__VERSION__", appVersion()));
     // iPhone and iPad only play audio from servers that answer partial requests ("Range: bytes=0-1")
     const range = type.startsWith("audio/") && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || "");
     if (range && (range[1] || range[2])) {
