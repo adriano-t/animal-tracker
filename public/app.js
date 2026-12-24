@@ -87,11 +87,11 @@ function whenText(date, short = false) {
   return `${day} alle ${fmtTime.format(date)}`;
 }
 
-function years(a) {
-  if (Date.now() / 1000 - a.last < 365 * 86400) return "Fino al " + fmtDate.format(new Date(a.last * 1000)); // went silent recently
+// date on a card: the last position when live, only the years for a journey of the past
+function cardDate(a) {
+  if (a.live) return whenText(new Date(a.last * 1000));
   const y1 = new Date(a.first * 1000).getFullYear();
   const y2 = new Date(a.last * 1000).getFullYear();
-  if (a.live) return "Aggiornato " + fmtDate.format(new Date(a.last * 1000));
   return y1 === y2 ? String(y2) : `${y1} – ${y2}`;
 }
 
@@ -116,7 +116,7 @@ function card(a, it = null) {
     <div class="card-body">
       <p class="card-name">${it ? `${esc(it.name)}${sexMark(it)} <span class="card-kind">· ${esc(a.name)}</span>` : esc(a.name)}</p>
       <p class="card-habitat">${it && !it.city && it.near ? "🌊" : "📍"} ${esc(it ? it.city || (it.near ? `In mare, vicino a ${it.near}` : "Italia") : a.habitat)}</p>
-      ${it?.last ? `<p class="card-years">📅 ${whenText(new Date(it.last * 1000))}</p>` : a.last ? `<p class="card-years">📅 ${years(a)}</p>` : ""}
+      ${it?.last ? `<p class="card-years">📅 ${whenText(new Date(it.last * 1000))}</p>` : a.last ? `<p class="card-years">📅 ${cardDate(a)}</p>` : ""}
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button>
