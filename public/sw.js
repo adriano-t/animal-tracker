@@ -7,7 +7,7 @@ importScripts("config.js"); // sets self.API_BASE
 const VERSION = "__VERSION__";
 const CACHE = `animali-${VERSION}`;
 const DATA = "animali-data"; // journeys already viewed: kept across releases, so they still open offline
-const SHELL = ["./", "index.html", "style.css", "app.js", "trivia.js", "sounds.js", "config.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
+const SHELL = ["./", "index.html", "style.css", "app.js", "trivia.js", "trivia-archive.js", "sounds.js", "config.js", "icon.svg", "manifest.webmanifest", "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css"];
 
 // "reload" skips the browser's own cache: GitHub Pages lets it reuse files for 10 minutes
 self.addEventListener("install", (e) => e.waitUntil(

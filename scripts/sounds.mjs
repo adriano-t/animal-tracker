@@ -1,5 +1,5 @@
 // Prepares the animal voices played in "Curiosità": downloads each recording chosen in animals.config.mjs
-// (`sound` field: a Wikimedia Commons file, a xeno-canto.org number or a local file) and saves a short, volume-levelled MP3 in public/audio/.
+// (`sound` field: a Wikimedia Commons file, a xeno-canto.org number, an iNaturalist sound or a local file) and saves a short, volume-levelled MP3 in public/audio/.
 // Also writes public/sounds.js (read by the page) and public/audio/CREDITS.md (required attribution).
 //
 // Needs ffmpeg on the PATH: only here, the app itself has no dependencies.
@@ -47,8 +47,8 @@ for (let k = 0; k < titles.length; k += 50) {
 const made = {}; // Commons file -> mp3 name (two animals can share a recording)
 const sounds = {};
 for (const a of list) {
-  const { local, xc, asIs, file = local || `XC${xc}`, start = 0, dur = 15, highpass = 0, note = "" } = a.sound;
-  const i = local ? {} : xc ? { url: `https://xeno-canto.org/${xc}/download` } : info[`File:${file}`];
+  const { local, xc, inat, asIs, file = local || (inat ? `iNaturalist ${inat}` : `XC${xc}`), start = 0, dur = 15, highpass = 0, note = "" } = a.sound;
+  const i = local ? {} : inat ? { url: `https://static.inaturalist.org/sounds/${inat}` } : xc ? { url: `https://xeno-canto.org/${xc}/download` } : info[`File:${file}`];
   if (!i || (local && !fs.existsSync(path.join(LOCAL, local)))) { console.log(`❌ ${a.name}: "${file}" not found ${local ? "in scripts/sounds/" : "on Commons"}`); continue; }
   const mp3 = (made[file] ||= `${a.id}.mp3`);
   const dest = path.join(OUT, mp3);
@@ -88,7 +88,7 @@ for (const a of list) {
     license: a.sound.license || strip(m.LicenseShortName?.value) || (local ? null : "vedi la pagina del file"),
     licenseUrl: m.LicenseUrl?.value || ccUrl(a.sound.license),
     ...(asIs ? { asIs } : {}),
-    page: local ? a.sound.page || null : xc ? `https://xeno-canto.org/${xc}` : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`,
+    page: local ? a.sound.page || null : inat ? a.sound.page : xc ? `https://xeno-canto.org/${xc}` : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`,
   };
 }
 
@@ -100,7 +100,7 @@ const cell = (s) => s.replace(/\|/g, "\\|");
 fs.writeFileSync(path.join(OUT, "CREDITS.md"), [
   "# Sound credits",
   "",
-  "Animal sounds come from Wikimedia Commons and xeno-canto.org (numbers starting with XC), except those marked as added by hand. Each one keeps its own license (not the project's GPL).",
+  "Animal sounds come from Wikimedia Commons, xeno-canto.org (numbers starting with XC) and iNaturalist, except those marked as added by hand. Each one keeps its own license (not the project's GPL).",
   "All of them were shortened, converted to mono MP3 and levelled in volume, except those marked as unmodified.",
   "Licenses with \"NC\" only allow non-commercial use: replace those recordings before adding ads or charging for the app.",
   "",
@@ -109,7 +109,7 @@ fs.writeFileSync(path.join(OUT, "CREDITS.md"), [
   ...list.filter((a) => sounds[a.id]).map((a) => {
     const s = sounds[a.id];
     const pd = s.licenseUrl ? `[${s.license}](${s.licenseUrl})` : s.license || "to be specified";
-    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : ""}` : a.sound.file);
+    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : ""}` : a.sound.inat ? `iNaturalist ${a.sound.inat}` : a.sound.file);
     return `| ${a.name} (\`${s.file}\`) | ${s.page ? `[${name}](${s.page})` : name} | ${cell(s.author || "to be specified")} | ${pd} |`;
   }),
   "",

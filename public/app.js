@@ -59,43 +59,56 @@ async function loadHome() {
   const byRecent = [...animals].sort((x, y) => (y.last || 0) - (x.last || 0));
   const live = byRecent.filter((a) => a.live);
   const past = byRecent.filter((a) => !a.live);
-  $("#cards-live").innerHTML = live.map((a) => card(a)).join("");
-  $("#cards-past").innerHTML = past.map((a) => card(a)).join("");
   // in Italy right now: one card per individual (opens the animal with that individual already selected)
   const italy = live.flatMap((a) => (a.italy || []).map((it) => ({ a, it })));
-  $("#cards-italy").innerHTML = italy.map(({ a, it }) => card(a, it)).join("");
-  $("#finder").hidden = false;
-  filterCards();
+  setCards("italy", italy);
+  setCards("live", live.map((a) => ({ a })));
+  setCards("past", past.map((a) => ({ a })));
+  $("#find-groups").hidden = false;
+  filterCards(true);
   askRefresh();
-  document.querySelectorAll(".card-trivia").forEach((b) => b.addEventListener("click", () => openTrivia(b.dataset.trivia)));
-  document.querySelectorAll(".card").forEach((b) =>
-    b.addEventListener("click", () => {
-      pendingTag = b.dataset.tag || null;
-      location.hash = "#/" + b.dataset.id;
-    }),
-  );
 }
 
-// search box and kind buttons: they only hide cards, so they keep working after every refresh
-const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // "Perù" is found by "peru" too
-let findGroup = "";
-function filterCards() {
-  const words = plain($("#find-text").value).split(/\s+/).filter(Boolean);
-  let any = false;
-  for (const kind of ["italy", "live", "past"]) {
-    let shown = 0;
-    for (const li of $(`#cards-${kind}`).children) {
-      const ok = (!findGroup || li.dataset.group === findGroup) && words.every((w) => li.dataset.find.includes(w));
-      li.hidden = !ok;
-      if (ok) shown++;
-    }
-    $(`#${kind}-title`).hidden = $(`#${kind}-sub`).hidden = !shown;
-    any ||= shown > 0;
+// There are hundreds of cards: each list draws only the first ones, the others are added while scrolling
+const PAGE = 24;
+const LISTS = Object.fromEntries(["italy", "live", "past"].map((kind) => [kind, { ul: $(`#cards-${kind}`), all: [], found: [], shown: 0 }]));
+const setCards = (kind, list) => { LISTS[kind].all = list; };
+const nearEnd = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    nearEnd.unobserve(e.target);
+    const list = Object.values(LISTS).find((l) => l.ul === e.target.parentElement);
+    if (list && e.target === list.ul.lastElementChild) moreCards(list);
   }
-  $("#find-none").hidden = any;
+}, { rootMargin: "1000px 0px" }); // well before the end, so nobody sees them appear
+function moreCards(list, n = PAGE) {
+  const next = list.found.slice(list.shown, list.shown + n);
+  list.ul.insertAdjacentHTML("beforeend", next.map(({ a, it }) => card(a, it)).join(""));
+  list.shown += next.length;
+  if (list.shown < list.found.length) nearEnd.observe(list.ul.lastElementChild);
 }
-$("#find-text").addEventListener("input", filterCards);
-$("#finder").addEventListener("submit", (e) => { e.preventDefault(); $("#find-text").blur(); }); // closes the phone keyboard
+$("#home").addEventListener("click", (e) => {
+  const trivia = e.target.closest(".card-trivia");
+  if (trivia) return openTrivia(trivia.dataset.trivia);
+  const b = e.target.closest(".card");
+  if (!b) return;
+  pendingTag = b.dataset.tag || null;
+  location.hash = "#/" + b.dataset.id;
+});
+
+// buttons by kind of animal: they filter all the animals, also those not drawn yet
+let findGroup = "";
+function filterCards(keep = false) { // keep: same number of cards as before (data refresh), so the page doesn't jump
+  nearEnd.disconnect();
+  for (const [kind, list] of Object.entries(LISTS)) {
+    const n = keep ? Math.max(PAGE, list.shown) : PAGE;
+    list.found = list.all.filter((x) => !findGroup || x.a.group === findGroup);
+    list.ul.innerHTML = "";
+    list.shown = 0;
+    moreCards(list, n);
+    $(`#${kind}-title`).hidden = $(`#${kind}-sub`).hidden = !list.found.length;
+  }
+}
 $("#find-groups").addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b) return;
@@ -139,7 +152,7 @@ function card(a, it = null) {
   const photo = look.photo
     ? `<div class="card-photo"><img src="${esc(look.photo)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(photoFocus(look))}"></div>`
     : `<div class="card-photo no-photo"></div>`;
-  return `<li data-group="${esc(a.group)}" data-find="${esc(plain([a.name, a.habitat, it?.name, it?.city].filter(Boolean).join(" ")))}"><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
+  return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
       aria-label="${esc(a.name)}, ${esc(a.habitat)}${a.live ? ", in diretta" : ""}">
     ${photo}
     ${a.live ? `<span class="live-badge"><span class="live-dot"></span> LIVE</span>` : ""}
@@ -746,9 +759,13 @@ function popupHtml(d) {
 // =================== TRIVIA ===================
 // One screen of fun facts per kind of animal (trivia.js). It adds a history entry, so the phone's "back" closes it.
 const triviaDlg = $("#trivia");
-function openTrivia(id) {
+async function openTrivia(id) {
   const a = animals.find((x) => x.id === id);
-  const t = a && triviaOf(a);
+  let t = a && triviaOf(a);
+  if (t && !TRIVIA[kindOf(a)]) { // species of the big archive: their facts are in a separate file
+    const more = await import("./trivia-archive.js").then((m) => m.TRIVIA_ARCHIVE[kindOf(a)], () => null); // offline: just the short fact
+    if (more) t = { ...more, facts: [...t.facts, ...more.facts] };
+  }
   if (!t || triviaDlg.open) return;
   stop();
   triviaDlg.style.setProperty("--c", a.color);

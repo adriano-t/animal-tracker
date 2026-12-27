@@ -68,9 +68,9 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 
 ### The big archive
 
-`animals.archive.mjs` holds about 300 more species, almost all journeys of the past, from open Movebank studies (CC0, CC BY 4.0, CC BY-NC 4.0: author, study and license are shown on each card and written in each entry). The entries are compact: a helper at the bottom of the file turns them into normal catalog entries. Their tracks are thinned out (at most 8 individuals and 700 points each) and committed in `public/data/`; `npm run data -- <id>` downloads them again and needs the Movebank account. Studies whose terms are written by hand (`CUSTOM`), or with only light-level geolocators or a few points, were left out. Without an entry in `public/trivia.js`, the 💡 button shows only the short `fact`.
+`animals.archive.mjs` holds about 300 more species, almost all journeys of the past, from open Movebank studies (CC0, CC BY 4.0, CC BY-NC 4.0: author, study and license are shown on each card and written in each entry). The entries are compact: a helper at the bottom of the file turns them into normal catalog entries. Their tracks are thinned out (at most 8 individuals and 700 points each) and committed in `public/data/`; `npm run data -- <id>` downloads them again and needs the Movebank account. Studies whose terms are written by hand (`CUSTOM`), or with only light-level geolocators or a few points, were left out. Their fun facts are in `public/trivia-archive.js`, loaded only when 💡 is opened; without an entry there, the button shows only the short `fact`.
 
-With this many cards the home page has a **search box** and buttons by kind of animal (`group` in the catalog).
+With this many cards the home page has buttons by kind of animal (`group` in the catalog) and draws the cards a few at a time while scrolling.
 
 ## Finding more live animals
 
@@ -109,7 +109,7 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 
 **Fun facts:** add an entry with the same `id` in `public/trivia.js` (4 identity-card values + 6 facts). Without it the animal simply has no 💡 button.
 
-**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), `sound: { xc: 977785, author, license }` for a xeno-canto.org recording, or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
+**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), `sound: { xc: 977785, author, license }` for a xeno-canto.org recording, `sound: { inat: "1205112.m4a", page, author, license }` for an iNaturalist one (name of the sound file and page of the observation), or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
 
 **Photo:** by default it is the one on the `wiki` page. If the face gets cut off (cards are 4:3), pick another Wikimedia Commons file with `photo: "File name.jpg"`, then run `npm run data -- --photos --force <id>` and `npm run credits`.
 
@@ -132,6 +132,7 @@ scripts/find-live.mjs  list live Movebank studies your account can download
 scripts/sounds.mjs     animal voices -> public/audio/, public/sounds.js (needs ffmpeg)
 scripts/photo-credits.mjs  author/license of each photo -> public/img/CREDITS.md
 public/trivia.js       fun facts of each animal ("Curiosità" button)
+public/trivia-archive.js  the same for the species of the big archive
 public/                web app (HTML/CSS/JS, PWA); public/config.js = API base URL
 ```
 

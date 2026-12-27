@@ -36,17 +36,13 @@
     </header>
 
     <main id="main" class="home-main">
-      <form class="finder" id="finder" role="search" hidden>
-        <input type="search" id="find-text" placeholder="🔎 Cerca un animale…" aria-label="Cerca un animale" autocomplete="off" enterkeyhint="search">
-        <div class="finder-groups" id="find-groups" role="group" aria-label="Tipo di animale">
-          <button type="button" data-group="" aria-pressed="true">Tutti</button>
-          <button type="button" data-group="mammiferi" aria-pressed="false">🐾 Mammiferi</button>
-          <button type="button" data-group="uccelli" aria-pressed="false">🪽 Uccelli</button>
-          <button type="button" data-group="mare" aria-pressed="false">🌊 Nel mare</button>
-          <button type="button" data-group="rettili" aria-pressed="false">🐢 Rettili e anfibi</button>
-        </div>
-        <p class="finder-none" id="find-none" role="status" hidden>Nessun animale trovato. Prova con un altro nome! 🐾</p>
-      </form>
+      <div class="finder-groups" id="find-groups" role="group" aria-label="Tipo di animale" hidden>
+        <button type="button" data-group="" aria-pressed="true">Tutti</button>
+        <button type="button" data-group="mammiferi" aria-pressed="false">🐾 Mammiferi</button>
+        <button type="button" data-group="uccelli" aria-pressed="false">🪽 Uccelli</button>
+        <button type="button" data-group="mare" aria-pressed="false">🌊 Nel mare</button>
+        <button type="button" data-group="rettili" aria-pressed="false">🐢 Rettili e anfibi</button>
+      </div>
 
       <h2 class="section-title" id="italy-title" hidden><span class="flag-it" aria-hidden="true"></span> In Italia adesso</h2>
       <p class="section-sub" id="italy-sub" hidden>Questi animali in questo momento sono in Italia!</p>
@@ -64,7 +60,7 @@
     </main>
 
     <footer class="home-foot">
-      <p>Dati aperti da <a href="https://www.movebank.org" target="_blank" rel="noopener">Movebank</a> e <a href="https://alaska.usgs.gov" target="_blank" rel="noopener">USGS</a>. Foto e versi da Wikimedia Commons, versi anche da xeno-canto. Illustrazioni <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0). Mappe © Esri, National Geographic, OpenStreetMap. Nomi dei luoghi © OpenStreetMap (Nominatim, Photon).</p>
+      <p>Dati aperti da <a href="https://www.movebank.org" target="_blank" rel="noopener">Movebank</a> e <a href="https://alaska.usgs.gov" target="_blank" rel="noopener">USGS</a>. Foto e versi da Wikimedia Commons, versi anche da xeno-canto e iNaturalist. Illustrazioni <a href="https://github.com/jdecked/twemoji" target="_blank" rel="noopener">Twemoji</a> (CC-BY 4.0). Mappe © Esri, National Geographic, OpenStreetMap. Nomi dei luoghi © OpenStreetMap (Nominatim, Photon).</p>
       <p class="app-version" id="app-version" hidden></p>
     </footer>
   </section>

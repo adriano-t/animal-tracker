@@ -4,6 +4,7 @@
 //   focus   : point of the photo to keep at the center (the face); zoom : how much to enlarge it in the map marker (1.4 if missing)
 //   study, taxon, tags, sensor : Movebank study, species, chosen individuals and sensor (653 = GPS, 82798 = Argos, less precise)
 //   by, title, doi, license    : who collected the data, required attribution
+//   sound   : (optional) recording of its voice, see `npm run sounds` in the README
 //   live    : (optional) some individuals of the study still transmit: they get a live card too
 // The tracks are in public/data/: `npm run data -- <id>` downloads them again (needs the Movebank account).
 
@@ -26,6 +27,7 @@ const ENTRIES = [
   {
     id: "airone-azzurro", name: "Airone azzurro maggiore", kind: "cicogna", color: "#a34a28", habitat: "Dal Canada ai Caraibi",
     fact: "È l'airone più grande del Nord America, ma pesa solo due o tre chili.",
+    sound: { xc: 698523, start: 4.3, dur: 10, highpass: 120, author: "Thomas G. Graves", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_blue_heron", focus: "48% 21%",
     study: 17469219, taxon: "Ardea herodias", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["Snark","Sedgey","Harper","Mariner","Nokomis","Cornelia","Ragged Richard","Big Blue 3262"],
@@ -34,6 +36,7 @@ const ENTRIES = [
   {
     id: "airone-bianco", name: "Airone bianco maggiore", kind: "cicogna", color: "#23889b", habitat: "Costa orientale degli USA",
     fact: "Resta immobile anche per molti minuti, poi colpisce il pesce velocissimo. Si vede spesso anche in Italia.",
+    sound: { xc: 1045561, start: 3.1, dur: 10, highpass: 120, author: "Erik Hansson", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_egret", focus: "61% 33%",
     study: 8849813, taxon: "Ardea alba", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["2689 - not out","MrsHeller (West Carteret HS)","MsPalma (Nags Head Elemetary)","MrsKelley (Dixon Elementary)","MrsNewbern (Currituck County HS)","MrsBisbing (Moyock Elementary)","2691 - Kansas","2698 - not out"],
@@ -50,6 +53,7 @@ const ENTRIES = [
   {
     id: "airone-tricolore", name: "Airone tricolore", kind: "cicogna", color: "#7a6248", habitat: "Golfo del Messico",
     fact: "Per pescare corre, salta e apre le ali per fare ombra sull'acqua.",
+    sound: { xc: 232642, start: 0, dur: 10, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 4.0" },
     wiki: "Tricolored_heron", focus: "45% 23%",
     study: 1442168341, taxon: "Egretta tricolor", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["T06592","T34242","T06591","T23091","T06560","T06585","T06551","T06566"],
@@ -58,6 +62,7 @@ const ENTRIES = [
   {
     id: "albanella-minore", name: "Albanella minore", kind: "rapace", color: "#3a86c8", habitat: "Dal Belgio all'Africa",
     fact: "Fa il nido per terra nei campi di grano, e gli agricoltori aiutano a proteggerlo. D'inverno vola in Africa.",
+    sound: { xc: 720015, start: 10.4, dur: 10, highpass: 120, author: "Amandine Bonnaud", license: "CC BY-NC-SA 4.0" },
     wiki: "Montagu's_harrier", focus: "82% 30%",
     study: 1278021460, taxon: "Circus pygargus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Arnhem 3806.696","E464110","E459160","E448932","E491305","E404978","E464119","E186488"],
@@ -66,6 +71,7 @@ const ENTRIES = [
   {
     id: "albanella-reale", name: "Albanella reale", kind: "rapace", color: "#7a6248", habitat: "Dal Belgio al Nord Europa",
     fact: "Ha la faccia a disco come i gufi: le serve per sentire i topolini nell'erba.",
+    sound: { xc: 776694, start: 1.3, dur: 10, highpass: 120, author: "Phoebe Barnes", license: "CC BY-NC-SA 4.0" },
     wiki: "Hen_harrier", focus: "48% 45%",
     study: 1278021460, taxon: "Circus cyaneus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["E464112","L178485","E464108","L177822","E464107","E464102","L177870","E464103"],
@@ -82,6 +88,7 @@ const ENTRIES = [
   {
     id: "alce", name: "Alce", kind: "cervide", color: "#b8860b", habitat: "Montagne del Wyoming, USA",
     fact: "È il cervo più grande del mondo. I maschi perdono i palchi ogni inverno e li fanno ricrescere in pochi mesi.",
+    sound: { inat: "1205112.m4a", page: "https://www.inaturalist.org/observations/242675165", start: 4.3, dur: 10, author: "Linda Lötjönen", license: "CC BY 4.0" },
     wiki: "Moose", focus: "75% 53%",
     study: 2548892515, taxon: "Alces alces", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["F29","F40","F17","F28","F38","F4","F41","F45"],
@@ -90,6 +97,7 @@ const ENTRIES = [
   {
     id: "alzavola", name: "Alzavola", kind: "anatra", color: "#7a6248", habitat: "Dalla Toscana alla Siberia",
     fact: "È l'anatra più piccola d'Europa e decolla dall'acqua quasi in verticale.",
+    sound: { xc: 1086528, start: 5.6, dur: 10, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_teal", focus: "39% 39%",
     study: 14512695, taxon: "Anas crecca", sensor: 82798, gapHours: 24, maxSpeed: 100,
     tags: ["Veneto05","Veneto17","Toscana11","Veneto14","Friuli02","Veneto03","Lombardia07","Toscana04"],
@@ -106,6 +114,7 @@ const ENTRIES = [
   {
     id: "anatra-nera", name: "Anatra nera americana", kind: "anatra", color: "#a34a28", habitat: "Carolina del Nord, USA",
     fact: "È parente stretta del germano, ma è tutta scura. Vive nelle paludi del Nord America.",
+    sound: { xc: 1021523, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "American_black_duck", focus: "59% 36%",
     study: 1404033416, taxon: "Anas rubripes", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["ROC11","ROC11 Hen","ROC07 Hen","ROC02"],
@@ -114,6 +123,7 @@ const ENTRIES = [
   {
     id: "anatra-sposa", name: "Anatra sposa", kind: "anatra", color: "#c2571a", habitat: "Saint Louis, USA",
     fact: "Fa il nido nei buchi degli alberi: a un giorno di vita gli anatroccoli saltano giù da molti metri senza farsi male!",
+    sound: { xc: 864670, start: 11.2, dur: 10, highpass: 120, author: "Karol Łanocha", license: "CC BY-NC-SA 4.0" },
     wiki: "Wood_duck", focus: "30% 32%",
     study: 1605024900, taxon: "Aix sponsa", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["24FPAS002","24FPAS001"],
@@ -122,6 +132,7 @@ const ENTRIES = [
   {
     id: "antilocapra", name: "Antilocapra", kind: "ungulato", color: "#a34a28", habitat: "Wyoming, USA",
     fact: "È l'animale terrestre più veloce d'America: corre a quasi 90 chilometri all'ora e resiste a lungo.",
+    sound: { inat: "748064.wav", page: "https://www.inaturalist.org/observations/168934811", start: 0, dur: 10, author: "Konshau Duman", license: "CC BY 4.0" },
     wiki: "Pronghorn", focus: "77% 32%",
     study: 2478177417, taxon: "Antilocapra americana", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["p7374","p6039","p7647","p5827","p7642","p6037","p6041","p6045"],
@@ -146,6 +157,7 @@ const ENTRIES = [
   {
     id: "aquila-anatraia", name: "Aquila anatraia minore", kind: "rapace", color: "#b8860b", habitat: "Dalla Polonia all'Africa",
     fact: "Dall'Europa vola fino in Africa e ritorno. Spesso caccia camminando nell'erba.",
+    sound: { xc: 117134, start: 0.8, dur: 10, highpass: 120, author: "Piotr Szczypiński", license: "CC BY-NC-SA 3.0" },
     wiki: "Lesser_spotted_eagle", focus: "54% 24%",
     study: 384882516, taxon: "Aquila pomarina", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["Dobry","babia_gora","proniewicze"],
@@ -154,6 +166,7 @@ const ENTRIES = [
   {
     id: "aquila-delle-steppe", name: "Aquila delle steppe", kind: "rapace", color: "#7a6248", habitat: "Dal Kazakistan all'Africa",
     fact: "Fa il nido per terra, nelle grandi praterie. D'inverno viaggia fino in Africa e in India.",
+    sound: { xc: 983115, start: 5.8, dur: 10, highpass: 120, author: "Maarten Sluijter", license: "CC BY-NC-SA 4.0" },
     wiki: "Steppe_eagle", focus: "30% 39%",
     study: 6793037828, taxon: "Aquila nipalensis", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["181943","181931","Rehab 2020","181942","181947","181946_2","181928","181944"],
@@ -162,6 +175,7 @@ const ENTRIES = [
   {
     id: "aquila-di-mare", name: "Aquila di mare", kind: "rapace", color: "#4f8a3a", habitat: "Dalla Polonia alla Russia",
     fact: "È l'aquila più grande d'Europa: ad ali aperte arriva a due metri e mezzo.",
+    sound: { xc: 800871, start: 6.1, dur: 10, highpass: 120, author: "Mateusz Gutowski", license: "CC BY-NC-SA 4.0" },
     wiki: "White-tailed_eagle", focus: "47% 79%",
     study: 384868221, taxon: "Haliaeetus albicilla", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["BIEL07","BIE05","HALB03","HALB06","BIEL01","BIEL04","HALB07","BIEL05"],
@@ -178,6 +192,7 @@ const ENTRIES = [
   {
     id: "aquila-rapace", name: "Aquila rapace", kind: "rapace", color: "#8a5cc2", habitat: "Africa meridionale",
     fact: "Vive nella savana e spesso ruba il pranzo agli altri rapaci invece di cacciare da sola.",
+    sound: { xc: 1044220, start: 27.3, dur: 10, highpass: 120, author: "Oliver Fowler", license: "CC BY-NC-SA 4.0" },
     wiki: "Tawny_eagle", focus: "68% 34%",
     study: 1941203363, taxon: "Aquila rapax", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["TAWNY 8892","TAWNY_8891"],
@@ -186,6 +201,7 @@ const ENTRIES = [
   {
     id: "aracari", name: "Aracari dal collare", kind: "uccello", color: "#2f8f5b", habitat: "Gamboa, Panama",
     fact: "È un piccolo tucano. La sera anche cinque o sei si stringono nello stesso buco per dormire!",
+    sound: { xc: 312928, start: 6.7, dur: 10, highpass: 120, author: "GABRIEL LEITE", license: "CC BY-NC-SA 4.0" },
     wiki: "Collared_aracari", focus: "45% 25%",
     study: 2931895, taxon: "Pteroglossus torquatus", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["#79898","#79896","#80169"],
@@ -194,6 +210,7 @@ const ENTRIES = [
   {
     id: "astore-americano", name: "Astore americano", kind: "rapace", color: "#c2571a", habitat: "Nevada, USA",
     fact: "Ha gli occhi rossi come rubini e difende il nido con grandissimo coraggio.",
+    sound: { inat: "573957.mp3", page: "https://www.inaturalist.org/observations/144583629", start: 0, dur: 9.7, author: "Sean Cozart", license: "CC BY-NC 4.0" },
     wiki: "American_goshawk", focus: "40% 25%",
     study: 1450604622, taxon: "Astur atricapillus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["164270","175367","175365","181578","175363","164271","175366"],
@@ -202,6 +219,7 @@ const ENTRIES = [
   {
     id: "astore-crestato", name: "Astore crestato", kind: "rapace", color: "#8a5cc2", habitat: "Thailandia",
     fact: "Ha una piccola cresta sulla testa e vive nelle foreste dell'Asia, ma anche nei parchi delle città.",
+    sound: { xc: 723475, start: 11.1, dur: 10, highpass: 120, author: "Joshua Chong", license: "CC BY-NC-SA 4.0" },
     wiki: "Crested_goshawk", focus: "45% 19%",
     study: 1879445455, taxon: "Accipiter trivirgatus", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["KU775_7163"],
@@ -218,6 +236,7 @@ const ENTRIES = [
   {
     id: "avvoltoio-nero", name: "Avvoltoio nero americano", kind: "rapace", color: "#c0436b", habitat: "Americhe",
     fact: "Ha poco fiuto, ma è furbo: segue l'avvoltoio collorosso, che il cibo lo trova con il naso!",
+    sound: { xc: 611379, start: 10.5, dur: 10, highpass: 120, author: "Dante Buzzetti", license: "CC BY-NC-SA 4.0" },
     wiki: "Black_vulture", focus: "49% 43%",
     study: 481458, taxon: "Coragyps atratus", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["Lucia","Hugh","Buckeye","Hillary","Earl","Dush","Ethan","Tekoa"],
@@ -251,6 +270,7 @@ const ENTRIES = [
   {
     id: "babbuino-nero", name: "Babbuino nero", kind: "primate", color: "#23889b", habitat: "Sudafrica",
     fact: "È una delle scimmie più grandi. Di notte tutto il gruppo dorme al sicuro sulle rocce o sugli alberi.",
+    sound: { inat: "1903669.m4a", page: "https://www.inaturalist.org/observations/355452104", start: 0, dur: 10, author: "Greg Brown", license: "CC BY-NC 4.0" },
     wiki: "Chacma_baboon", focus: "42% 21%",
     study: 9291121074, taxon: "Papio ursinus", sensor: 653, gapHours: 12, maxSpeed: 20,
     tags: ["Ella"],
@@ -267,6 +287,7 @@ const ENTRIES = [
   {
     id: "balena-della-groenlandia", name: "Balena della Groenlandia", kind: "cetaceo", color: "#b8860b", habitat: "Artico canadese",
     fact: "Può vivere più di 200 anni: nessun altro mammifero vive così a lungo!",
+    sound: { inat: "506922.m4a", page: "https://www.inaturalist.org/observations/127831100", start: 33.6, dur: 10, note: "I rumori della balena in superficie", author: "Светлана Царахова", license: "CC0" },
     wiki: "Bowhead_whale", focus: "68% 62%", zoom: 2.4,
     study: 467031755, taxon: "Balaena mysticetus", sensor: 82798, gapHours: 12, maxSpeed: 12,
     tags: ["128145","128152","114495","128150","128151","114500","128146","114496"],
@@ -275,6 +296,7 @@ const ENTRIES = [
   {
     id: "balenottera-comune", name: "Balenottera comune", kind: "cetaceo", color: "#3a86c8", habitat: "Golfo di California, Messico",
     fact: "È il secondo animale più grande del mondo. Vive anche nel Mar Mediterraneo!",
+    sound: { inat: "923977.wav", page: "https://www.inaturalist.org/observations/201869430", start: 0, dur: 7.5, author: "Liam Ragan", license: "CC BY-NC 4.0" },
     wiki: "Fin_whale", focus: "52% 61%", zoom: 1.7,
     study: 452187673, taxon: "Balaenoptera physalus", sensor: 82798, gapHours: 6, maxSpeed: 12,
     tags: ["2001MX-Bph-00849","2001MX-Bph-23038","2001MX-Bph-10836","2001MX-Bph-10833","2001MX-Bph-00830","2001MX-Bph-10824","2001MX-Bph-10843","2001MX-Bph-10834"],
@@ -283,6 +305,7 @@ const ENTRIES = [
   {
     id: "barbagianni", name: "Barbagianni", kind: "gufo", color: "#c0436b", habitat: "Thailandia",
     fact: "Ha la faccia a forma di cuore e vola senza fare nessun rumore.",
+    sound: { xc: 1093109, start: 0, dur: 10, highpass: 120, author: "Fred Prak", license: "CC BY-NC-SA 4.0" },
     wiki: "Western_barn_owl", focus: "32% 24%",
     study: 1879445455, taxon: "Tyto alba", sensor: 653, gapHours: 6, maxSpeed: 90,
     tags: ["KU904_7205","KU902_7220","KU911_7229","WSU01_7243","WSU02_7281","KU910_7232","KU909_7224"],
@@ -291,6 +314,7 @@ const ENTRIES = [
   {
     id: "barbagianni-americano", name: "Barbagianni americano", kind: "gufo", color: "#7a6248", habitat: "Napa Valley, California",
     fact: "Riesce a prendere un topolino nel buio completo, soltanto ascoltandolo.",
+    sound: { xc: 353164, start: 0, dur: 10, highpass: 120, author: "Bruce Lagerquist", license: "CC BY-NC-SA 4.0" },
     wiki: "American_barn_owl", focus: "41% 45%",
     study: 1426277950, taxon: "Tyto furcata", sensor: 653, gapHours: 12, maxSpeed: 90,
     tags: ["Amc22","Hon1","Law2","Roy2","Mtg1","Tav2_1","Scv6_18"],
@@ -299,6 +323,7 @@ const ENTRIES = [
   {
     id: "beccaccia-americana", name: "Beccaccia americana", kind: "limicolo", color: "#7a6248", habitat: "Dalla Louisiana al Canada",
     fact: "Cammina dondolando avanti e indietro come se ballasse. Ha gli occhi così indietro che vede anche alle sue spalle.",
+    sound: { xc: 1022780, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "American_woodcock", focus: "52% 28%",
     study: 12170798, taxon: "Scolopax minor", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["LAPP08","LAPP05","WIPP03","LAPP06","LAPP03","TXPP01","LAPP07","MIPP01"],
@@ -307,6 +332,7 @@ const ENTRIES = [
   {
     id: "beccaccia-di-mare", name: "Beccaccia di mare", kind: "limicolo", color: "#c0436b", habitat: "Isola di Ameland, Paesi Bassi",
     fact: "Con il becco arancione apre le conchiglie, e ognuna ha la sua tecnica: chi martella e chi taglia.",
+    sound: { xc: 1086087, start: 3.1, dur: 10, highpass: 120, author: "Laura Martin", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_oystercatcher", focus: "32% 23%",
     study: 1605803389, taxon: "Haematopus ostralegus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["5427280","5427271","5427270","5427261","5421571","5427285","5413729","5427260"],
@@ -323,6 +349,7 @@ const ENTRIES = [
   {
     id: "beccapesci", name: "Beccapesci", kind: "marino", color: "#c2571a", habitat: "Dalla Camargue al Marocco",
     fact: "Ha il becco nero con la punta gialla, come se l'avesse intinto nella senape. Si vede anche sulle nostre coste.",
+    sound: { xc: 1166312, start: 0.6, dur: 10, highpass: 120, author: "Clément Bruneau", license: "CC BY-NC-SA 4.0" },
     wiki: "Sandwich_tern", focus: "68% 30%",
     study: 1552820885, taxon: "Thalasseus sandvicensis", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["Thalasseus sandvicensis [FRP-GE13347]","Thalasseus sandvicensis [FRP-GE13348]"],
@@ -331,6 +358,7 @@ const ENTRIES = [
   {
     id: "becco-a-forbice", name: "Becco a forbice americano", kind: "marino", color: "#23889b", habitat: "Dal Perù all'Argentina",
     fact: "La parte sotto del becco è più lunga: vola a pelo d'acqua e \"taglia\" il mare finché non trova un pesce.",
+    sound: { xc: 268641, start: 6.6, dur: 10, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 4.0" },
     wiki: "Black_skimmer", focus: "35% 23%",
     study: 126103076, taxon: "Rynchops niger", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["Manuel","Hugo","Orchid","Vicky","Marina","Eleanor"],
@@ -339,6 +367,7 @@ const ENTRIES = [
   {
     id: "berta-atlantica", name: "Berta atlantica", kind: "marino", color: "#c2571a", habitat: "Isole Azzorre, Atlantico",
     fact: "Plana sfiorando le onde senza battere le ali. Di notte torna al nido chiamando con una voce buffissima.",
+    sound: { xc: 1180179, start: 0, dur: 10, highpass: 120, author: "Sven Normant", license: "CC BY-NC-SA 4.0" },
     wiki: "Cory's_shearwater", focus: "35% 43%",
     study: 10511147, taxon: "Calonectris borealis", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["A3 (L045967)","M8 (L074595)","M2 (L080354)","C3 (L08057)","C4 (L045976)","C8 (L078711)","C7 (L069503)","C5 (L079540)"],
@@ -347,6 +376,7 @@ const ENTRIES = [
   {
     id: "berta-maggiore", name: "Berta maggiore", kind: "marino", color: "#a34a28", habitat: "Isole Baleari, Mediterraneo",
     fact: "Vive nel Mediterraneo e fa il nido anche sulle isole italiane. La leggenda dice che il suo canto era quello delle sirene di Ulisse!",
+    sound: { xc: 1180179, start: 0, dur: 10, highpass: 120, author: "Sven Normant", license: "CC BY-NC-SA 4.0" },
     wiki: "Scopoli's_shearwater", focus: "40% 30%",
     study: 317481491, taxon: "Calonectris diomedea", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["anosmic-6220652","magnetic-6212907","anosmic-6220616","magnetic-6220618","anosmic-6220608","control-6126424","control-6126396","anosmic-6207703"],
@@ -363,6 +393,7 @@ const ENTRIES = [
   {
     id: "berta-minore-atlantica", name: "Berta minore atlantica", kind: "marino", color: "#3a86c8", habitat: "Isole britanniche",
     fact: "Ogni anno vola dall'Europa al Sud America. Può vivere più di 50 anni!",
+    sound: { xc: 997944, start: 3.2, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Manx_shearwater", focus: "68% 33%",
     study: 961039869, taxon: "Puffinus puffinus", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["EG47213","EK59880","EG47296","EG63794","EG62538","EG63782","EG47326","EL90719"],
@@ -371,6 +402,7 @@ const ENTRIES = [
   {
     id: "biancone", name: "Biancone", kind: "rapace", color: "#4f8a3a", habitat: "Da Israele all'Africa",
     fact: "Il suo piatto preferito sono i serpenti! Vive anche in Italia e d'inverno va in Africa.",
+    sound: { xc: 1073521, start: 3.5, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },
     wiki: "Short-toed_snake_eagle", focus: "50% 29%",
     study: 34551859, taxon: "Circaetus gallicus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["2186","2185","2187","2224","2223","1680","2222","1678"],
@@ -387,6 +419,7 @@ const ENTRIES = [
   {
     id: "bradipo-tridattilo", name: "Bradipo tridattilo", kind: "arboreo", color: "#8a5cc2", habitat: "Puerto Viejo, Costa Rica",
     fact: "È così lento che nel pelo gli crescono le alghe: diventa verdino e si nasconde meglio tra le foglie.",
+    sound: { inat: "68676.m4a", page: "https://www.inaturalist.org/observations/41804679", start: 2.8, dur: 10, author: "Cameron Eckert", license: "CC BY-NC 4.0" },
     wiki: "Brown-throated_sloth", focus: "68% 34%",
     study: 4732684199, taxon: "Bradypus variegatus", sensor: 653, gapHours: 12, maxSpeed: 10, homeKm: 15,
     tags: ["Croissant","Luiza","Alan","Luna","Mango","Arthur","Maracuya"],
@@ -395,6 +428,7 @@ const ENTRIES = [
   {
     id: "bucero-bicorne", name: "Bucero bicorne", kind: "uccello", color: "#23889b", habitat: "Assam, India",
     fact: "Ha un casco giallo sul becco. La mamma si chiude nel buco dell'albero con le uova e il papà le porta da mangiare.",
+    sound: { xc: 755737, start: 7.8, dur: 10, highpass: 120, author: "Vikrant Prabhulkar", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_hornbill", focus: "63% 15%",
     study: 37350671, taxon: "Buceros bicornis", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["1_bill","6_tkbhai","3_mogambo","4_godfather","5_rifle"],
@@ -403,6 +437,7 @@ const ENTRIES = [
   {
     id: "bucero-di-decken", name: "Bucero di Von der Decken", kind: "uccello", color: "#23889b", habitat: "Kenya",
     fact: "È parente di Zazu del Re Leone. Lavora in squadra con le manguste, che gli fanno saltare fuori le cavallette.",
+    sound: { xc: 607750, start: 0, dur: 10, highpass: 120, author: "Bernard BOUSQUET", license: "CC BY-NC-SA 4.0" },
     wiki: "Von_der_Decken's_hornbill", focus: "73% 27%",
     study: 1087068449, taxon: "Tockus deckeni", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["164","156","111","186","162","334","124","154"],
@@ -435,6 +470,7 @@ const ENTRIES = [
   {
     id: "bufalo-indiano", name: "Bufalo d'acqua", kind: "ungulato", color: "#8a5cc2", habitat: "Nord dell'Australia",
     fact: "Ama fare il bagno nel fango: lo rinfresca e lo protegge dagli insetti. In Italia dal suo latte si fa la mozzarella!",
+    sound: { inat: "1241617.mpga", page: "https://www.inaturalist.org/observations/249871642", start: 5.5, dur: 10, author: "Ashwin A", license: "CC BY 4.0" },
     wiki: "Water_buffalo", focus: "70% 45%",
     study: 8531131637, taxon: "Bubalus bubalis", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["2005","2024","2387","2154","2014","2158","2327","2354"],
@@ -451,6 +487,7 @@ const ENTRIES = [
   {
     id: "camoscio", name: "Camoscio", kind: "ungulato", color: "#c0436b", habitat: "Alpi, Austria",
     fact: "I suoi zoccoli hanno il bordo duro e il centro morbido: scarpe perfette per arrampicarsi sulle rocce.",
+    sound: { inat: "25134.mp3", page: "https://www.inaturalist.org/observations/15486090", start: 0, dur: 3.8, author: "Philipp Pavelka", license: "CC BY 4.0" },
     wiki: "Chamois", focus: "32% 29%",
     study: 1623175929, taxon: "Rupicapra rupicapra", sensor: 653, gapHours: 0.25, maxSpeed: 50,
     tags: ["Miri_01","Salzburg_2"],
@@ -467,6 +504,7 @@ const ENTRIES = [
   {
     id: "cane", name: "Cane", kind: "canide", color: "#3a86c8", habitat: "Mudumalai, India",
     fact: "Il suo naso è migliaia di volte più sensibile del nostro: per lui ogni passeggiata è un libro di odori.",
+    sound: { inat: "1339106.wav", page: "https://www.inaturalist.org/observations/265798125", start: 5, dur: 10, note: "È un dingo che ulula", author: "Matt Clancy", license: "CC BY-NC 4.0" },
     wiki: "Dog", focus: "81% 19%",
     study: 5328251712, taxon: "Canis familiaris", sensor: 653, gapHours: 1, maxSpeed: 40,
     tags: ["Vicky","Vellian","Brown","Burger","Grey","Mani","Chan","Kamaru"],
@@ -475,6 +513,7 @@ const ENTRIES = [
   {
     id: "cane-procione", name: "Cane procione", kind: "canide", color: "#5472d3", habitat: "Finlandia",
     fact: "Ha la mascherina come un procione, ma è parente dei cani. È l'unico della famiglia che d'inverno va in letargo.",
+    sound: { inat: "1839889.m4a", page: "https://www.inaturalist.org/observations/345043420", start: 0, dur: 2.9, author: "Nan Yang", license: "CC BY-NC 4.0" },
     wiki: "Common_raccoon_dog", focus: "44% 50%",
     study: 4656276921, taxon: "Nyctereutes procyonoides", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["R13","R17","R22","R8","R24","R23","R6","R27"],
@@ -483,6 +522,7 @@ const ENTRIES = [
   {
     id: "capodoglio", name: "Capodoglio", kind: "cetaceo", color: "#23889b", habitat: "Golfo del Messico",
     fact: "Si tuffa a più di mille metri per cacciare i calamari, e dorme in verticale come una candela!",
+    sound: { inat: "1250332.m4a", page: "https://www.inaturalist.org/observations/251576919", start: 7.6, dur: 10, author: "sandiwheeler", license: "CC BY-NC 4.0" },
     wiki: "Sperm_whale", focus: "12% 58%",
     study: 15661938, taxon: "Physeter macrocephalus", sensor: 653, gapHours: 2, maxSpeed: 30,
     tags: ["2013GoM-Pma-05701","2011GoM-Pma-00823","2003GoM-Pma-00843","2011GoM-Pma-05654","2011GoM-Pma-00832","2013GoM-Pma-00840","2013GoM-Pma-05640","2011GoM-Pma-05910"],
@@ -499,6 +539,7 @@ const ENTRIES = [
   {
     id: "capra", name: "Capra", kind: "ungulato", color: "#4f8a3a", habitat: "Andalusia, Spagna",
     fact: "Ha le pupille a forma di rettangolo: così vede quasi tutto intorno a sé senza girare la testa.",
+    sound: { inat: "552342.wav", page: "https://www.inaturalist.org/observations/139498822", start: 0, dur: 9.8, author: "歐陽秀華", license: "CC BY-NC 4.0" },
     wiki: "Goat", focus: "75% 19%",
     study: 3088763011, taxon: "Capra hircus", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["AV277","AV337","AV338","AV583","AV581","AV613","AV580","AV276"],
@@ -531,6 +572,7 @@ const ENTRIES = [
   {
     id: "mustang", name: "Cavallo selvaggio", kind: "ungulato", color: "#4f8a3a", habitat: "Wyoming, USA",
     fact: "I mustang vivono liberi in piccoli gruppi. I loro antenati erano cavalli arrivati in America con gli spagnoli.",
+    sound: { file: "Wiehern.ogg", dur: 5, note: "Il nitrito di un cavallo" },
     wiki: "Mustang", focus: "16% 22%",
     study: 2478104452, taxon: "Equus ferus", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["h403","h395","h404","h396","h397","h402","h408","h398"],
@@ -539,6 +581,7 @@ const ENTRIES = [
   {
     id: "cebo-cappuccino", name: "Cebo cappuccino", kind: "primate", color: "#2f8f5b", habitat: "Isola di Barro Colorado, Panama",
     fact: "È molto intelligente: si strofina addosso foglie e frutti profumati, forse per tenere lontani gli insetti.",
+    sound: { inat: "809375.m4a", page: "https://www.inaturalist.org/observations/182519286", start: 4, dur: 10, author: "Mabelin", license: "CC BY-NC 4.0" },
     wiki: "Colombian_white-faced_capuchin", focus: "31% 37%",
     study: 468460067, taxon: "Cebus capucinus", sensor: 653, gapHours: 6, maxSpeed: 20,
     tags: ["Da Vinci","Ibeth","Mimi","Valoy","Martinelli","Bob","Olga","Norah"],
@@ -555,6 +598,7 @@ const ENTRIES = [
   {
     id: "cercoletto", name: "Cercoletto", kind: "arboreo", color: "#a34a28", habitat: "Foreste di Panama",
     fact: "Usa la coda come una quinta mano e ha una lingua lunghissima per leccare il nettare dei fiori.",
+    sound: { inat: "1752190.m4a", page: "https://www.inaturalist.org/observations/286437616", start: 0, dur: 10, author: "Adrian Johnson", license: "CC BY-NC 4.0" },
     wiki: "Kinkajou", focus: "48% 40%",
     study: 2923486, taxon: "Potos flavus", sensor: 653, gapHours: 0.25, maxSpeed: 10,
     tags: ["Bono","Ms. Cleo"],
@@ -563,6 +607,7 @@ const ENTRIES = [
   {
     id: "cervo-mulo", name: "Cervo mulo", kind: "cervide", color: "#4f8a3a", habitat: "Wyoming, USA",
     fact: "Si chiama così per le orecchie enormi, come quelle di un mulo. Scappa saltando con tutte e quattro le zampe insieme!",
+    sound: { inat: "821961.m4a", page: "https://www.inaturalist.org/observations/185526690", start: 11.2, dur: 8.3, author: "Richard Hasegawa", license: "CC BY-NC 4.0" },
     wiki: "Mule_deer", focus: "28% 39%",
     study: 2549043743, taxon: "Odocoileus hemionus", sensor: 653, gapHours: 24, maxSpeed: 40,
     tags: ["254","242","276","255","259","239","252","277"],
@@ -611,6 +656,7 @@ const ENTRIES = [
   {
     id: "cinghiale", name: "Cinghiale", kind: "ungulato", color: "#8a5cc2", habitat: "Florida, USA",
     fact: "I cuccioli hanno il pelo a strisce per nascondersi nel bosco. Con il naso scava come una piccola ruspa.",
+    sound: { inat: "1259802.m4a", page: "https://www.inaturalist.org/observations/252884974", start: 0, dur: 10, author: "(c) kuplungos, néhány jog fenntartva (CC BY-NC)", license: "CC BY-NC 4.0" },
     wiki: "Wild_boar", focus: "22% 31%",
     study: 2575458863, taxon: "Sus scrofa", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["6","3","5","2","9","1","10","4"],
@@ -627,6 +673,7 @@ const ENTRIES = [
   {
     id: "coati", name: "Coati dal naso bianco", kind: "piccolo", color: "#7a6248", habitat: "Isola di Barro Colorado, Panama",
     fact: "Cammina con la coda dritta in su come una bandierina: così il gruppo non si perde nell'erba alta.",
+    sound: { inat: "751426.m4a", page: "https://www.inaturalist.org/observations/169476493", start: 0, dur: 10, author: "Alejandra Flores", license: "CC BY-NC-SA 4.0" },
     wiki: "White-nosed_coati", focus: "45% 65%",
     study: 2950149, taxon: "Nasua narica", sensor: 653, gapHours: 0.25, maxSpeed: 30,
     tags: ["Aleja","Anna"],
@@ -716,6 +763,7 @@ const ENTRIES = [
   {
     id: "coyote", name: "Coyote", kind: "canide", color: "#4f8a3a", habitat: "Isole della Carolina del Nord, USA",
     fact: "È furbissimo e si adatta a tutto: vive nei deserti, nei boschi e perfino nelle grandi città.",
+    sound: { inat: "580390.wav", page: "https://www.inaturalist.org/observations/145728437", start: 8.3, dur: 10, author: "Robert G. Buckert", license: "CC BY-NC-SA 4.0" },
     wiki: "Coyote", focus: "35% 25%",
     study: 2946547482, taxon: "Canis latrans", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Azula","Rahzar","Ed","Martha","Cruella"],
@@ -796,6 +844,7 @@ const ENTRIES = [
   {
     id: "elefante-di-foresta", name: "Elefante di foresta", kind: "elefante", color: "#b8860b", habitat: "Foreste del Gabon",
     fact: "È il giardiniere della foresta: mangia i frutti e lascia i semi in giro per chilometri, così nascono nuovi alberi.",
+    sound: { inat: "47367.mp3", page: "https://www.inaturalist.org/observations/33194391", start: 38.5, dur: 10, author: "Mathias D'haen", license: "CC BY-NC 4.0" },
     wiki: "African_forest_elephant", focus: "32% 34%",
     study: 1818825, taxon: "Loxodonta cyclotis", sensor: 653, gapHours: 12, maxSpeed: 20,
     tags: ["Malonge","Lione","Ella","Nanou","Owolo","Pfeffer","Iona","Ernestine"],
@@ -804,6 +853,7 @@ const ENTRIES = [
   {
     id: "elefante-marino", name: "Elefante marino", kind: "foca", color: "#5472d3", habitat: "Dalla California all'Alaska",
     fact: "Il maschio ha un nasone che sembra una proboscide. Può trattenere il respiro per più di un'ora!",
+    sound: { inat: "354152.m4a", page: "https://www.inaturalist.org/observations/106226296", start: 0, dur: 8, author: "Richard Hasegawa", license: "CC BY-NC 4.0" },
     wiki: "Northern_elephant_seal", focus: "31% 27%",
     study: 259966228, taxon: "Mirounga angustirostris", sensor: 82798, gapHours: 12, maxSpeed: 25,
     tags: ["seal 2004018","seal 2004017","seal 2004032","seal 2004029","seal 2004022","seal 2004021","seal 2004035","seal 2004025"],
@@ -852,6 +902,7 @@ const ENTRIES = [
   {
     id: "ferro-di-cavallo", name: "Ferro di cavallo maggiore", kind: "pipistrello", color: "#23889b", habitat: "Isola di Hokkaido, Giappone",
     fact: "Il suo naso ha la forma di un ferro di cavallo: serve a lanciare gli ultrasuoni per vedere al buio. Vive anche in Italia!",
+    sound: { inat: "765573.m4a", page: "https://www.inaturalist.org/observations/172213935", start: 14.2, dur: 10, author: "Stefan Gey", license: "CC BY-NC 4.0" },
     wiki: "Greater_horseshoe_bat", focus: "50% 63%",
     study: 1245488040, taxon: "Rhinolophus ferrumequinum", sensor: 653, gapHours: 0.25, maxSpeed: 80,
     tags: ["bat C","bat D","bat E"],
@@ -884,6 +935,7 @@ const ENTRIES = [
   {
     id: "foca-comune", name: "Foca comune", kind: "foca", color: "#4f8a3a", habitat: "Baia di Hudson, Canada",
     fact: "Sa dormire in acqua, con solo il naso fuori come un tappo di bottiglia.",
+    sound: { inat: "2230372.m4a", page: "https://www.inaturalist.org/observations/414909800", start: 1.2, dur: 10, author: "Ben", license: "CC0" },
     wiki: "Harbor_seal", focus: "32% 41%",
     study: 3792819345, taxon: "Phoca vitulina", sensor: 82798, gapHours: 6, maxSpeed: 25,
     tags: ["212750_1","201332","212751","201331","212750_2","168961","212752"],
@@ -900,6 +952,7 @@ const ENTRIES = [
   {
     id: "foca-grigia", name: "Foca grigia", kind: "foca", color: "#5472d3", habitat: "Mare del Nord, Scozia",
     fact: "Il suo nome latino vuol dire \"maiale di mare dal naso a uncino\". I cuccioli nascono con il pelo bianco e morbido.",
+    sound: { inat: "521081.wav", page: "https://www.inaturalist.org/observations/130967361", start: 0, dur: 9.6, author: "Daniel Linzbauer", license: "CC BY 4.0" },
     wiki: "Grey_seal", focus: "22% 60%",
     study: 654043458, taxon: "Halichoerus grypus", sensor: 653, gapHours: 12, maxSpeed: 25,
     tags: ["gp13-902-08"],
@@ -1068,6 +1121,7 @@ const ENTRIES = [
   {
     id: "gatto", name: "Gatto domestico", kind: "felino", color: "#4f8a3a", habitat: "Adelaide, Australia",
     fact: "Anche i gatti di casa fanno viaggi segreti: con il GPS gli scienziati scoprono dove vanno quando escono!",
+    sound: { inat: "1370568.wav", page: "https://www.inaturalist.org/observations/269815322", start: 37.5, dur: 10, author: "Patrascu Lucian-Marius", license: "CC0" },
     wiki: "Cat", focus: "77% 17%",
     study: 64283289, taxon: "Felis catus", sensor: 653, gapHours: 1, maxSpeed: 40,
     tags: ["Wiggles","Keytuyn","BellaBoo","Boots","Soxy2","Diamonds","Tiger4","Alfie"],
@@ -1100,6 +1154,7 @@ const ENTRIES = [
   {
     id: "ghepardo", name: "Ghepardo", kind: "felino", color: "#7a6248", habitat: "Parco di Pilanesberg, Sudafrica",
     fact: "È l'animale terrestre più veloce del mondo: in pochi secondi supera i 90 chilometri all'ora!",
+    sound: { inat: "1571128.wav", page: "https://www.inaturalist.org/observations/298525215", start: 31.8, dur: 10, author: "(с) Jocele, някои права запазени (CC BY-NC)", license: "CC BY-NC 4.0" },
     wiki: "Cheetah", focus: "64% 19%",
     study: 1260886163, taxon: "Acinonyx jubatus", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Rain"],
@@ -1156,6 +1211,7 @@ const ENTRIES = [
   {
     id: "gnu", name: "Gnu", kind: "ungulato", color: "#7a6248", habitat: "Kenya e Tanzania",
     fact: "Ogni anno gli gnu del Serengeti fanno insieme uno dei più grandi viaggi del mondo, seguendo la pioggia e l'erba fresca.",
+    sound: { inat: "135291.mp3", page: "https://www.inaturalist.org/observations/59028295", start: 10.9, dur: 4.7, author: "Dewald du Plessis", license: "CC BY-NC 4.0" },
     wiki: "Blue_wildebeest", focus: "22% 23%",
     study: 208413731, taxon: "Connochaetes taurinus", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["Neatoo","Nenkitirua","Naboisho","Kayioni","Ntishya","Kikaya","Kiranto","Noontare"],
@@ -1316,6 +1372,7 @@ const ENTRIES = [
   {
     id: "lemure-catta", name: "Lemure dalla coda ad anelli", kind: "primate", color: "#a34a28", habitat: "Riserva di Beza Mahafaly, Madagascar",
     fact: "La mattina si siede a braccia aperte verso il sole per scaldarsi la pancia. Vive solo in Madagascar!",
+    sound: { inat: "2017076.m4a", page: "https://www.inaturalist.org/observations/370715577", start: 0.9, dur: 10, author: "Cédric de Foucault", license: "CC BY-NC-SA 4.0" },
     wiki: "Ring-tailed_lemur", focus: "42% 67%",
     study: 40906102, taxon: "Lemur catta", sensor: 653, gapHours: 12, maxSpeed: 20,
     tags: ["orange","yellow","blue","green","teal","purple","red"],
@@ -1324,6 +1381,7 @@ const ENTRIES = [
   {
     id: "leone-marino", name: "Leone marino della California", kind: "foca", color: "#7a6248", habitat: "Dall'Oregon alla California",
     fact: "Ha le orecchie piccole ma visibili e sa camminare sulle pinne. Nuota fino a 40 chilometri all'ora.",
+    sound: { inat: "581289.mp3", page: "https://www.inaturalist.org/observations/145868221", start: 2.1, dur: 10, author: "Charla", license: "CC BY 4.0" },
     wiki: "California_sea_lion", focus: "31% 26%",
     study: 3046636757, taxon: "Zalophus californianus", sensor: 82798, gapHours: 6, maxSpeed: 25,
     tags: ["C376","C631","C265","C632","C645","C634","C630","C319"],
@@ -1332,6 +1390,7 @@ const ENTRIES = [
   {
     id: "leopardo", name: "Leopardo", kind: "felino", color: "#a34a28", habitat: "Sudafrica",
     fact: "È fortissimo: trascina la preda sui rami di un albero per mangiarla in pace, lontano da leoni e iene.",
+    sound: { inat: "2011554.m4a", page: "https://www.inaturalist.org/observations/369953823", start: 0, dur: 5.2, author: "GURSEWAK SINGH", license: "CC BY-NC 4.0" },
     wiki: "Leopard", focus: "22% 21%",
     study: 1283461962, taxon: "Panthera pardus", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Brandy","Ceci","Little Susie","Rommel","Athena","Misha","Red","Adam"],
@@ -1348,6 +1407,7 @@ const ENTRIES = [
   {
     id: "lepre", name: "Lepre europea", kind: "piccolo", color: "#8a5cc2", habitat: "Paesi Bassi",
     fact: "Corre a 70 chilometri all'ora e cambia direzione di colpo. In primavera le lepri fanno la boxe!",
+    sound: { inat: "873020.mp3", page: "https://www.inaturalist.org/observations/196104539", start: 17.9, dur: 10, author: "Catmaove", license: "CC BY-NC 4.0" },
     wiki: "European_hare", focus: "30% 38%",
     study: 3133580132, taxon: "Lepus europaeus", sensor: 653, gapHours: 12, maxSpeed: 30,
     tags: ["RO02","AN01","OO02","RO01","OO01","HG01","TH02","HG02"],
@@ -1396,6 +1456,7 @@ const ENTRIES = [
   {
     id: "molosso-di-cestoni", name: "Molosso di Cestoni", kind: "pipistrello", color: "#a34a28", habitat: "Nord del Portogallo",
     fact: "È uno dei pipistrelli più grandi d'Europa e può salire a più di mille metri d'altezza. Vive anche in Italia!",
+    sound: { inat: "1345003.m4a", page: "https://www.inaturalist.org/observations/266430642", start: 0, dur: 8.8, author: "Goro Saber Animal", license: "CC BY-NC 4.0" },
     wiki: "European_free-tailed_bat", focus: "45% 63%",
     study: 312057662, taxon: "Tadarida teniotis", sensor: 653, gapHours: 0.25, maxSpeed: 80,
     tags: ["Bat7_3D6001852B9A3"],
@@ -1428,6 +1489,7 @@ const ENTRIES = [
   {
     id: "mucca", name: "Mucca", kind: "ungulato", color: "#23889b", habitat: "Nuova Zelanda",
     fact: "Le mucche hanno delle migliori amiche: quando stanno insieme sono più tranquille.",
+    sound: { inat: "1668319.m4a", page: "https://www.inaturalist.org/observations/321027764", start: 23.5, dur: 10, author: "Kevin Dietzel", license: "CC BY-NC 4.0" },
     wiki: "Cattle", focus: "69% 34%",
     study: 1321461925, taxon: "Bos taurus", sensor: 653, gapHours: 2, maxSpeed: 50,
     tags: ["1100","1071","1013","1006","1029","1088","990","1082"],
@@ -1604,6 +1666,7 @@ const ENTRIES = [
   {
     id: "orso-nero", name: "Orso nero americano", kind: "orso", color: "#7a6248", habitat: "Connecticut, USA",
     fact: "Si arrampica benissimo sugli alberi, e non è sempre nero: può essere marrone, color cannella e perfino quasi bianco.",
+    sound: { inat: "1545979.m4a", page: "https://www.inaturalist.org/observations/293522689", start: 0, dur: 8, author: "Carl D. Martland", license: "CC BY-NC 4.0" },
     wiki: "American_black_bear", focus: "48% 40%",
     study: 2564825948, taxon: "Ursus americanus", sensor: 653, gapHours: 12, maxSpeed: 30,
     tags: ["116","11_3","185","137","1_8","0_3","6_2","5_3"],
@@ -1644,6 +1707,7 @@ const ENTRIES = [
   {
     id: "pecora", name: "Pecora", kind: "ungulato", color: "#8a5cc2", habitat: "Carpazi, Romania",
     fact: "Riconosce i volti delle sue compagne e se li ricorda per anni!",
+    sound: { inat: "687406.m4a", page: "https://www.inaturalist.org/observations/160493492", start: 0, dur: 10, author: "Braden J. Judson", license: "CC BY-NC 4.0" },
     wiki: "Sheep", focus: "25% 60%",
     study: 2302317848, taxon: "Ovis aries", sensor: 653, gapHours: 2, maxSpeed: 50,
     tags: ["AB01_Sheep","SB04_Sheep","HD04_Sheep","AB02_Sheep","SB07_Sheep1","HD01_Sheep","SB06_Sheep","SB01_Sheep"],
@@ -1652,6 +1716,7 @@ const ENTRIES = [
   {
     id: "bighorn", name: "Pecora delle Montagne Rocciose", kind: "ungulato", color: "#3a86c8", habitat: "Montagne del Wyoming, USA",
     fact: "I maschi si sfidano a testate: il colpo si sente anche da molto lontano!",
+    sound: { inat: "2231761.m4a", page: "https://www.inaturalist.org/observations/415160874", start: 3.3, dur: 10, author: "Andrew Godsalve", license: "CC BY-NC 4.0" },
     wiki: "Bighorn_sheep", focus: "65% 30%",
     study: 7266109545, taxon: "Ovis canadensis", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["BS52","BS22","BS3","BS8","BS62","BS85","BS74","BS100"],
@@ -1788,6 +1853,7 @@ const ENTRIES = [
   {
     id: "pipistrello-della-frutta", name: "Pipistrello della frutta africano", kind: "pipistrello", color: "#5472d3", habitat: "Dal Burkina Faso allo Zambia",
     fact: "Vive in colonie di milioni di pipistrelli. Volando di notte semina la foresta con i semi dei frutti che mangia.",
+    sound: { inat: "733799.mp3", page: "https://www.inaturalist.org/observations/163943847", start: 3.7, dur: 10, author: "Jan Vršovský", license: "CC BY-SA 4.0" },
     wiki: "Straw-coloured_fruit_bat", focus: "56% 49%",
     study: 404939825, taxon: "Eidolon helvum", sensor: 653, gapHours: 1, maxSpeed: 80,
     tags: ["1624","4163","4151","4155","4149","4156","4154","1619"],
@@ -1804,6 +1870,7 @@ const ENTRIES = [
   {
     id: "pipistrello-pescatore", name: "Pipistrello pescatore", kind: "pipistrello", color: "#9b4f96", habitat: "Golfo di California, Messico",
     fact: "È uno dei pochi pipistrelli che pesca: afferra i pesciolini in mare con le grandi unghie.",
+    sound: { inat: "70267.wav", page: "https://www.inaturalist.org/observations/42189206", start: 22.7, dur: 10, author: "Edward Hurme", license: "CC BY 4.0" },
     wiki: "Fish-eating_bat", focus: "22% 68%",
     study: 797650867, taxon: "Myotis vivesi", sensor: 653, gapHours: 0.25, maxSpeed: 80,
     tags: ["Viv8"],
@@ -1812,6 +1879,7 @@ const ENTRIES = [
   {
     id: "pipistrello-testa-di-martello", name: "Pipistrello testa di martello", kind: "pipistrello", color: "#9b4f96", habitat: "Foreste del Congo",
     fact: "Il maschio ha un muso enorme che amplifica la voce: canta per farsi scegliere dalle femmine.",
+    sound: { inat: "1230118.mp3", page: "https://www.inaturalist.org/observations/247472126", start: 35.3, dur: 10, author: "Frank Willems", license: "CC BY-NC 4.0" },
     wiki: "Hammer-headed_bat", focus: "50% 30%",
     study: 2379775078, taxon: "Hypsignathus monstrosus", sensor: 653, gapHours: 2, maxSpeed: 80,
     tags: ["7251","7247","7475","7457","7450","7242","7252","7482"],
@@ -1924,6 +1992,7 @@ const ENTRIES = [
   {
     id: "procione", name: "Procione", kind: "piccolo", color: "#2f8f5b", habitat: "Saint Louis, USA",
     fact: "Con le zampe davanti sente e riconosce gli oggetti anche al buio, quasi come se le mani vedessero.",
+    sound: { inat: "840746.wav", page: "https://www.inaturalist.org/observations/189863495", start: 27.8, dur: 10, author: "Susan Elliott", license: "CC BY-NC 4.0" },
     wiki: "Raccoon", focus: "60% 27%",
     study: 1605024900, taxon: "Procyon lotor", sensor: 653, gapHours: 6, maxSpeed: 30,
     tags: ["22FPPL004","22FPPL007","24FPPL019","21FPPL001","24FPPL017","22FPPL003"],
@@ -1956,6 +2025,7 @@ const ENTRIES = [
   {
     id: "puma", name: "Puma", kind: "felino", color: "#b8860b", habitat: "Stato di Washington, USA",
     fact: "È un grande felino che non sa ruggire: fa le fusa, come un gatto gigante!",
+    sound: { inat: "1507820.m4a", page: "https://www.inaturalist.org/observations/287225353", start: 8.2, dur: 10, author: "Raja Bisharat", license: "CC BY-NC 4.0" },
     wiki: "Cougar", focus: "57% 44%",
     study: 1674593154, taxon: "Puma concolor", sensor: 653, gapHours: 24, maxSpeed: 40,
     tags: ["Apollo","Lilu","Frankie","Charlotte","Hoko","Katniss","Didi","Bramble"],
@@ -1972,6 +2042,7 @@ const ENTRIES = [
   {
     id: "rana-temporaria", name: "Rana temporaria", kind: "rettile", color: "#5472d3", habitat: "Alpi francesi",
     fact: "Ogni primavera torna allo stagno per fare le uova: una sola femmina può deporne più di mille.",
+    sound: { inat: "149390.wav", page: "https://www.inaturalist.org/observations/65137611", start: 78.5, dur: 10, author: "Pälvi Salo", license: "CC BY-NC 4.0" },
     wiki: "Common_frog", focus: "35% 30%",
     study: 2630735956, taxon: "Rana temporaria", sensor: 653, gapHours: 1, maxSpeed: 10,
     tags: ["10"],
@@ -2036,6 +2107,7 @@ const ENTRIES = [
   {
     id: "sciacallo-dorato", name: "Sciacallo dorato", kind: "canide", color: "#5472d3", habitat: "Israele",
     fact: "Vive in famiglia e di sera tutti ululano insieme. Da qualche anno è arrivato anche in Italia!",
+    sound: { inat: "52914.mp3", page: "https://www.inaturalist.org/observations/36712649", start: 79.8, dur: 10, author: "admss", license: "CC BY-NC 4.0" },
     wiki: "Golden_jackal", focus: "25% 24%",
     study: 3258977407, taxon: "Canis aureus", sensor: 653, gapHours: 12, maxSpeed: 40, homeKm: 30,
     tags: ["RH_Jackal_M01","RH_Jackal_F01","RH_Jackal_M06","RH_Jackal_M02","RH_Jackal_M04","RH_Jackal_M03"],
@@ -2044,6 +2116,7 @@ const ENTRIES = [
   {
     id: "scimmia-ragno", name: "Scimmia ragno", kind: "primate", color: "#2f8f5b", habitat: "Isola di Barro Colorado, Panama",
     fact: "Si dondola tra i rami usando anche la coda, che ha la punta senza peli per aggrapparsi meglio.",
+    sound: { inat: "164629.m4a", page: "https://www.inaturalist.org/observations/69692869", start: 11.5, dur: 10, author: "keesgroenendijk", license: "CC BY 4.0" },
     wiki: "Geoffroy's_spider_monkey", focus: "38% 33%",
     study: 468460067, taxon: "Ateles geoffroyi", sensor: 653, gapHours: 6, maxSpeed: 20,
     tags: ["Limon","Zola","Inez","Emma","Veruca","Kyle","Chibi","Greg"],
@@ -2236,6 +2309,7 @@ const ENTRIES = [
   {
     id: "taira", name: "Taira", kind: "piccolo", color: "#5472d3", habitat: "Amazzonia, Perù",
     fact: "È una grande parente delle martore. Raccoglie la frutta acerba, la nasconde e torna a mangiarla quando è matura!",
+    sound: { inat: "1153305.wav", page: "https://www.inaturalist.org/observations/233920272", start: 0, dur: 10, author: "marie_engelien", license: "CC BY-NC 4.0" },
     wiki: "Tayra", focus: "39% 23%",
     study: 2122748764, taxon: "Eira barbara", sensor: 653, gapHours: 1, maxSpeed: 30,
     tags: ["Sueno","Grace"],
@@ -2252,6 +2326,7 @@ const ENTRIES = [
   {
     id: "tapiro-di-baird", name: "Tapiro di Baird", kind: "ungulato", color: "#7a6248", habitat: "Foresta Maya, Messico",
     fact: "Il suo naso è una piccola proboscide. I cuccioli nascono a strisce e puntini, come un'anguria!",
+    sound: { inat: "1274217.wav", page: "https://www.inaturalist.org/observations/256456679", start: 0, dur: 3, author: "Mike Melton", license: "CC BY-NC 4.0" },
     wiki: "Baird's_tapir", focus: "52% 34%",
     study: 2577502696, taxon: "Tapirus bairdii", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["Eli"],
@@ -2428,6 +2503,7 @@ const ENTRIES = [
   {
     id: "volpe-delle-ande", name: "Volpe delle Ande", kind: "canide", color: "#9b4f96", habitat: "Vulcano Cotopaxi, Ecuador",
     fact: "Sembra una volpe, ma è più parente dei lupi. Vive sulle montagne del Sud America.",
+    sound: { inat: "869200.wav", page: "https://www.inaturalist.org/observations/195504935", start: 22.6, dur: 3.9, author: "Sarah and Fernando", license: "CC BY-NC 4.0" },
     wiki: "Culpeo", focus: "19% 20%",
     study: 1169168747, taxon: "Lycalopex culpaeus", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Mashca"],
@@ -2436,6 +2512,7 @@ const ENTRIES = [
   {
     id: "volpe-grigia", name: "Volpe grigia", kind: "canide", color: "#c2571a", habitat: "California, USA",
     fact: "È una volpe che si arrampica sugli alberi, quasi come un gatto!",
+    sound: { inat: "344878.wav", page: "https://www.inaturalist.org/observations/104645728", start: 0, dur: 10, author: "gwmn_ash", license: "CC BY-NC 4.0" },
     wiki: "Gray_fox", focus: "89% 29%",
     study: 5175345606, taxon: "Urocyon cinereoargenteus", sensor: 653, gapHours: 2, maxSpeed: 40,
     tags: ["GF01F"],
@@ -2444,6 +2521,7 @@ const ENTRIES = [
   {
     id: "volpe-rossa", name: "Volpe rossa", kind: "canide", color: "#3a86c8", habitat: "Inghilterra",
     fact: "D'inverno sente i topolini sotto la neve e ci si tuffa sopra a testa in giù!",
+    sound: { inat: "1765352.m4a", page: "https://www.inaturalist.org/observations/338375241", start: 1.4, dur: 10, author: "Misha Zitser", license: "CC BY-NC 4.0" },
     wiki: "Red_fox", focus: "76% 39%",
     study: 3179890710, taxon: "Vulpes vulpes", sensor: 653, gapHours: 6, maxSpeed: 40,
     tags: ["S19M02","S18M02","S19F01","B16M02","B16M03","S18M01","B17F04","B17F03"],
@@ -2452,6 +2530,7 @@ const ENTRIES = [
   {
     id: "volpe-volante-testa-grigia", name: "Volpe volante dalla testa grigia", kind: "pipistrello", color: "#9b4f96", habitat: "Adelaide, Australia",
     fact: "Ha un collare di pelo arancione e un'apertura alare di quasi un metro. Aiuta gli alberi australiani portando in giro il polline.",
+    sound: { inat: "847589.mp3", page: "https://www.inaturalist.org/observations/191460155", start: 0, dur: 10, author: "Carl Ramirez", license: "CC BY 4.0" },
     wiki: "Grey-headed_flying_fox", focus: "34% 90%",
     study: 1077432441, taxon: "Pteropus poliocephalus", sensor: 653, gapHours: 1, maxSpeed: 80,
     tags: ["588","657","403","684"],
@@ -2484,6 +2563,7 @@ const ENTRIES = [
   {
     id: "wapiti", name: "Wapiti", kind: "cervide", color: "#9b4f96", habitat: "Parco di Banff, Canada",
     fact: "È uno dei cervi più grandi. In autunno i maschi lanciano un richiamo che sembra un fischio di tromba.",
+    sound: { inat: "136895.mp3", page: "https://www.inaturalist.org/observations/59962860", start: 0.7, dur: 10, author: "Tanguy Loïs", license: "CC BY-NC 4.0" },
     wiki: "Elk", focus: "36% 37%",
     study: 897981076, taxon: "Cervus elaphus", sensor: 653, gapHours: 24, maxSpeed: 40,
     tags: ["BL234","OR66_BL293","YL227","OR56_BL251","OR65_BL265","GR169","GR99","OR60_BL288"],

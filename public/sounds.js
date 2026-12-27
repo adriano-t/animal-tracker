@@ -360,5 +360,716 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/236435"
+  },
+  "airone-azzurro": {
+    "file": "airone-azzurro.mp3",
+    "v": "152fb2",
+    "note": "",
+    "author": "Thomas G. Graves",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/698523"
+  },
+  "airone-bianco": {
+    "file": "airone-bianco.mp3",
+    "v": "133abd",
+    "note": "",
+    "author": "Erik Hansson",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1045561"
+  },
+  "airone-tricolore": {
+    "file": "airone-tricolore.mp3",
+    "v": "13241a",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/232642"
+  },
+  "albanella-minore": {
+    "file": "albanella-minore.mp3",
+    "v": "32a1fb",
+    "note": "",
+    "author": "Amandine Bonnaud",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/720015"
+  },
+  "albanella-reale": {
+    "file": "albanella-reale.mp3",
+    "v": "29c074",
+    "note": "",
+    "author": "Phoebe Barnes",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/776694"
+  },
+  "alce": {
+    "file": "alce.mp3",
+    "v": "e64e28",
+    "note": "",
+    "author": "Linda Lötjönen",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/242675165"
+  },
+  "alzavola": {
+    "file": "alzavola.mp3",
+    "v": "ca5f2f",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1086528"
+  },
+  "anatra-nera": {
+    "file": "anatra-nera.mp3",
+    "v": "8c661c",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1021523"
+  },
+  "anatra-sposa": {
+    "file": "anatra-sposa.mp3",
+    "v": "11768f",
+    "note": "",
+    "author": "Karol Łanocha",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/864670"
+  },
+  "antilocapra": {
+    "file": "antilocapra.mp3",
+    "v": "5e4e89",
+    "note": "",
+    "author": "Konshau Duman",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/168934811"
+  },
+  "aquila-anatraia": {
+    "file": "aquila-anatraia.mp3",
+    "v": "3e36da",
+    "note": "",
+    "author": "Piotr Szczypiński",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/117134"
+  },
+  "aquila-delle-steppe": {
+    "file": "aquila-delle-steppe.mp3",
+    "v": "0b82c7",
+    "note": "",
+    "author": "Maarten Sluijter",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/983115"
+  },
+  "aquila-di-mare": {
+    "file": "aquila-di-mare.mp3",
+    "v": "10f30f",
+    "note": "",
+    "author": "Mateusz Gutowski",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/800871"
+  },
+  "aquila-rapace": {
+    "file": "aquila-rapace.mp3",
+    "v": "0c2a9a",
+    "note": "",
+    "author": "Oliver Fowler",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1044220"
+  },
+  "aracari": {
+    "file": "aracari.mp3",
+    "v": "6e573e",
+    "note": "",
+    "author": "GABRIEL LEITE",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/312928"
+  },
+  "astore-americano": {
+    "file": "astore-americano.mp3",
+    "v": "aaf6e4",
+    "note": "",
+    "author": "Sean Cozart",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/144583629"
+  },
+  "astore-crestato": {
+    "file": "astore-crestato.mp3",
+    "v": "e4035d",
+    "note": "",
+    "author": "Joshua Chong",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/723475"
+  },
+  "avvoltoio-nero": {
+    "file": "avvoltoio-nero.mp3",
+    "v": "d794ac",
+    "note": "",
+    "author": "Dante Buzzetti",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/611379"
+  },
+  "babbuino-nero": {
+    "file": "babbuino-nero.mp3",
+    "v": "b32f3f",
+    "note": "",
+    "author": "Greg Brown",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/355452104"
+  },
+  "balena-della-groenlandia": {
+    "file": "balena-della-groenlandia.mp3",
+    "v": "0a2ac1",
+    "note": "I rumori della balena in superficie",
+    "author": "Светлана Царахова",
+    "license": "CC0",
+    "licenseUrl": null,
+    "page": "https://www.inaturalist.org/observations/127831100"
+  },
+  "balenottera-comune": {
+    "file": "balenottera-comune.mp3",
+    "v": "ca42fd",
+    "note": "",
+    "author": "Liam Ragan",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/201869430"
+  },
+  "barbagianni": {
+    "file": "barbagianni.mp3",
+    "v": "39fefc",
+    "note": "",
+    "author": "Fred Prak",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1093109"
+  },
+  "barbagianni-americano": {
+    "file": "barbagianni-americano.mp3",
+    "v": "d0b42a",
+    "note": "",
+    "author": "Bruce Lagerquist",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/353164"
+  },
+  "beccaccia-americana": {
+    "file": "beccaccia-americana.mp3",
+    "v": "4b5ea5",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1022780"
+  },
+  "beccaccia-di-mare": {
+    "file": "beccaccia-di-mare.mp3",
+    "v": "4b0b7d",
+    "note": "",
+    "author": "Laura Martin",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1086087"
+  },
+  "beccapesci": {
+    "file": "beccapesci.mp3",
+    "v": "a96a35",
+    "note": "",
+    "author": "Clément Bruneau",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1166312"
+  },
+  "becco-a-forbice": {
+    "file": "becco-a-forbice.mp3",
+    "v": "f55e7b",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/268641"
+  },
+  "berta-atlantica": {
+    "file": "berta-atlantica.mp3",
+    "v": "a20d60",
+    "note": "",
+    "author": "Sven Normant",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1180179"
+  },
+  "berta-maggiore": {
+    "file": "berta-atlantica.mp3",
+    "v": "a20d60",
+    "note": "",
+    "author": "Sven Normant",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1180179"
+  },
+  "berta-minore-atlantica": {
+    "file": "berta-minore-atlantica.mp3",
+    "v": "34b98e",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/997944"
+  },
+  "biancone": {
+    "file": "biancone.mp3",
+    "v": "a4a050",
+    "note": "",
+    "author": "Esperanza Poveda",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1073521"
+  },
+  "bradipo-tridattilo": {
+    "file": "bradipo-tridattilo.mp3",
+    "v": "6507b4",
+    "note": "",
+    "author": "Cameron Eckert",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/41804679"
+  },
+  "bucero-bicorne": {
+    "file": "bucero-bicorne.mp3",
+    "v": "7a9274",
+    "note": "",
+    "author": "Vikrant Prabhulkar",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/755737"
+  },
+  "bucero-di-decken": {
+    "file": "bucero-di-decken.mp3",
+    "v": "9d3558",
+    "note": "",
+    "author": "Bernard BOUSQUET",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/607750"
+  },
+  "bufalo-indiano": {
+    "file": "bufalo-indiano.mp3",
+    "v": "43f713",
+    "note": "",
+    "author": "Ashwin A",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/249871642"
+  },
+  "camoscio": {
+    "file": "camoscio.mp3",
+    "v": "8bfa25",
+    "note": "",
+    "author": "Philipp Pavelka",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/15486090"
+  },
+  "cane": {
+    "file": "cane.mp3",
+    "v": "bd16cd",
+    "note": "È un dingo che ulula",
+    "author": "Matt Clancy",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/265798125"
+  },
+  "cane-procione": {
+    "file": "cane-procione.mp3",
+    "v": "292e1b",
+    "note": "",
+    "author": "Nan Yang",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/345043420"
+  },
+  "capodoglio": {
+    "file": "capodoglio.mp3",
+    "v": "282512",
+    "note": "",
+    "author": "sandiwheeler",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/251576919"
+  },
+  "capra": {
+    "file": "capra.mp3",
+    "v": "58aa20",
+    "note": "",
+    "author": "歐陽秀華",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/139498822"
+  },
+  "mustang": {
+    "file": "mustang.mp3",
+    "v": "fda45b",
+    "note": "Il nitrito di un cavallo",
+    "author": "Hü.",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Wiehern.ogg"
+  },
+  "cebo-cappuccino": {
+    "file": "cebo-cappuccino.mp3",
+    "v": "bcc1a0",
+    "note": "",
+    "author": "Mabelin",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/182519286"
+  },
+  "cercoletto": {
+    "file": "cercoletto.mp3",
+    "v": "d9e34e",
+    "note": "",
+    "author": "Adrian Johnson",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/286437616"
+  },
+  "cervo-mulo": {
+    "file": "cervo-mulo.mp3",
+    "v": "228fc9",
+    "note": "",
+    "author": "Richard Hasegawa",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/185526690"
+  },
+  "cinghiale": {
+    "file": "cinghiale.mp3",
+    "v": "382a2c",
+    "note": "",
+    "author": "(c) kuplungos, néhány jog fenntartva (CC BY-NC)",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/252884974"
+  },
+  "coati": {
+    "file": "coati.mp3",
+    "v": "4b151c",
+    "note": "",
+    "author": "Alejandra Flores",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://www.inaturalist.org/observations/169476493"
+  },
+  "coyote": {
+    "file": "coyote.mp3",
+    "v": "c191b1",
+    "note": "",
+    "author": "Robert G. Buckert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://www.inaturalist.org/observations/145728437"
+  },
+  "elefante-di-foresta": {
+    "file": "elefante-di-foresta.mp3",
+    "v": "599d02",
+    "note": "",
+    "author": "Mathias D'haen",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/33194391"
+  },
+  "elefante-marino": {
+    "file": "elefante-marino.mp3",
+    "v": "6922aa",
+    "note": "",
+    "author": "Richard Hasegawa",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/106226296"
+  },
+  "ferro-di-cavallo": {
+    "file": "ferro-di-cavallo.mp3",
+    "v": "09b5cb",
+    "note": "",
+    "author": "Stefan Gey",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/172213935"
+  },
+  "foca-comune": {
+    "file": "foca-comune.mp3",
+    "v": "dbdfe3",
+    "note": "",
+    "author": "Ben",
+    "license": "CC0",
+    "licenseUrl": null,
+    "page": "https://www.inaturalist.org/observations/414909800"
+  },
+  "foca-grigia": {
+    "file": "foca-grigia.mp3",
+    "v": "b316d0",
+    "note": "",
+    "author": "Daniel Linzbauer",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/130967361"
+  },
+  "gatto": {
+    "file": "gatto.mp3",
+    "v": "a6fb6d",
+    "note": "",
+    "author": "Patrascu Lucian-Marius",
+    "license": "CC0",
+    "licenseUrl": null,
+    "page": "https://www.inaturalist.org/observations/269815322"
+  },
+  "ghepardo": {
+    "file": "ghepardo.mp3",
+    "v": "3f0517",
+    "note": "",
+    "author": "(с) Jocele, някои права запазени (CC BY-NC)",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/298525215"
+  },
+  "gnu": {
+    "file": "gnu.mp3",
+    "v": "15afd6",
+    "note": "",
+    "author": "Dewald du Plessis",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/59028295"
+  },
+  "lemure-catta": {
+    "file": "lemure-catta.mp3",
+    "v": "d864b1",
+    "note": "",
+    "author": "Cédric de Foucault",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://www.inaturalist.org/observations/370715577"
+  },
+  "leone-marino": {
+    "file": "leone-marino.mp3",
+    "v": "04c8d7",
+    "note": "",
+    "author": "Charla",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/145868221"
+  },
+  "leopardo": {
+    "file": "leopardo.mp3",
+    "v": "4b9585",
+    "note": "",
+    "author": "GURSEWAK SINGH",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/369953823"
+  },
+  "lepre": {
+    "file": "lepre.mp3",
+    "v": "a30ae0",
+    "note": "",
+    "author": "Catmaove",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/196104539"
+  },
+  "molosso-di-cestoni": {
+    "file": "molosso-di-cestoni.mp3",
+    "v": "40ec9c",
+    "note": "",
+    "author": "Goro Saber Animal",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/266430642"
+  },
+  "mucca": {
+    "file": "mucca.mp3",
+    "v": "239628",
+    "note": "",
+    "author": "Kevin Dietzel",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/321027764"
+  },
+  "orso-nero": {
+    "file": "orso-nero.mp3",
+    "v": "9a4480",
+    "note": "",
+    "author": "Carl D. Martland",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/293522689"
+  },
+  "pecora": {
+    "file": "pecora.mp3",
+    "v": "6e64b1",
+    "note": "",
+    "author": "Braden J. Judson",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/160493492"
+  },
+  "bighorn": {
+    "file": "bighorn.mp3",
+    "v": "88793d",
+    "note": "",
+    "author": "Andrew Godsalve",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/415160874"
+  },
+  "pipistrello-della-frutta": {
+    "file": "pipistrello-della-frutta.mp3",
+    "v": "10d512",
+    "note": "",
+    "author": "Jan Vršovský",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://www.inaturalist.org/observations/163943847"
+  },
+  "pipistrello-pescatore": {
+    "file": "pipistrello-pescatore.mp3",
+    "v": "094048",
+    "note": "",
+    "author": "Edward Hurme",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/42189206"
+  },
+  "pipistrello-testa-di-martello": {
+    "file": "pipistrello-testa-di-martello.mp3",
+    "v": "d0ff70",
+    "note": "",
+    "author": "Frank Willems",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/247472126"
+  },
+  "procione": {
+    "file": "procione.mp3",
+    "v": "2279ce",
+    "note": "",
+    "author": "Susan Elliott",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/189863495"
+  },
+  "puma": {
+    "file": "puma.mp3",
+    "v": "9ccac6",
+    "note": "",
+    "author": "Raja Bisharat",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/287225353"
+  },
+  "rana-temporaria": {
+    "file": "rana-temporaria.mp3",
+    "v": "3be2ca",
+    "note": "",
+    "author": "Pälvi Salo",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/65137611"
+  },
+  "sciacallo-dorato": {
+    "file": "sciacallo-dorato.mp3",
+    "v": "6ffa5b",
+    "note": "",
+    "author": "admss",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/36712649"
+  },
+  "scimmia-ragno": {
+    "file": "scimmia-ragno.mp3",
+    "v": "97d87e",
+    "note": "",
+    "author": "keesgroenendijk",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/69692869"
+  },
+  "taira": {
+    "file": "taira.mp3",
+    "v": "09ee3a",
+    "note": "",
+    "author": "marie_engelien",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/233920272"
+  },
+  "tapiro-di-baird": {
+    "file": "tapiro-di-baird.mp3",
+    "v": "9f162b",
+    "note": "",
+    "author": "Mike Melton",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/256456679"
+  },
+  "volpe-delle-ande": {
+    "file": "volpe-delle-ande.mp3",
+    "v": "64f19c",
+    "note": "",
+    "author": "Sarah and Fernando",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/195504935"
+  },
+  "volpe-grigia": {
+    "file": "volpe-grigia.mp3",
+    "v": "662c69",
+    "note": "",
+    "author": "gwmn_ash",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/104645728"
+  },
+  "volpe-rossa": {
+    "file": "volpe-rossa.mp3",
+    "v": "294a97",
+    "note": "",
+    "author": "Misha Zitser",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/338375241"
+  },
+  "volpe-volante-testa-grigia": {
+    "file": "volpe-volante-testa-grigia.mp3",
+    "v": "862c32",
+    "note": "",
+    "author": "Carl Ramirez",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "page": "https://www.inaturalist.org/observations/191460155"
+  },
+  "wapiti": {
+    "file": "wapiti.mp3",
+    "v": "9ca2ad",
+    "note": "",
+    "author": "Tanguy Loïs",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/59962860"
   }
 };

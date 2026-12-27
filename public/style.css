@@ -75,13 +75,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .cards { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .cards > li { display: flex; position: relative; }
 .cards > li[hidden] { display: none; }
-.finder { margin: 22px 4px 0; }
-.finder input { width: 100%; box-sizing: border-box; padding: 14px 20px; border: 2px solid transparent; border-radius: 999px; background: var(--card); color: var(--ink); font: 700 1.1rem var(--font); box-shadow: var(--shadow-sm); }
-.finder input:focus { outline: none; border-color: var(--accent); }
-.finder-groups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.finder-groups { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 4px 0; }
+.finder-groups[hidden] { display: none; }
 .finder-groups button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--ink); font: 800 .95rem var(--font); box-shadow: var(--shadow-sm); cursor: pointer; }
 .finder-groups button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.finder-none { margin: 26px 4px; font-weight: 800; color: var(--ink-soft); }
 .card {
   width: 100%;
   height: 100%;
