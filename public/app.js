@@ -59,13 +59,13 @@ async function loadHome() {
   const byRecent = [...animals].sort((x, y) => (y.last || 0) - (x.last || 0));
   const live = byRecent.filter((a) => a.live);
   const past = byRecent.filter((a) => !a.live);
-  $("#live-title").hidden = $("#live-sub").hidden = !live.length;
   $("#cards-live").innerHTML = live.map((a) => card(a)).join("");
   $("#cards-past").innerHTML = past.map((a) => card(a)).join("");
   // in Italy right now: one card per individual (opens the animal with that individual already selected)
   const italy = live.flatMap((a) => (a.italy || []).map((it) => ({ a, it })));
-  $("#italy-title").hidden = $("#italy-sub").hidden = !italy.length;
   $("#cards-italy").innerHTML = italy.map(({ a, it }) => card(a, it)).join("");
+  $("#finder").hidden = false;
+  filterCards();
   askRefresh();
   document.querySelectorAll(".card-trivia").forEach((b) => b.addEventListener("click", () => openTrivia(b.dataset.trivia)));
   document.querySelectorAll(".card").forEach((b) =>
@@ -75,6 +75,34 @@ async function loadHome() {
     }),
   );
 }
+
+// search box and kind buttons: they only hide cards, so they keep working after every refresh
+const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); // "Perù" is found by "peru" too
+let findGroup = "";
+function filterCards() {
+  const words = plain($("#find-text").value).split(/\s+/).filter(Boolean);
+  let any = false;
+  for (const kind of ["italy", "live", "past"]) {
+    let shown = 0;
+    for (const li of $(`#cards-${kind}`).children) {
+      const ok = (!findGroup || li.dataset.group === findGroup) && words.every((w) => li.dataset.find.includes(w));
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    $(`#${kind}-title`).hidden = $(`#${kind}-sub`).hidden = !shown;
+    any ||= shown > 0;
+  }
+  $("#find-none").hidden = any;
+}
+$("#find-text").addEventListener("input", filterCards);
+$("#finder").addEventListener("submit", (e) => { e.preventDefault(); $("#find-text").blur(); }); // closes the phone keyboard
+$("#find-groups").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  findGroup = b.dataset.group;
+  for (const x of $("#find-groups").children) x.setAttribute("aria-pressed", x === b);
+  filterCards();
+});
 
 // "Oggi alle 10:33", "Ieri alle 10:33", "21 dicembre alle 10:33" (with the year only when it is not the current one).
 // Calendar days in local time (not 24h windows): yesterday 13:31 must read "Ieri", not "Oggi"
@@ -99,6 +127,8 @@ let pendingTag = null; // individual to select right away (from the "In Italia a
 
 // species of a card: its live and past cards share trivia and sound
 const kindOf = (a) => a.kind || a.id;
+// full trivia when written, otherwise just the short fact of the catalog
+const triviaOf = (a) => TRIVIA[kindOf(a)] || (a.fact ? { id: [], facts: [["🐾", "Una cosa speciale", a.fact]] } : null);
 // point of the photo to keep in view (the face) wherever the photo gets cropped
 const photoFocus = (a) => a.crop?.focus || "50% 50%";
 // the animal with the right photo for one individual: a few species have a different one for females (e.g. lions)
@@ -107,9 +137,9 @@ const lookOf = (a, ind) => (ind?.sex === "f" && a.female ? { ...a, ...a.female }
 function card(a, it = null) {
   const look = lookOf(a, it);
   const photo = look.photo
-    ? `<div class="card-photo" style="background-image:url('${esc(look.photo)}');background-position:${esc(photoFocus(look))}"></div>`
+    ? `<div class="card-photo"><img src="${esc(look.photo)}" alt="" loading="lazy" decoding="async" style="object-position:${esc(photoFocus(look))}"></div>`
     : `<div class="card-photo no-photo"></div>`;
-  return `<li><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
+  return `<li data-group="${esc(a.group)}" data-find="${esc(plain([a.name, a.habitat, it?.name, it?.city].filter(Boolean).join(" ")))}"><button class="card" style="--c:${a.color}" data-id="${esc(a.id)}" ${it ? `data-tag="${esc(it.tag)}"` : ""} ${a.ready ? "" : "disabled"}
       aria-label="${esc(a.name)}, ${esc(a.habitat)}${a.live ? ", in diretta" : ""}">
     ${photo}
     ${a.live ? `<span class="live-badge"><span class="live-dot"></span> LIVE</span>` : ""}
@@ -120,7 +150,7 @@ function card(a, it = null) {
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button>
-  ${TRIVIA[kindOf(a)] ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
+  ${triviaOf(a) ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
 }
 
 // =================== MAP ===================
@@ -250,7 +280,7 @@ async function openAnimal(id) {
   $("#t-name").textContent = a.name;
   $("#t-habitat").textContent = `📍 ${a.habitat}`;
   showTopPhoto(a);
-  $("#btn-trivia").hidden = !TRIVIA[kindOf(a)];
+  $("#btn-trivia").hidden = !triviaOf(a);
   $("#credit").innerHTML = `${linked(a.credit)}<br>Licenza: ${linked(a.license)}`;
   const photoLink = (label, c) => (c?.file ? [`${label}: <a href="${esc(c.file)}" target="_blank" rel="noopener">Wikimedia Commons</a>`] : []);
   $("#photo-credit").innerHTML = [...photoLink("Foto", a.photoCredit), ...photoLink("Foto della femmina", a.female?.photoCredit)].join("<br>");
@@ -718,7 +748,7 @@ function popupHtml(d) {
 const triviaDlg = $("#trivia");
 function openTrivia(id) {
   const a = animals.find((x) => x.id === id);
-  const t = a && TRIVIA[kindOf(a)];
+  const t = a && triviaOf(a);
   if (!t || triviaDlg.open) return;
   stop();
   triviaDlg.style.setProperty("--c", a.color);
@@ -726,6 +756,7 @@ function openTrivia(id) {
   const img = $("#trivia-photo");
   img.hidden = !a.photo;
   if (a.photo) { img.src = a.photo; img.style.objectPosition = photoFocus(a); }
+  $("#trivia-id").hidden = !t.id.length;
   $("#trivia-id").innerHTML = t.id.map(([ico, label, val]) => `<div><dt><span aria-hidden="true">${ico}</span> ${esc(label)}</dt><dd>${esc(val)}</dd></div>`).join("");
   $("#trivia-list").innerHTML = t.facts.map(([ico, title, text]) => `<li><span class="trivia-ico" aria-hidden="true">${ico === "🇮🇹" ? '<span class="flag-it"></span>' : ico}</span><div><h3>${esc(title)}</h3><p>${esc(text)}</p></div></li>`).join("");
   $("#trivia-source").hidden = !t.source; // optional: [name, page] some of the facts come from

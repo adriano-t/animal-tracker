@@ -225,10 +225,11 @@ function cardData(a, id, live, inds, sources) {
     id,
     kind: a.id, // same photo, trivia and sound for both cards of a species
     name: a.name,
+    group: a.group,
     color: a.color,
     habitat: a.habitat,
     move: a.move,
-    fact: a.fact,
+    fact: a.fact || null,
     live,
     italy: live ? italyNow(inds) : [],
     crop: a.crop || null,

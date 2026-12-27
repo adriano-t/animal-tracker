@@ -74,6 +74,14 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .cards { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .cards > li { display: flex; position: relative; }
+.cards > li[hidden] { display: none; }
+.finder { margin: 22px 4px 0; }
+.finder input { width: 100%; box-sizing: border-box; padding: 14px 20px; border: 2px solid transparent; border-radius: 999px; background: var(--card); color: var(--ink); font: 700 1.1rem var(--font); box-shadow: var(--shadow-sm); }
+.finder input:focus { outline: none; border-color: var(--accent); }
+.finder-groups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.finder-groups button { min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; background: var(--card); color: var(--ink); font: 800 .95rem var(--font); box-shadow: var(--shadow-sm); cursor: pointer; }
+.finder-groups button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.finder-none { margin: 26px 4px; font-weight: 800; color: var(--ink-soft); }
 .card {
   width: 100%;
   height: 100%;
@@ -99,6 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card-kind { font-weight: 600; font-size: .8em; opacity: .7; }
 .card[disabled] { opacity: .55; cursor: not-allowed; }
 .card-photo { position: relative; aspect-ratio: 4 / 3; background: var(--c, #9cc) center / cover no-repeat; }
+.card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .card-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, .35)); }
 .card-body { padding: 16px 16px 70px; } /* bottom row: "Curiosità" button and arrow */
 .card-name { font-family: var(--font-title); font-size: 1.4rem; margin: 0 0 2px; font-weight: 600; }
@@ -316,6 +325,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 /* stays in the corner while the facts scroll */
 #trivia-close { position: sticky; z-index: 2; top: calc(12px + var(--safe-t)); float: right; margin: 12px 12px -64px 0; color: var(--ink); }
 .trivia-id { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; padding: 14px 14px 0; }
+.trivia-id[hidden] { display: none; }
 .trivia-id > div { background: #fff; border-radius: 16px; padding: 10px 12px; }
 .trivia-id dt { color: var(--ink-soft); font-weight: 800; font-size: .8rem; }
 .trivia-id dd { margin: 2px 0 0; font-weight: 800; font-size: .98rem; line-height: 1.25; }

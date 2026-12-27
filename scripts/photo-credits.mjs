@@ -32,7 +32,13 @@ for (let k = 0; k < items.length; k += 10) {
     action: "query", format: "json", formatversion: "2", prop: "imageinfo", iiprop: "extmetadata", redirects: "1",
     titles: batch.flatMap((x) => x.titles).join("|"),
   });
-  const r = await fetch("https://commons.wikimedia.org/w/api.php", { method: "POST", body, headers: { "User-Agent": UA } });
+  if (k) await new Promise((res) => setTimeout(res, 1500));
+  let r;
+  for (let i = 0; i < 4; i++) {
+    r = await fetch("https://commons.wikimedia.org/w/api.php", { method: "POST", body, headers: { "User-Agent": UA } });
+    if (r.status !== 429) break;
+    await new Promise((res) => setTimeout(res, Math.min(Number(r.headers.get("retry-after")) || 20, 60) * 1000)); // too fast: Commons says how long to wait
+  }
   if (!r.ok) throw new Error(`Commons API: HTTP ${r.status}`);
   const q = (await r.json()).query || {};
   const alias = {}; // requested title -> final title

@@ -66,6 +66,12 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 
 > Honest note: there are few **live** animals with open data that need no account. That's why most cards are real "Grandi viaggi del passato" (great journeys of the past), recorded in the past, to relive day by day. With a free Movebank account you can add more live studies.
 
+### The big archive
+
+`animals.archive.mjs` holds about 300 more species, almost all journeys of the past, from open Movebank studies (CC0, CC BY 4.0, CC BY-NC 4.0: author, study and license are shown on each card and written in each entry). The entries are compact: a helper at the bottom of the file turns them into normal catalog entries. Their tracks are thinned out (at most 8 individuals and 700 points each) and committed in `public/data/`; `npm run data -- <id>` downloads them again and needs the Movebank account. Studies whose terms are written by hand (`CUSTOM`), or with only light-level geolocators or a few points, were left out. Without an entry in `public/trivia.js`, the 💡 button shows only the short `fact`.
+
+With this many cards the home page has a **search box** and buttons by kind of animal (`group` in the catalog).
+
 ## Finding more live animals
 
 With the account configured:
@@ -117,6 +123,7 @@ For Data Repository CSVs use `type: "repo"` with the file URL, then run `npm run
 ```
 server.js              local server (static files + API + live data refresh)
 animals.config.mjs     animal catalog and sources
+animals.archive.mjs    ~300 more species in compact form, joined to the catalog
 lib/tracks.mjs         track cleaning, Movebank reading
 lib/split.mjs          who is live and who belongs to the past, archive of the silent ones
 lib/names.mjs          shared pool of individual names
@@ -161,4 +168,4 @@ Data, photos and third-party files are **not** covered by the GPL and keep their
 Live Movebank data is downloaded at runtime and is never stored in the repository (`.cache/` is ignored).
 
 ## Data licenses
-Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). Almost all bundled data is CC0 or public domain. The Etosha elephants are CC BY-NC 4.0 (attribution, non-commercial use only). The Kalahari lions are CC BY 4.0: MacFarlane K. (2014), [The ecology and management of Kalahari lions in a conflict area in central Botswana](https://doi.org/10.25911/5d78d54c1a50c), Movebank study 3809257699. The Missouri bison are CC BY 4.0: Stephen Blake, "Missouri Bison Tracking Project", Movebank study 8019591. The Saint Louis deer (study 1605024900), the Bylot arctic foxes (Berteaux D. 2021, [doi:10.5441/001/1.3gg33bd4](https://www.doi.org/10.5441/001/1.3gg33bd4)) and the Brandt's cormorants (Canadian Wildlife Service, study 3066962629) are CC0. For the lions and the bison, tracks are simplified and names invented. The live Movebank studies are CC0, CC BY 4.0 or CC BY-NC 4.0, as chosen by their owners (checked in December 2026). The only exception is the tundra swan, whose study has no open license. The vulture tracks are not committed: `npm run data` builds them locally.
+Each card shows its source and license under *"Da dove vengono i dati?"* (where does the data come from?). The bundled data is partly CC0 or public domain, partly CC BY 4.0 and partly CC BY-NC 4.0 (**non-commercial only**): for the species of `animals.archive.mjs` the author, study and license are in each entry. The Etosha elephants are CC BY-NC 4.0 (attribution, non-commercial use only). The Kalahari lions are CC BY 4.0: MacFarlane K. (2014), [The ecology and management of Kalahari lions in a conflict area in central Botswana](https://doi.org/10.25911/5d78d54c1a50c), Movebank study 3809257699. The Missouri bison are CC BY 4.0: Stephen Blake, "Missouri Bison Tracking Project", Movebank study 8019591. The Saint Louis deer (study 1605024900), the Bylot arctic foxes (Berteaux D. 2021, [doi:10.5441/001/1.3gg33bd4](https://www.doi.org/10.5441/001/1.3gg33bd4)) and the Brandt's cormorants (Canadian Wildlife Service, study 3066962629) are CC0. For the lions and the bison, tracks are simplified and names invented. The live Movebank studies are CC0, CC BY 4.0 or CC BY-NC 4.0, as chosen by their owners (checked in December 2026). The only exception is the tundra swan, whose study has no open license. The vulture tracks are not committed: `npm run data` builds them locally.

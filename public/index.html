@@ -36,6 +36,18 @@
     </header>
 
     <main id="main" class="home-main">
+      <form class="finder" id="finder" role="search" hidden>
+        <input type="search" id="find-text" placeholder="🔎 Cerca un animale…" aria-label="Cerca un animale" autocomplete="off" enterkeyhint="search">
+        <div class="finder-groups" id="find-groups" role="group" aria-label="Tipo di animale">
+          <button type="button" data-group="" aria-pressed="true">Tutti</button>
+          <button type="button" data-group="mammiferi" aria-pressed="false">🐾 Mammiferi</button>
+          <button type="button" data-group="uccelli" aria-pressed="false">🪽 Uccelli</button>
+          <button type="button" data-group="mare" aria-pressed="false">🌊 Nel mare</button>
+          <button type="button" data-group="rettili" aria-pressed="false">🐢 Rettili e anfibi</button>
+        </div>
+        <p class="finder-none" id="find-none" role="status" hidden>Nessun animale trovato. Prova con un altro nome! 🐾</p>
+      </form>
+
       <h2 class="section-title" id="italy-title" hidden><span class="flag-it" aria-hidden="true"></span> In Italia adesso</h2>
       <p class="section-sub" id="italy-sub" hidden>Questi animali in questo momento sono in Italia!</p>
       <ul class="cards" id="cards-italy" aria-labelledby="italy-title"></ul>
@@ -45,7 +57,7 @@
       <ul class="cards" id="cards-live" aria-labelledby="live-title"></ul>
 
       <h2 class="section-title" id="past-title">📼 Grandi viaggi del passato</h2>
-      <p class="section-sub">Viaggi veri registrati dagli scienziati: rivivili giorno per giorno.</p>
+      <p class="section-sub" id="past-sub">Viaggi veri registrati dagli scienziati: rivivili giorno per giorno.</p>
       <ul class="cards" id="cards-past" aria-labelledby="past-title"></ul>
 
       <p class="loading" id="home-loading" role="status">Sto chiamando gli animali… 📣</p>

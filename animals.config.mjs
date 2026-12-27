@@ -12,6 +12,8 @@
 //  maxInd     : maximum number of individuals to show
 //  tags       : shows only these individuals (collar tags), when the study has many
 //  minKm      : leaves out who travelled less than this in total (e.g. a collar that fell off and lies on the ground)
+//  homeKm     : for animals that don't travel: drops the positions farther than this from their usual place (sensor errors)
+//  daily      : ("movebank-archive" only) downloads one position a day per individual, for studies with millions of them
 //  since/until: ("movebank-archive" only) first day to download and first day to leave out, "YYYY-MM-DD"
 //  maxSpeed   : km/h above which a point is considered a sensor error
 //  ref        : ("repo" only) the "reference-data" CSV of the same dataset, which says who is male and who is female
@@ -30,9 +32,11 @@
 //               `source`. The species then has two cards: who transmits now is live, the others stay in "Grandi viaggi del passato"
 //  icon       : Twemoji illustration code (SVG), used on the map only if the photo is missing
 
+import { ARCHIVE } from "./animals.archive.mjs"; // hundreds of other species, in a more compact form
+
 const REPO = "https://datarepository.movebank.org/server/api/core/bitstreams/";
 
-export const ANIMALS = [
+const MAIN = [
   {
     id: "orso-polare",
     name: "Orso polare",
@@ -1045,3 +1049,13 @@ export const ANIMALS = [
     },
   },
 ];
+
+// Group of each animal in the filter of the home page: whoever is not listed here is a bird
+const GROUPS = {
+  mammiferi: ["orso-polare", "elefante", "zebra", "leone", "bisonte", "cervo", "volpe-artica", "lupo", "giaguaro"],
+  mare: ["tartaruga-caretta", "balena-azzurra", "megattera"],
+  rettili: ["tartaruga-galapagos"],
+};
+const groupOf = (id) => Object.keys(GROUPS).find((g) => GROUPS[g].includes(id)) || "uccelli";
+
+export const ANIMALS = [...MAIN.map((a) => ({ group: groupOf(a.id), ...a })), ...ARCHIVE];
