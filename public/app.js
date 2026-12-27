@@ -90,6 +90,8 @@ function moreCards(list, n = PAGE) {
 $("#home").addEventListener("click", (e) => {
   const trivia = e.target.closest(".card-trivia");
   if (trivia) return openTrivia(trivia.dataset.trivia);
+  const voice = e.target.closest(".card-voice");
+  if (voice) return toggleVoice(voice);
   const b = e.target.closest(".card");
   if (!b) return;
   pendingTag = b.dataset.tag || null;
@@ -99,6 +101,7 @@ $("#home").addEventListener("click", (e) => {
 // buttons by kind of animal: they filter all the animals, also those not drawn yet
 let findGroup = "";
 function filterCards(keep = false) { // keep: same number of cards as before (data refresh), so the page doesn't jump
+  if (!keep) stopVoice();
   nearEnd.disconnect();
   for (const [kind, list] of Object.entries(LISTS)) {
     const n = keep ? Math.max(PAGE, list.shown) : PAGE;
@@ -163,8 +166,50 @@ function card(a, it = null) {
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button>
-  ${triviaOf(a) ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}</li>`;
+  <div class="card-tools">${triviaOf(a) ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}
+  ${SOUNDS[kindOf(a)] ? `<button class="card-voice" data-kind="${esc(kindOf(a))}" data-voice="${esc(`${a.id}|${it?.tag || ""}`)}" aria-label="Ascolta il verso: ${esc(a.name)}"><span aria-hidden="true">🔊</span></button>` : ""}</div></li>`;
 }
+
+// 🔊 on the cards: plays the voice while the button fills up, another tap stops it. One voice at a time.
+const cardAudio = new Audio();
+let voiceKey = null; // card that is playing (not its button: a data refresh draws the cards again)
+let voiceRaf = 0;
+const voiceBtn = () => voiceKey && document.querySelector(`.card-voice[data-voice="${CSS.escape(voiceKey)}"]`);
+function drawVoice(btn, on) {
+  if (!btn) return;
+  btn.classList.toggle("on", on);
+  btn.style.setProperty("--p", on && cardAudio.duration ? cardAudio.currentTime / cardAudio.duration : 0);
+  const icon = on ? "⏹" : "🔊";
+  if (btn.firstElementChild.textContent !== icon) {
+    btn.firstElementChild.textContent = icon;
+    btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^[^:]*/, on ? "Ferma il verso" : "Ascolta il verso"));
+  }
+}
+function stopVoice() {
+  if (!voiceKey) return;
+  cancelAnimationFrame(voiceRaf);
+  cardAudio.pause();
+  drawVoice(voiceBtn(), false);
+  voiceKey = null;
+}
+function toggleVoice(btn) {
+  const key = btn.dataset.voice;
+  const same = key === voiceKey;
+  stopVoice();
+  if (same) return;
+  const s = SOUNDS[btn.dataset.kind];
+  voiceKey = key;
+  cardAudio.src = `audio/${s.file}?v=${s.v}`;
+  cardAudio.play().catch((e) => {
+    if (e.name === "AbortError" || voiceKey !== key) return; // stopped before it started
+    console.warn("Sound failed:", e.message);
+    stopVoice();
+  });
+  const step = () => { drawVoice(voiceBtn(), true); voiceRaf = requestAnimationFrame(step); };
+  step();
+}
+cardAudio.addEventListener("ended", stopVoice);
+window.addEventListener("hashchange", stopVoice);
 
 // =================== MAP ===================
 let map, layerGroup;
@@ -751,6 +796,7 @@ function popupHtml(d) {
     <div class="pop-body">
       <p class="pop-name">${esc(d.name)}${sexMark(d)}</p>
       <p class="pop-kind">${esc(a.name)} · collare ${esc(d.tag)}</p>
+      ${d.official ? `<p class="pop-line">🏷️ Nome dato dagli scienziati</p>` : ""}
       <p class="pop-line">📏 ${fmtNum.format(pos.km)} km ${esc(a.move)} finora</p>
       <p class="pop-line">🗓️ Seguito dal ${from}<br>al ${to}</p>
     </div></div>`;
@@ -768,6 +814,7 @@ async function openTrivia(id) {
   }
   if (!t || triviaDlg.open) return;
   stop();
+  stopVoice();
   triviaDlg.style.setProperty("--c", a.color);
   $("#trivia-title").textContent = t.name || a.name;
   const img = $("#trivia-photo");

@@ -126,7 +126,8 @@ animals.config.mjs     animal catalog and sources
 animals.archive.mjs    ~300 more species in compact form, joined to the catalog
 lib/tracks.mjs         track cleaning, Movebank reading
 lib/split.mjs          who is live and who belongs to the past, archive of the silent ones
-lib/names.mjs          shared pool of individual names
+lib/names.mjs          shared pool of invented individual names
+lib/real-names.mjs     names given by the scientists, used instead of the invented ones
 scripts/build-data.mjs download and preparation of data/photos/Leaflet
 scripts/find-live.mjs  list live Movebank studies your account can download
 scripts/sounds.mjs     animal voices -> public/audio/, public/sounds.js (needs ffmpeg)

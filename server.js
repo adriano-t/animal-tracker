@@ -10,6 +10,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { ANIMALS } from "./animals.config.mjs";
 import { MAX_SILENCE, mergeArchive, splitTracks } from "./lib/split.mjs";
+import { withRealNames } from "./lib/real-names.mjs";
 import { buildTracks, fetchMovebankPublic, fetchMovebankAuth, fetchMovebankSexes, UA } from "./lib/tracks.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -177,8 +178,8 @@ function tracksOf(a) {
   const out = src
     ? { ...splitTracks(downloaded ? last.individuals || [] : saved, readInds(past), saved, asOf) }
     : { live: [], past: saved };
-  out.live = withSex(a, out.live);
-  out.past = withSex(a, out.past);
+  out.live = withRealNames(a.id, withSex(a, out.live));
+  out.past = withRealNames(a.id, withSex(a, out.past));
   Object.assign(out, { key, downloaded, updated: last.updated || null });
   splitCache.set(a.id, out);
   return out;
@@ -220,6 +221,12 @@ function catalog() {
   });
 }
 
+// end of the credits: who chose the names of the individuals
+function namesNote(inds) {
+  const real = inds.filter((i) => i.official).length;
+  return !real ? "nomi inventati" : real === inds.length ? "nomi dati dagli scienziati" : "nomi in parte dati dagli scienziati, in parte inventati";
+}
+
 function cardData(a, id, live, inds, sources) {
   return {
     id,
@@ -239,7 +246,7 @@ function cardData(a, id, live, inds, sources) {
     female: a.female && photoUrl(`${a.id}-f`) ? { photo: photoUrl(`${a.id}-f`), crop: a.female.crop || null, photoCredit: photoMeta(`${a.id}-f`) } : null,
     first: inds.length ? Math.min(...inds.map((i) => i.start)) : null, // to sort by most recent
     last: inds.length ? Math.max(...inds.map((i) => i.end)) : null,
-    credit: sources.map((s) => s.credit).join(" · "),
+    credit: sources.map((s) => s.credit).join(" · ").replaceAll("nomi inventati", namesNote(inds)),
     license: [...new Set(sources.map((s) => s.license))].join(" · "),
     ready: live || inds.length > 0 || !!liveSource(a),
   };
@@ -451,7 +458,7 @@ const server = http.createServer(async (req, res) => {
       }
       const f = path.join(PUB, "data", `${a.id}.json`);
       if (!fs.existsSync(f)) return send(req, res, 404, { error: "data not downloaded yet: run npm run data" });
-      return send(req, res, 200, fs.readFileSync(f), undefined, { "Cache-Control": "no-cache" });
+      return send(req, res, 200, { ...readTrack(f), individuals: tracksOf(a).past }, undefined, { "Cache-Control": "no-cache" });
     }
 
     // static files
