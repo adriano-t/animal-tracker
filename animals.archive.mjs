@@ -45,6 +45,7 @@ const ENTRIES = [
   {
     id: "airone-rosso", name: "Airone rosso", kind: "cicogna", color: "#3a86c8", habitat: "Dalla Camargue all'Africa",
     fact: "Si nasconde tra le canne: con il collo a strisce sembra una canna anche lui! D'inverno va in Africa.",
+    sound: { xc: 1075636, start: 5.7, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },
     wiki: "Purple_heron", focus: "35% 28%",
     study: 1552820885, taxon: "Ardea purpurea", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["ARDPUR_2023_[FRP-DA253619]","ARDPUR_2023_[FRP-DA253617]","Ardea purpurea [FRP-DA253616]","ARDPUR_2023_[FRP-DA253623]","Ardea purpurea [FRP-DA253620]","Ardea purpurea [FRP-DA253628]","Ardea purpurea [FRP-DA253624]","Ardea purpurea [FRP-DA253625]"],
@@ -106,6 +107,7 @@ const ENTRIES = [
   {
     id: "anastomo-asiatico", name: "Anastomo asiatico", kind: "cicogna", color: "#c2571a", habitat: "Thailandia",
     fact: "Il suo becco non si chiude del tutto: ha uno spazio in mezzo che lo aiuta a mangiare le lumache.",
+    sound: { xc: 1179803, start: 0, dur: 8.3, highpass: 120, author: "Jue Lei", license: "CC BY-NC-SA 4.0" },
     wiki: "Asian_openbill", focus: "50% 29%",
     study: 463520202, taxon: "Anastomus oscitans", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["5","1","2","4","3"],
@@ -184,6 +186,7 @@ const ENTRIES = [
   {
     id: "aquila-pescatrice-panciabianca", name: "Aquila di mare panciabianca", kind: "rapace", color: "#7a6248", habitat: "Brisbane, Australia",
     fact: "Pesca afferrando i pesci dalla superficie del mare. Le coppie cantano insieme, in duetto!",
+    sound: { xc: 345588, start: 14.5, dur: 8.8, highpass: 120, author: "Greg Irving", license: "CC BY-NC-SA 4.0" },
     wiki: "White-bellied_sea_eagle", focus: "46% 47%",
     study: 1344681768, taxon: "Haliaeetus leucogaster", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["Moreton","Obsidian","Snow"],
@@ -228,6 +231,7 @@ const ENTRIES = [
   {
     id: "avocetta", name: "Avocetta", kind: "limicolo", color: "#5472d3", habitat: "Dalla Camargue all'Africa",
     fact: "Ha il becco girato all'insù e lo muove nell'acqua come una scopa per raccogliere i gamberetti.",
+    sound: { xc: 1153366, start: 0.7, dur: 10, highpass: 120, author: "Manuel Grosselet", license: "CC BY-NC-SA 4.0" },
     wiki: "Pied_avocet", focus: "32% 17%",
     study: 1552820885, taxon: "Recurvirostra avosetta", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Recurvirostra avosetta [FRP-FA63886]","RECAVO_2024_[FRP-FS103782]","RECAVO_2024_[FRP-FS103779]","Recurvirostra avosetta [FRP-FS117768]","Recurvirostra avosetta [FRP-FS103781]","Recurvirostra avosetta [FRP-FS117865]","Recurvirostra avosetta [FRP-FS117906]","Recurvirostra avosetta [FRP-FA63889]"],
@@ -341,6 +345,7 @@ const ENTRIES = [
   {
     id: "beccaccino", name: "Beccaccino", kind: "limicolo", color: "#9b4f96", habitat: "Dalla Mongolia alla Cina",
     fact: "In volo fa vibrare le piume della coda: il suono sembra il belato di una capretta!",
+    sound: { xc: 1168373, start: 4.3, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_snipe", focus: "56% 21%",
     study: 1542155599, taxon: "Gallinago gallinago", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["B9FE31","BBE6AB","BF1F2B"],
@@ -385,6 +390,7 @@ const ENTRIES = [
   {
     id: "berta-minore", name: "Berta minore", kind: "marino", color: "#3a86c8", habitat: "Tra Malta e la Libia",
     fact: "Vive solo nel Mediterraneo e nel Mar Nero, e moltissime fanno il nido in Italia.",
+    sound: { xc: 360725, start: 0.3, dur: 10, highpass: 120, author: "Egidio Fulco", license: "CC BY-NC-SA 4.0" },
     wiki: "Yelkouan_shearwater", focus: "26% 30%",
     study: 363865056, taxon: "Puffinus yelkouan", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["EE00628","EE01856","EE01106","EE02311","EE03059","EE01905","EE01850","EE01639"],
@@ -446,6 +452,7 @@ const ENTRIES = [
   {
     id: "bucero-coronato", name: "Bucero festonato", kind: "uccello", color: "#7a6248", habitat: "Assam, India",
     fact: "Quando vola, le sue ali fanno un rumore forte come un trenino a vapore.",
+    sound: { xc: 1180559, start: 1.7, dur: 10, highpass: 120, author: "Bo Shunqi 薄顺奇", license: "CC BY-NC-SA 4.0" },
     wiki: "Wreathed_hornbill", focus: "45% 25%",
     study: 37350671, taxon: "Rhyticeros undulatus", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["2_gabbar"],
@@ -454,6 +461,7 @@ const ENTRIES = [
   {
     id: "bucero-trombettiere", name: "Bucero trombettiere", kind: "uccello", color: "#2f8f5b", habitat: "KwaZulu-Natal, Sudafrica",
     fact: "Il suo richiamo sembra il pianto di un bambino! Portando in giro i semi aiuta la foresta a crescere.",
+    sound: { xc: 323374, start: 7, dur: 10, highpass: 120, author: "Faansie Peacock", license: "CC BY-NC-SA 4.0" },
     wiki: "Trumpeter_hornbill", focus: "45% 20%",
     study: 82684, taxon: "Bycanistes bucinator", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["Waka (1530, 1745)","Conrad (349, 353)","Stuart (673)","Fred (672)","Clark (1742)","Hanky (1535)","Ben (346)","Jack (357)"],
@@ -479,6 +487,7 @@ const ENTRIES = [
   {
     id: "calliope", name: "Calliope", kind: "uccello", color: "#3a86c8", habitat: "Dalla Cina al Sud-est asiatico",
     fact: "Il maschio ha la gola rosso rubino e canta benissimo, come un piccolo flauto.",
+    sound: { xc: 1075938, start: 4, dur: 10, highpass: 120, author: "Bram Piot", license: "CC BY-NC-SA 4.0" },
     wiki: "Siberian_rubythroat", focus: "38% 29%",
     study: 3240092491, taxon: "Luscinia calliope", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["49996","49995","50005","50008","49999","49994","50002","49989"],
@@ -496,6 +505,7 @@ const ENTRIES = [
   {
     id: "canapiglia", name: "Canapiglia", kind: "anatra", color: "#23889b", habitat: "Baviera, Germania",
     fact: "È furbetta: aspetta che le folaghe portino su le alghe dal fondo e poi gliele ruba.",
+    sound: { xc: 201284, start: 1, dur: 10, highpass: 120, author: "Thomas G. Graves", license: "CC BY-NC-SA 4.0" },
     wiki: "Gadwall", focus: "36% 30%",
     study: 2980294, taxon: "Anas strepera", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["91770B","91882B","91784B","41731C","91891B","91801B","91914B","91834B"],
@@ -531,6 +541,7 @@ const ENTRIES = [
   {
     id: "avvoltoio-egiziano", name: "Capovaccaio", kind: "rapace", color: "#c0436b", habitat: "Deserto del Negev, Israele",
     fact: "Usa gli attrezzi! Prende un sasso con il becco e lo lancia sulle uova di struzzo per romperle. Vive anche in Italia.",
+    sound: { xc: 654205, start: 0, dur: 8.5, highpass: 120, author: "Eduardo Realinho", license: "CC BY-NC-SA 4.0" },
     wiki: "Egyptian_vulture", focus: "63% 27%",
     study: 3392345835, taxon: "Neophron percnopterus", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["Barak I55 Red","Barak I33 Red","Akev I53 Red","Parzuf_L I35 Red","Gazam I01 Red","Parzuf_S I34 Red","Maok I37 Red","Ein-Ovdat1 I09 Red"],
@@ -556,6 +567,7 @@ const ENTRIES = [
   {
     id: "caracara-striato", name: "Caracara striato", kind: "rapace", color: "#5472d3", habitat: "Isole Falkland",
     fact: "È curiosissimo: alle isole Falkland ruba cappelli, occhiali e macchine fotografiche!",
+    sound: { xc: 254439, start: 26, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 4.0" },
     wiki: "Striated_caracara", focus: "18% 10%",
     study: 13978569, taxon: "Phalcoboenus australis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Gojo","Squawk","Pole Evans","Marilou","Carcass","Bobo"],
@@ -564,6 +576,7 @@ const ENTRIES = [
   {
     id: "cavaliere-d-italia", name: "Cavaliere d'Italia", kind: "limicolo", color: "#c0436b", habitat: "Dalla Camargue all'Africa",
     fact: "Sembra camminare sui trampoli! Ha zampe rosa lunghissime e fa il nido anche nelle nostre risaie.",
+    sound: { xc: 1146908, start: 0, dur: 10, highpass: 120, author: "Manuel Grosselet", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-winged_stilt", focus: "48% 19%",
     study: 1552820885, taxon: "Himantopus himantopus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Himantopus himantopus [FRP-FS117861]","Himantopus himantopus [FRP-FS117876]","Himantopus himantopus [FRP-FS117877]","Himantopus himantopus [FRP-FA63883]","Himantopus himantopus [FRP-FA63856]","HIMHIM_2023_[FRP-FA63881]","Himantopus himantopus [FRP-FS117862]","Himantopus himantopus [FRP-FA63878]"],
@@ -616,6 +629,7 @@ const ENTRIES = [
   {
     id: "chiurlo-maggiore", name: "Chiurlo maggiore", kind: "limicolo", color: "#a34a28", habitat: "Dal Belgio alla Spagna",
     fact: "Ha un becco curvo lunghissimo per prendere i vermi nascosti nel fango.",
+    sound: { xc: 1189136, start: 0.6, dur: 10, highpass: 120, author: "Pablo Guillemaud", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_curlew", focus: "40% 25%",
     study: 1841091905, taxon: "Numenius arquata", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["L178334","L178333","L201588","L922149","L178463","L178330","L178335","L178457"],
@@ -624,6 +638,7 @@ const ENTRIES = [
   {
     id: "chiurlo-piccolo", name: "Chiurlo piccolo", kind: "limicolo", color: "#c2571a", habitat: "Dall'Alaska al Sud America",
     fact: "Il suo richiamo sono sette fischi di fila. Attraversa gli oceani senza fermarsi.",
+    sound: { xc: 1167789, start: 6.5, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_whimbrel", focus: "50% 35%",
     study: 854852176, taxon: "Numenius phaeopus", sensor: 82798, gapHours: 24, maxSpeed: 100,
     tags: ["T1","X3","T2","L1","T5","L0","L3","L5"],
@@ -632,6 +647,7 @@ const ENTRIES = [
   {
     id: "cicogna-nera", name: "Cicogna nera", kind: "cicogna", color: "#23889b", habitat: "Dalla Bielorussia all'Africa",
     fact: "È timidissima e fa il nido nei boschi più tranquilli. Vive anche in Italia.",
+    sound: { xc: 980027, start: 3.1, dur: 10, highpass: 120, author: "Francesco Sottile", license: "CC BY-NC-SA 4.0" },
     wiki: "Black_stork", focus: "60% 23%",
     study: 463766103, taxon: "Ciconia nigra", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["5345","5361"],
@@ -640,6 +656,7 @@ const ENTRIES = [
   {
     id: "cicogna-orientale", name: "Cicogna orientale", kind: "cicogna", color: "#c0436b", habitat: "Dalla Siberia alla Cina",
     fact: "Sembra la nostra cicogna, ma ha il becco nero. È rara e in Giappone era scomparsa: ora è tornata.",
+    sound: { xc: 329268, start: 3.3, dur: 10, highpass: 120, author: "Alex Thomas", license: "CC BY-NC-SA 4.0" },
     wiki: "Oriental_stork", focus: "32% 17%",
     study: 446663, taxon: "Ciconia boyciana", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["8885A","27186A","1983A","8883A","27187A","16890A","1982A","16891A"],
@@ -648,6 +665,7 @@ const ENTRIES = [
   {
     id: "cigno-selvatico", name: "Cigno selvatico", kind: "oca", color: "#5472d3", habitat: "Dalla Lettonia alla Russia",
     fact: "Ha il becco giallo e nero e una voce da trombetta. Può pesare più di dieci chili.",
+    sound: { xc: 1082847, start: 3.7, dur: 10, highpass: 120, author: "Franck Hollander", license: "CC BY-NC-SA 4.0" },
     wiki: "Whooper_swan", focus: "33% 23%",
     study: 92261778, taxon: "Cygnus cygnus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["7E95 EP707 (eobs 3960)","7E97 EP708 + (eobs 4013)","to_be_done + (eobs 3993)","7E99 EP711 + (eobs 4569)","7E94 EP706 + (eobs 3947)","7E92 EP704 + (eobs 4567)","7E89 EP701 + (eobs 4016)","7E90 EP702 + (eobs 4017)"],
@@ -665,6 +683,7 @@ const ENTRIES = [
   {
     id: "civetta-delle-nevi", name: "Civetta delle nevi", kind: "gufo", color: "#7a6248", habitat: "Artico canadese",
     fact: "È la civetta di Harry Potter! Vive nell'Artico e caccia anche di giorno, perché d'estate lì il sole non tramonta mai.",
+    sound: { xc: 424514, start: 0, dur: 10, highpass: 120, author: "Pietro DAmelio", license: "CC BY-NC-SA 4.0" },
     wiki: "Snowy_owl", focus: "54% 69%",
     study: 12112706, taxon: "Bubo scandiacus", sensor: 82798, gapHours: 24, maxSpeed: 90,
     tags: ["Jasmine SNOW_13_11","Christie SNOW_13_04","Gigi SNOW_13_06","Ivory SNOW_13_02","Beatrix SNOW_13_05","Penny_SNOW_14_30","PaulAlbert","Meggie_SNOW_14_02"],
@@ -682,6 +701,7 @@ const ENTRIES = [
   {
     id: "codone", name: "Codone", kind: "anatra", color: "#c2571a", habitat: "Dal Giappone alla Siberia",
     fact: "Ha la coda lunga e appuntita e il collo elegante. È tra le anatre più veloci.",
+    sound: { xc: 1167897, start: 3.5, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_pintail", focus: "24% 33%",
     study: 927024278, taxon: "Anas acuta", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["p910","p937","p917","p942","p944","p928","p931","p914"],
@@ -690,6 +710,7 @@ const ENTRIES = [
   {
     id: "condor", name: "Condor delle Ande", kind: "rapace", color: "#5472d3", habitat: "Bariloche, Argentina",
     fact: "Ha ali larghe più di tre metri. Un condor ha volato per cinque ore senza battere le ali nemmeno una volta!",
+    sound: { xc: 1105093, start: 3.9, dur: 10, highpass: 120, author: "Fernando Castro", license: "CC BY-NC-SA 4.0" },
     wiki: "Andean_condor", focus: "21% 21%",
     study: 1109284853, taxon: "Vultur gryphus", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["33","60","62","61","2","9","1","58"],
@@ -706,6 +727,7 @@ const ENTRIES = [
   {
     id: "cormorano-comune", name: "Cormorano comune", kind: "marino", color: "#9b4f96", habitat: "Dal Lago di Costanza al Mediterraneo",
     fact: "Dopo la pesca apre le ali al sole per asciugarsi. Si vede spesso anche in Italia.",
+    sound: { xc: 1082367, start: 8, dur: 10, highpass: 120, author: "Paul Bate", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_cormorant", focus: "36% 21%",
     study: 2988309, taxon: "Phalacrocorax carbo", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["Cormo 91897 Nestling","Cormo 91797 Nestling","Cormo 91743 Nestling","Cormo 91815 Nestling","Cormo 1027 Adult","Cormo 1029 Adult","Cormo 91830 Nestling","Cormo 1031 Adult"],
@@ -714,6 +736,7 @@ const ENTRIES = [
   {
     id: "cormorano-facciarossa", name: "Cormorano facciarossa", kind: "marino", color: "#c2571a", habitat: "Isole Aleutine, Alaska",
     fact: "Ha la faccia rossa e vive sulle scogliere battute dal vento dell'Alaska.",
+    sound: { xc: 142574, start: 0, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 3.0" },
     wiki: "Red-faced_cormorant", focus: "62% 19%",
     study: 1212921445, taxon: "Phalacrocorax urile", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["RFCO_RF02_2006_ATU_36397"],
@@ -730,6 +753,7 @@ const ENTRIES = [
   {
     id: "cormorano-orecchiuto", name: "Cormorano orecchiuto", kind: "marino", color: "#c0436b", habitat: "Fiume Columbia, USA",
     fact: "In primavera gli spuntano due ciuffetti sulla testa, come orecchie. Ha gli occhi color smeraldo.",
+    sound: { xc: 807608, start: 0, dur: 10, highpass: 120, author: "Thomas Magarian", license: "CC BY-NC-SA 4.0" },
     wiki: "Double-crested_cormorant", focus: "65% 10%",
     study: 1436452445, taxon: "Phalacrocorax auritus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["D19138a","D19109b","D19147b","D19089b","D19194a","D19192","D19134a","D19144a"],
@@ -738,6 +762,7 @@ const ENTRIES = [
   {
     id: "cormorano-pelagico", name: "Cormorano pelagico", kind: "marino", color: "#b8860b", habitat: "Alaska",
     fact: "Al sole le sue piume nere brillano di verde e di viola.",
+    sound: { xc: 149497, start: 0, dur: 4.3, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 3.0" },
     wiki: "Pelagic_cormorant", focus: "12% 71%",
     study: 1211010154, taxon: "Phalacrocorax pelagicus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["PECO_6801_2000_MIC_7888","PECO_6802_2000_MIC_7903","PECO_pc02_2001_MI_5849","PECO_pc03_2001_MI_7623","PECO_PE07_2006_ATU_15733","PECO_pc01_2001_MI_5846"],
@@ -746,6 +771,7 @@ const ENTRIES = [
   {
     id: "cormorano-zamperosse", name: "Cormorano zamperosse", kind: "marino", color: "#c0436b", habitat: "Costa del Perù",
     fact: "È grigio con le zampe rosse, e fa il nido sulle scogliere del Sud America.",
+    sound: { xc: 775755, start: 27.2, dur: 10, highpass: 120, author: "Heraldo V. Norambuena", license: "CC BY-NC-SA 4.0" },
     wiki: "Red-legged_cormorant", focus: "59% 30%",
     study: 7295406514, taxon: "Phalacrocorax gaimardi", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["G19RLCO_03"],
@@ -754,6 +780,7 @@ const ENTRIES = [
   {
     id: "corvo-americano", name: "Corvo americano", kind: "uccello", color: "#4f8a3a", habitat: "Pennsylvania, USA",
     fact: "È intelligentissimo: riconosce le facce delle persone e se le ricorda per anni!",
+    sound: { xc: 1013240, start: 8.1, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "American_crow", focus: "15% 20%",
     study: 1996035916, taxon: "Corvus brachyrhynchos", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["AMCR011","AMCR015","AMCR007","AMCR014","AMCR012","AMCR013","AMCR002","AMCR001"],
@@ -772,6 +799,7 @@ const ENTRIES = [
   {
     id: "cuculo", name: "Cuculo", kind: "uccello", color: "#2f8f5b", habitat: "Dalla Russia all'Africa",
     fact: "Mette le uova nei nidi degli altri. Poi vola fino in Africa da solo, senza che nessuno gli insegni la strada!",
+    sound: { xc: 1162346, start: 0.7, dur: 10, highpass: 120, author: "Arjun Dutta", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_cuckoo", focus: "62% 32%",
     study: 99265106, taxon: "Cuculus canorus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["PB143320","PB143194","PB143327","PB143125","PB143227","PB143133","PB143382","PB143373"],
@@ -780,6 +808,7 @@ const ENTRIES = [
   {
     id: "cuculo-africano", name: "Cuculo africano", kind: "uccello", color: "#2f8f5b", habitat: "Nigeria e Camerun",
     fact: "Assomiglia tantissimo al nostro cuculo, ma vive sempre in Africa.",
+    sound: { xc: 905160, start: 11.9, dur: 10, highpass: 120, author: "isaac kilusu", license: "CC BY-NC-SA 4.0" },
     wiki: "African_cuckoo", focus: "69% 25%",
     study: 374990463, taxon: "Cuculus gularis", sensor: 82798, gapHours: 24, maxSpeed: 100,
     tags: ["126697","126694","126696","126698"],
@@ -788,6 +817,7 @@ const ENTRIES = [
   {
     id: "cuculo-dal-ciuffo", name: "Cuculo dal ciuffo", kind: "uccello", color: "#a34a28", habitat: "Dalla Camargue all'Africa",
     fact: "Mette le uova nel nido delle gazze, che crescono i suoi piccoli insieme ai loro.",
+    sound: { xc: 1106355, start: 2.6, dur: 10, highpass: 120, author: "Paul Kelly", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_spotted_cuckoo", focus: "50% 19%",
     study: 1552820885, taxon: "Clamator glandarius", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Clamator glandarius [FRP-GY199331]","Clamator glandarius [FRP-GY199329]","Clamator glandarius [FRP-GY199306]","Clamator glandarius [FRP-GY199302]","Clamator glandarius [FRP-GY199311]","Clamator glandarius [FRP-GY199308]","Clamator glandarius [FRP-GY199327]","Clamator glandarius [FRP-GY199304]"],
@@ -796,6 +826,7 @@ const ENTRIES = [
   {
     id: "damigella-di-numidia", name: "Damigella di Numidia", kind: "gru", color: "#8a5cc2", habitat: "Dalla Mongolia all'India",
     fact: "È la gru più piccola, ma attraversa l'Himalaya, le montagne più alte del mondo!",
+    sound: { xc: 145250, start: 9.7, dur: 10, highpass: 120, author: "Thijs Fijen", license: "CC BY-NC-SA 3.0" },
     wiki: "Demoiselle_crane", focus: "30% 25%",
     study: 172972156, taxon: "Anthropoides virgo", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["4279 Demoiselle crane","4427 Demoiselle crane","4281 Demoiselle crane","4414 Demoiselle crane","4419 Demoiselle crane","4422 Demoiselle crane","4287 Demoiselle crane","4413 Demoiselle crane"],
@@ -804,6 +835,7 @@ const ENTRIES = [
   {
     id: "dendrocigna-di-giava", name: "Dendrocigna di Giava", kind: "anatra", color: "#23889b", habitat: "Thailandia",
     fact: "In volo fischia di continuo. Spesso si appollaia sugli alberi.",
+    sound: { xc: 1069305, start: 7.1, dur: 10, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Lesser_whistling_duck", focus: "45% 17%",
     study: 1879445455, taxon: "Dendrocygna javanica", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["BBRP01_7280"],
@@ -812,6 +844,7 @@ const ENTRIES = [
   {
     id: "dendrocigna-fulva", name: "Dendrocigna fulva", kind: "anatra", color: "#5472d3", habitat: "Città del Messico",
     fact: "È un'anatra che fischia, e vive in America, in Africa e in Asia.",
+    sound: { xc: 121283, start: 6.5, dur: 10, highpass: 120, author: "GABRIEL LEITE", license: "CC BY-NC-SA 3.0" },
     wiki: "Fulvous_whistling_duck", focus: "32% 23%",
     study: 3186161092, taxon: "Dendrocygna bicolor", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["171128"],
@@ -820,6 +853,7 @@ const ENTRIES = [
   {
     id: "edredone", name: "Edredone", kind: "anatra", color: "#9b4f96", habitat: "Alaska e mare di Bering",
     fact: "Il suo piumino è il più morbido e caldo che ci sia: la mamma lo usa per coprire le uova.",
+    sound: { xc: 986517, start: 0.1, dur: 10, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_eider", focus: "48% 19%",
     study: 1685854071, taxon: "Somateria mollissima", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["COEI_2006_32969","COEI_2007_07623","COEI_2007_06328","COEI_2006_32974","COEI_2007_06327","COEI_2007_05891","COEI_2007_03396","COEI_2007_32987"],
@@ -828,6 +862,7 @@ const ENTRIES = [
   {
     id: "edredone-dagli-occhiali", name: "Edredone dagli occhiali", kind: "anatra", color: "#4f8a3a", habitat: "Mare di Bering, Alaska",
     fact: "Per anni nessuno sapeva dove passasse l'inverno: lo hanno scoperto i trasmettitori, in piccoli buchi tra i ghiacci del mare di Bering!",
+    sound: { xc: 917237, start: 30.4, dur: 10, highpass: 120, author: "Daniel Lopez-Velasco / Ornis Birding", license: "CC BY-NC-SA 4.0" },
     wiki: "Spectacled_eider", focus: "62% 29%",
     study: 1169957016, taxon: "Somateria fischeri", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["spei_2008_01109","spei_2008_01107","spei_2008_76706","spei_2008_13239","spei_2008_13322","spei_2008_13324","spei_2008_01121","spei_2008_13238"],
@@ -836,6 +871,7 @@ const ENTRIES = [
   {
     id: "edredone-di-steller", name: "Edredone di Steller", kind: "anatra", color: "#8a5cc2", habitat: "Dalla Norvegia alla Siberia",
     fact: "È l'edredone più piccolo. Un gruppo intero si tuffa nello stesso momento!",
+    sound: { xc: 406366, start: 0.2, dur: 10, highpass: 120, author: "Patrik Åberg", license: "CC BY-NC-SA 4.0" },
     wiki: "Steller's_eider", focus: "24% 33%",
     study: 1481243, taxon: "Polysticta stelleri", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["4224239","4224222","4224241","4224229","4224227","4224249","4224248","4224221"],
@@ -862,6 +898,7 @@ const ENTRIES = [
   {
     id: "falco-della-regina", name: "Falco della regina", kind: "rapace", color: "#3a86c8", habitat: "Dalla Spagna al Madagascar",
     fact: "Prende il nome da Eleonora d'Arborea, che in Sardegna fece una legge per proteggere i falchi. D'inverno vola fino in Madagascar!",
+    sound: { xc: 329075, start: 7.3, dur: 10, highpass: 120, author: "Giuseppe Speranza", license: "CC BY-NC-SA 4.0" },
     wiki: "Eleonora's_falcon", focus: "47% 39%",
     study: 1552820885, taxon: "Falco eleonorae", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["FALELE_2023_[ESC-X]","FALELE_2023_[ESC-5165165]","FALELE_2023_[ESC-5165161]","FALELE_2022_[ESC-5158444]","FALELE_2022_[ESC-5158441]","FALELE_2023_[ESC-5165163]","FALELE_2023_[ESC-5165164]","FALELE_2022_[ESC-5158446]"],
@@ -870,6 +907,7 @@ const ENTRIES = [
   {
     id: "falco-di-palude", name: "Falco di palude", kind: "rapace", color: "#b8860b", habitat: "Dal Belgio all'Africa",
     fact: "Il maschio passa il cibo alla femmina in volo: lei si gira a pancia in su e lo prende al volo!",
+    sound: { xc: 1090910, start: 6.7, dur: 10, highpass: 120, author: "Dimitri", license: "CC BY-NC-SA 4.0" },
     wiki: "Western_marsh_harrier", focus: "45% 54%",
     study: 1278021460, taxon: "Circus aeruginosus", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["H200726","L177807","L174747","L205462","H215024","L184877","L184879","H183710"],
@@ -878,6 +916,7 @@ const ENTRIES = [
   {
     id: "falco-pellegrino", name: "Falco pellegrino", kind: "rapace", color: "#4f8a3a", habitat: "Dalla Siberia all'Africa e all'Asia",
     fact: "È l'animale più veloce del mondo: in picchiata supera i 300 chilometri all'ora!",
+    sound: { xc: 1043777, start: 10.2, dur: 9.4, highpass: 120, author: "Karol Łanocha", license: "CC BY-NC-SA 4.0" },
     wiki: "Peregrine_falcon", focus: "65% 17%",
     study: 934079034, taxon: "Falco peregrinus", sensor: 82798, gapHours: 24, maxSpeed: 100,
     tags: ["ID#90878_Kolyma","ID#90881","ID#52480","ID#90875_Yamal","ID#90878_Yamal","ID#52482","ID#90877","ID#52523"],
@@ -886,6 +925,7 @@ const ENTRIES = [
   {
     id: "falco-pescatore", name: "Falco pescatore", kind: "rapace", color: "#8a5cc2", habitat: "Dal Michigan al Sud America",
     fact: "Mangia quasi solo pesce: si tuffa con le zampe in avanti e ha le dita ruvide perché non scivoli via.",
+    sound: { xc: 826075, start: 11.3, dur: 10, highpass: 120, author: "Olli Juhnke", license: "CC BY-NC-SA 4.0" },
     wiki: "Osprey", focus: "30% 21%",
     study: 10204361, taxon: "Pandion haliaetus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["423-Humphries_DTE_Ozzie","139005-Monroe-Julie","131049-Fletchers-DTE-Osprey","594-Kensington_Kensie","826-Kensington-Sergej","131050-Pinckney_Leroy","827-Monroe-DTE-Evabella","139004-Kensington_Daniel"],
@@ -894,6 +934,7 @@ const ENTRIES = [
   {
     id: "fenicottero-minore", name: "Fenicottero minore", kind: "cicogna", color: "#b8860b", habitat: "Africa meridionale e orientale",
     fact: "È il fenicottero più piccolo e più rosa: il colore viene dalle minuscole alghe che mangia.",
+    sound: { xc: 267539, start: 4.1, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 4.0" },
     wiki: "Lesser_flamingo", focus: "47% 43%",
     study: 8849883, taxon: "Phoenicopterus minor", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["90933A","90934A","90943A-Amani","90946A-Munira","90948A-Manegene","90950A-Kisire","90951A","90949A-Umoja"],
@@ -911,6 +952,7 @@ const ENTRIES = [
   {
     id: "fetonte-codabianca", name: "Fetonte codabianca", kind: "marino", color: "#23889b", habitat: "Fernando de Noronha, Brasile",
     fact: "È bianco con un disegno nero sulle ali. A terra quasi non riesce a camminare, ma in volo è elegantissimo.",
+    sound: { xc: 998683, start: 0, dur: 10, highpass: 120, author: "GABRIEL LEITE", license: "CC BY-NC-SA 4.0" },
     wiki: "White-tailed_tropicbird", focus: "32% 64%",
     study: 630478736, taxon: "Phaethon lepturus", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["24826","24830","31043"],
@@ -919,6 +961,7 @@ const ENTRIES = [
   {
     id: "fetonte-codarossa", name: "Fetonte codarossa", kind: "marino", color: "#b8860b", habitat: "Isole Mauritius e Rodrigues",
     fact: "Per corteggiarsi le coppie volano in cerchio, anche all'indietro!",
+    sound: { xc: 110871, start: 9.9, dur: 10, highpass: 120, author: "Matthias Feuersenger", license: "CC BY-NC-SA 3.0" },
     wiki: "Red-tailed_tropicbird", focus: "88% 43%",
     study: 2804692115, taxon: "Phaethon rubricauda", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["Bird94","Nest082","Bird132","Bird92","Bird665","Bird652","Nest137","Nest141ii"],
@@ -927,6 +970,7 @@ const ENTRIES = [
   {
     id: "fischione", name: "Fischione", kind: "anatra", color: "#8a5cc2", habitat: "Dai Paesi Bassi alla Siberia",
     fact: "Il maschio non fa \"qua\": fischia! D'inverno arriva anche in Italia.",
+    sound: { xc: 1089403, start: 12.4, dur: 7.2, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_wigeon", focus: "32% 34%",
     study: 1841261165, taxon: "Anas penelope", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["5514527","5514524","PP00444","PP00454","5512421","5512400","PP00445","PP00422"],
@@ -961,6 +1005,7 @@ const ENTRIES = [
   {
     id: "folaga", name: "Folaga", kind: "anatra", color: "#9b4f96", habitat: "Thailandia",
     fact: "Ha una placca bianca sulla fronte e dita con le palette per nuotare. Vive anche nei nostri laghi.",
+    sound: { xc: 1087609, start: 6.6, dur: 10, highpass: 120, author: "Dimitri", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_coot", focus: "68% 29%",
     study: 1879445455, taxon: "Fulica atra", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["BBRP02_7164"],
@@ -969,6 +1014,7 @@ const ENTRIES = [
   {
     id: "fratino", name: "Fratino", kind: "limicolo", color: "#3a86c8", habitat: "Dalla Francia all'Africa",
     fact: "È una pallina di piume che fa il nido sulla sabbia. Sulle nostre spiagge bisogna stare attenti a non calpestare le uova!",
+    sound: { xc: 1027432, start: 0.3, dur: 10, highpass: 120, author: "Arjun Dutta", license: "CC BY-NC-SA 4.0" },
     wiki: "Kentish_plover", focus: "41% 32%",
     study: 2815262899, taxon: "Charadrius alexandrinus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["092 [FRP-SE15013]","069 [FRP-SE12390]","264 [FRP-SE12325]","052 [FRP-SE12373]"],
@@ -985,6 +1031,7 @@ const ENTRIES = [
   {
     id: "fregata", name: "Fregata magnifica", kind: "marino", color: "#c0436b", habitat: "Mar dei Caraibi",
     fact: "Il maschio gonfia sotto il becco un palloncino rosso! Le fregate sanno dormire mentre volano.",
+    sound: { xc: 927123, start: 2.1, dur: 10, highpass: 120, author: "JAYRSON ARAUJO DE OLIVEIRA", license: "CC BY-NC-SA 4.0" },
     wiki: "Magnificent_frigatebird", focus: "38% 20%",
     study: 6770990, taxon: "Fregata magnificens", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["120340","120343","120345"],
@@ -993,6 +1040,7 @@ const ENTRIES = [
   {
     id: "fulmaro", name: "Fulmaro", kind: "marino", color: "#8a5cc2", habitat: "Mare di Bering e Pacifico",
     fact: "Se qualcuno si avvicina al nido, il pulcino gli sputa addosso un olio puzzolentissimo.",
+    sound: { xc: 800963, start: 8.5, dur: 10, highpass: 120, author: "Stuart Fisher", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_fulmar", focus: "65% 50%",
     study: 1209072652, taxon: "Fulmarus glacialis", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["NOFU_NF10_2003_SGF_7880","NOFU_NFU7_2002_NFC_6324","NOFU_NF17_2004_NFH_5849","NOFU_NF09_2003_SGF_7916","NOFU_NF16_2004_NFH_5853","NOFU_NF19_2004_NFH_5851","NOFU_NF18_2004_NFH_5858","NOFU_NF11_2003_SGM_7888"],
@@ -1001,6 +1049,7 @@ const ENTRIES = [
   {
     id: "gabbiano-glauco-del-pacifico", name: "Gabbiano aliglauche", kind: "marino", color: "#a34a28", habitat: "Dall'Alaska alla California",
     fact: "Per aprire le vongole le lascia cadere sui sassi dall'alto. Geniale!",
+    sound: { xc: 109752, start: 7.2, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 3.0" },
     wiki: "Glaucous-winged_gull", focus: "51% 34%",
     study: 1091848505, taxon: "Larus glaucescens", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["gull_2017_171479","gull_2017_171483","gull_2016_161866","gull_2016_161867","gull_2017_171860","gull_2017_161862"],
@@ -1009,6 +1058,7 @@ const ENTRIES = [
   {
     id: "gabbiano-armeno", name: "Gabbiano armeno", kind: "marino", color: "#c2571a", habitat: "Dall'Armenia al Mediterraneo",
     fact: "Fa il nido vicino ai grandi laghi di montagna e d'inverno scende verso il mare.",
+    sound: { xc: 135048, start: 0, dur: 10, highpass: 120, author: "Marcin Sołowiej", license: "CC BY-NC-SA 3.0" },
     wiki: "Armenian_gull", focus: "72% 40%",
     study: 4194049025, taxon: "Larus armenicus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["ZZO.G","arm_20240914","Z.AOZ","L935153","L935154","L935152","L935159","L935160"],
@@ -1017,6 +1067,7 @@ const ENTRIES = [
   {
     id: "gabbiano-avorio", name: "Gabbiano avorio", kind: "marino", color: "#a34a28", habitat: "Groenlandia e Mare Artico",
     fact: "È tutto bianco e vive tra i ghiacci dell'Artico. A volte segue gli orsi polari per mangiare gli avanzi.",
+    sound: { xc: 284132, start: 0.8, dur: 10, highpass: 120, author: "Claire Mazard", license: "CC BY-NC-SA 4.0" },
     wiki: "Ivory_gull", focus: "52% 50%", zoom: 2,
     study: 1123149708, taxon: "Pagophila eburnea", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["931013","931012","6296602","5103840","5127188","6296612","6296614","5127196"],
@@ -1025,6 +1076,7 @@ const ENTRIES = [
   {
     id: "gabbiano-codadirondine", name: "Gabbiano coda di rondine", kind: "marino", color: "#5472d3", habitat: "Isole Galápagos",
     fact: "È il gabbiano della notte: con i suoi grandi occhi pesca al buio! Fa il nido alle Galápagos.",
+    sound: { xc: 135242, start: 0.3, dur: 10, highpass: 120, author: "Roger Ahlman", license: "CC BY-NC-SA 3.0" },
     wiki: "Swallow-tailed_gull", focus: "22% 37%",
     study: 2989306200, taxon: "Creagrus furcatus", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["PC1","PC41"],
@@ -1033,6 +1085,7 @@ const ENTRIES = [
   {
     id: "gabbiano-corso", name: "Gabbiano corso", kind: "marino", color: "#8a5cc2", habitat: "Corsica e Sardegna",
     fact: "Ha il becco rosso e vive nel Mediterraneo, anche in Sardegna. Pesca spesso di notte.",
+    sound: { xc: 1101028, start: 2.3, dur: 10, highpass: 120, author: "Sergi Carreras", license: "CC BY-NC-SA 4.0" },
     wiki: "Audouin's_gull", focus: "36% 26%",
     study: 277815715, taxon: "Ichthyaetus audouinii", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["5045","5047","5054","5051","5050","5046","5040","5056"],
@@ -1041,6 +1094,7 @@ const ENTRIES = [
   {
     id: "gabbiano-del-caspio", name: "Gabbiano del Caspio", kind: "marino", color: "#2f8f5b", habitat: "Polonia e Germania",
     fact: "Il suo nome latino vuol dire \"che ride\": quando chiama sembra proprio una risata!",
+    sound: { xc: 641571, start: 3.2, dur: 10, highpass: 120, author: "Jacek Betleja", license: "CC BY-NC-SA 4.0" },
     wiki: "Caspian_gull", focus: "55% 28%",
     study: 1208105916, taxon: "Larus cachinnans", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Gucio","Alice"],
@@ -1049,6 +1103,7 @@ const ENTRIES = [
   {
     id: "gabbiano-di-sabine", name: "Gabbiano di Sabine", kind: "marino", color: "#a34a28", habitat: "Dall'Artico canadese ai mari del Sud",
     fact: "D'estate ha un cappuccio grigio. Dall'Artico vola fino ai mari del sud.",
+    sound: { xc: 185603, start: 0.6, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 4.0" },
     wiki: "Sabine's_gull", focus: "32% 32%",
     study: 304527187, taxon: "Xema sabini", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["CE","BX"],
@@ -1065,6 +1120,7 @@ const ENTRIES = [
   {
     id: "gabbiano-glauco", name: "Gabbiano glauco", kind: "marino", color: "#3a86c8", habitat: "Dalla Baia di Hudson al Pacifico",
     fact: "È uno dei gabbiani più grandi: chiarissimo, vive nel gelo dell'Artico.",
+    sound: { xc: 487683, start: 8.8, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Glaucous_gull", focus: "59% 48%",
     study: 1767692280, taxon: "Larus hyperboreus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["134773237","154752741","134773227","134773232","134773677"],
@@ -1073,6 +1129,7 @@ const ENTRIES = [
   {
     id: "gabbiano-reale-mediterraneo", name: "Gabbiano reale", kind: "marino", color: "#23889b", habitat: "Dalla Polonia all'Adriatico",
     fact: "È il gabbiano delle nostre città di mare: a Roma e a Venezia fa il nido perfino sui tetti!",
+    sound: { xc: 1149485, start: 0, dur: 10, highpass: 120, author: "Pere Josa", license: "CC BY-NC-SA 4.0" },
     wiki: "Yellow-legged_gull", focus: "54% 24%",
     study: 1724475305, taxon: "Larus michahellis", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Vistula-f"],
@@ -1081,6 +1138,7 @@ const ENTRIES = [
   {
     id: "gabbiano-reale-americano", name: "Gabbiano reale americano", kind: "marino", color: "#23889b", habitat: "Costa orientale di Canada e USA",
     fact: "Mangia di tutto, dai granchi agli avanzi. Per diventare bianco e grigio ci mette quattro anni.",
+    sound: { xc: 1021680, start: 9.7, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "American_herring_gull", focus: "34% 26%",
     study: 9299692009, taxon: "Larus smithsonianus", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["176717235","176717236","176717238","176717240","176717246","176717254","176717249","176717252"],
@@ -1089,6 +1147,7 @@ const ENTRIES = [
   {
     id: "gabbiano-roseo", name: "Gabbiano roseo", kind: "marino", color: "#c0436b", habitat: "Mediterraneo, dalla Camargue alla Tunisia",
     fact: "Ha il becco sottile e il petto con una sfumatura rosa. Fa il nido anche in Italia.",
+    sound: { xc: 1071557, start: 7.7, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },
     wiki: "Slender-billed_gull", focus: "60% 37%",
     study: 1552820885, taxon: "Chroicocephalus genei", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["Chroicocephalus genei [FRP-FS117886]","Chroicocephalus genei [FRP-FA70884]","Chroicocephalus genei [FRP-FS103790]","Chroicocephalus genei [FRP-FS103789]","CHRGEN_2024_[FRP-FS103788]","Chroicocephalus genei [FRP-FS117782]","CHRGEN_2024_[FRP-FS103787]","CHRGEN_2024_[FRP-FS117887]"],
@@ -1097,6 +1156,7 @@ const ENTRIES = [
   {
     id: "gabbiano-tridattilo", name: "Gabbiano tridattilo", kind: "marino", color: "#9b4f96", habitat: "Artico canadese",
     fact: "È un gabbiano di mare aperto che attacca il nido a minuscole sporgenze della scogliera.",
+    sound: { xc: 1000356, start: 1.9, dur: 10, highpass: 120, author: "Aku Kalliomäki", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-legged_kittiwake", focus: "32% 26%",
     study: 40008075, taxon: "Rissa tridactyla", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["16","19","22","24","20","18"],
@@ -1105,6 +1165,7 @@ const ENTRIES = [
   {
     id: "gallo-cedrone", name: "Gallo cedrone", kind: "uccello", color: "#7a6248", habitat: "Foresta Nera, Germania",
     fact: "In primavera il maschio apre la coda a ventaglio e fa un canto strano, che finisce come un tappo che salta. Vive anche sulle nostre Alpi.",
+    sound: { xc: 641111, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Western_capercaillie", focus: "30% 19%",
     study: 2924922, taxon: "Tetrao urogallus", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["1746 Hans Ruhestein","1028/664 Ruhestein 2010/2011","2188 Max Ruhestein","670 Krunkelbachhütte 2010","664 Fritz Ruhestein/Baiersbronn 2010","Heini MA0287 (eobs 7212)","668 Hans Bad Rippoldsau 2010","679 Krunkelbachhütte 2009"],
@@ -1113,6 +1174,7 @@ const ENTRIES = [
   {
     id: "garzetta-nivea", name: "Garzetta nivea", kind: "cicogna", color: "#7a6248", habitat: "Dal Kansas alla Florida, USA",
     fact: "Ha zampe nere e piedi gialli: li muove nell'acqua per far scappare i pesci dai nascondigli.",
+    sound: { xc: 780794, start: 0, dur: 10, highpass: 120, author: "Paul Driver", license: "CC BY-NC-SA 4.0" },
     wiki: "Snowy_egret", focus: "51% 21%",
     study: 17469219, taxon: "Egretta thula", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["SNEG1 42512 Texas 2","Small Egret Test 2","Small Egret Test1","SNEG2 42694 Texas 1"],
@@ -1138,6 +1200,7 @@ const ENTRIES = [
   {
     id: "gazza-marina", name: "Gazza marina", kind: "marino", color: "#7a6248", habitat: "Labrador, Canada",
     fact: "Sott'acqua \"vola\" con le ali. Il papà accompagna il piccolo in mare quando non sa ancora volare.",
+    sound: { xc: 764873, start: 9.1, dur: 10, highpass: 120, author: "Sergi Carreras", license: "CC BY-NC-SA 4.0" },
     wiki: "Razorbill", focus: "50% 15%",
     study: 1554008783, taxon: "Alca torda", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["R115","R174","R1312","R30","R114","R24"],
@@ -1146,6 +1209,7 @@ const ENTRIES = [
   {
     id: "germano-reale", name: "Germano reale", kind: "anatra", color: "#3a86c8", habitat: "Costa orientale degli USA",
     fact: "È l'anatra dei nostri laghetti. Il maschio ha la testa verde brillante; il \"qua qua\" forte lo fa la femmina!",
+    sound: { xc: 1176258, start: 3.6, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },
     wiki: "Mallard", focus: "53% 39%",
     study: 1509697502, taxon: "Anas platyrhynchos", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["MALL - 446","MALL - 454","MALL - 451","MALL - 459","MALL - 457","MALL - 450","MALL - 445","MALL - 447"],
@@ -1163,6 +1227,7 @@ const ENTRIES = [
   {
     id: "gheppio", name: "Gheppio", kind: "rapace", color: "#9b4f96", habitat: "Andalusia, Spagna",
     fact: "Sa stare fermo in aria come un elicottero per cercare i topolini. In Italia si vede spesso anche in città!",
+    sound: { xc: 1146961, start: 0, dur: 10, highpass: 120, author: "Dermot Breen", license: "CC BY-SA 4.0" },
     wiki: "Common_kestrel", focus: "41% 19%",
     study: 2970193504, taxon: "Falco tinnunculus", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["MX5061","MX8153","M15219","MX5893","MX5892","MX5900","MX4477","MX4476"],
@@ -1171,6 +1236,7 @@ const ENTRIES = [
   {
     id: "gheppio-australiano", name: "Gheppio australiano", kind: "rapace", color: "#7a6248", habitat: "Adelaide, Australia",
     fact: "È uno dei falchi più piccoli d'Australia e si ferma in aria a cercare cavallette e lucertole.",
+    sound: { xc: 396000, start: 0, dur: 9.8, highpass: 120, author: "Greg McLachlan", license: "CC BY-NC-SA 4.0" },
     wiki: "Nankeen_kestrel", focus: "50% 32%",
     study: 3416661275, taxon: "Falco cenchroides", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["11","7","6","12","5","4","10","1"],
@@ -1179,6 +1245,7 @@ const ENTRIES = [
   {
     id: "ghiandaia", name: "Ghiandaia", kind: "uccello", color: "#7a6248", habitat: "Boschi vicino a Marburgo, Germania",
     fact: "In autunno nasconde migliaia di ghiande: quelle che dimentica diventano querce! Vive anche in Italia.",
+    sound: { xc: 1096698, start: 6.1, dur: 10, highpass: 120, author: "Tero Linjama", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_jay", focus: "66% 26%",
     study: 1552174975, taxon: "Garrulus glandarius", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["6415110","6415112","6415109","6415115","6415114","6415113"],
@@ -1187,6 +1254,7 @@ const ENTRIES = [
   {
     id: "ghiandaia-marina", name: "Ghiandaia marina", kind: "uccello", color: "#5472d3", habitat: "Dalla Francia all'Africa",
     fact: "È azzurra come il cielo. In primavera il maschio fa le capriole in volo per farsi notare. Vive anche in Italia.",
+    sound: { xc: 805549, start: 6.3, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "European_roller", focus: "44% 21%",
     study: 1552820885, taxon: "Coracias garrulus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Coracias garrulus [FRP-GY224355]","Coracias garrulus [FRP-GY224408]","Coracias garrulus [FRP-GY188410]","Coracias garrulus [FRP-GY224415]","Coracias garrulus [FRP-GY224407]","Coracias garrulus [FRP-GY224427]","Coracias garrulus [FRP-GY224428]","Coracias garrulus [FRP-GY224429]"],
@@ -1195,6 +1263,7 @@ const ENTRIES = [
   {
     id: "girfalco", name: "Girfalco", kind: "rapace", color: "#b8860b", habitat: "Groenlandia",
     fact: "È il falco più grande del mondo e vive nell'Artico. Alcuni sono bianchi come la neve.",
+    sound: { xc: 1166841, start: 0.4, dur: 10, highpass: 120, author: "Lars Edenius", license: "CC BY-NC-SA 4.0" },
     wiki: "Gyrfalcon", focus: "54% 23%",
     study: 917906795, taxon: "Falco rusticolus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["35248","35249","05707","35258","36318","35259","36319","35257"],
@@ -1220,6 +1289,7 @@ const ENTRIES = [
   {
     id: "grifone-del-bengala", name: "Grifone del Bengala", kind: "rapace", color: "#2f8f5b", habitat: "Bangladesh",
     fact: "Una volta era comunissimo in Asia, poi una medicina data al bestiame lo ha quasi fatto sparire. Oggi si lavora per salvarlo.",
+    sound: { xc: 348100, start: 6, dur: 10, highpass: 120, author: "Jarmo Pirhonen", license: "CC BY-NC-SA 4.0" },
     wiki: "White-rumped_vulture", focus: "62% 60%", zoom: 1.9,
     study: 2425475445, taxon: "Gyps bengalensis", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["225441"],
@@ -1228,6 +1298,7 @@ const ENTRIES = [
   {
     id: "grifone-dell-himalaya", name: "Grifone dell'Himalaya", kind: "rapace", color: "#5472d3", habitat: "Himalaya, dal Bhutan al Tibet",
     fact: "Vola sopra le montagne più alte del mondo, dove l'aria è sottilissima.",
+    sound: { xc: 175964, start: 11.1, dur: 10, highpass: 120, author: "Tomas Carlberg", license: "CC BY-NC-SA 4.0" },
     wiki: "Himalayan_vulture", focus: "38% 25%",
     study: 182746263, taxon: "Gyps himalayensis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Thang Kaar Ngang Ka (4002)","Thang Kaar Jig Dor (4003)","Thang Kaar Palya (4009)","Thang Kaar Yoezer (4015)","Thang Kaar Dorje (4014)","Thang Kaar Dawa (4010)","Thang Kaar Soed Zang (3964)","Thang Kaar Om Zhin (3923)"],
@@ -1236,6 +1307,7 @@ const ENTRIES = [
   {
     id: "grifone-africano", name: "Grifone dorsobianco africano", kind: "rapace", color: "#a34a28", habitat: "Namibia e Botswana",
     fact: "Può mangiare fino a un chilo di carne in un minuto o due. Pulisce la savana e tiene lontane le malattie.",
+    sound: { xc: 661236, start: 0.4, dur: 10, highpass: 120, author: "Derek Solomon", license: "CC BY-NC-SA 4.0" },
     wiki: "White-backed_vulture", focus: "17% 17%",
     study: 259966228, taxon: "Gyps africanus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["vulture 7","vulture 15","vulture 14","vulture 9","vulture 10","vulture 3","vulture 1","vulture 13"],
@@ -1244,6 +1316,7 @@ const ENTRIES = [
   {
     id: "gru-americana", name: "Gru americana", kind: "gru", color: "#9b4f96", habitat: "Dalla Florida al Wisconsin, USA",
     fact: "Nel 1941 ne restavano poco più di 20 in tutto il mondo. Grazie agli scienziati oggi sono diverse centinaia.",
+    sound: { xc: 533637, start: 17.8, dur: 10, highpass: 120, author: "Sue Riffe", license: "CC BY-NC-SA 4.0" },
     wiki: "Whooping_crane", focus: "39% 19%",
     study: 1744814602, taxon: "Grus americana", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["14_11","71_16","65_15","6_15","31_16","3_14","36_17","13_12"],
@@ -1252,6 +1325,7 @@ const ENTRIES = [
   {
     id: "gru-antigone", name: "Gru antigone", kind: "gru", color: "#7a6248", habitat: "Cambogia e Vietnam",
     fact: "È l'uccello volante più alto del mondo: può arrivare a 1 metro e 80, come un adulto!",
+    sound: { xc: 454331, start: 0, dur: 10, highpass: 120, author: "Ross Gallardy", license: "CC BY-NC-SA 4.0" },
     wiki: "Sarus_crane", focus: "42% 17%",
     study: 47450376, taxon: "Grus antigone", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["4240-Coin","4237-Reng","4239-Hom","4235-Honda","4233-Jeb","4238-Kin","4234-Christel","4242-Sai"],
@@ -1260,6 +1334,7 @@ const ENTRIES = [
   {
     id: "gru-canadese", name: "Gru canadese", kind: "gru", color: "#23889b", habitat: "Dal Minnesota alla Florida, USA",
     fact: "In primavera centinaia di migliaia di gru si fermano tutte insieme lungo un fiume del Nebraska.",
+    sound: { xc: 1060753, start: 4.7, dur: 10, highpass: 120, author: "Don Profota", license: "CC BY-NC-SA 4.0" },
     wiki: "Sandhill_crane", focus: "34% 19%",
     study: 133810762, taxon: "Antigone canadensis", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["4A","0M","4J","4K","1K","2M","3E","1J"],
@@ -1268,6 +1343,7 @@ const ENTRIES = [
   {
     id: "gru", name: "Gru cenerina", kind: "gru", color: "#9b4f96", habitat: "Dalla Svezia alla Spagna",
     fact: "Le gru ballano: saltano, si inchinano e lanciano in aria rametti. In autunno passano anche sopra l'Italia!",
+    sound: { xc: 1161820, start: 3.6, dur: 10, highpass: 120, author: "Carlo Stagnoli Montagna", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_crane", focus: "27% 17%",
     study: 10722328, taxon: "Grus grus", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["7558","9456","9302572","9302534","9302570","9302466","9302538","9302470"],
@@ -1276,6 +1352,7 @@ const ENTRIES = [
   {
     id: "gru-collobianco", name: "Gru dal collo bianco", kind: "gru", color: "#c0436b", habitat: "Dalla Mongolia alla Cina",
     fact: "Ha un cerchio rosso intorno agli occhi. Le coppie cantano in duetto e danzano insieme.",
+    sound: { xc: 210440, start: 0, dur: 10, highpass: 120, author: "Phil Gregory", license: "CC BY-NC-SA 4.0" },
     wiki: "White-naped_crane", focus: "32% 15%",
     study: 233141114, taxon: "Grus vipio", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["52409530","27233186","27230893","27234135","27231081","27233947"],
@@ -1284,6 +1361,7 @@ const ENTRIES = [
   {
     id: "gru-collonero", name: "Gru dal collo nero", kind: "gru", color: "#c2571a", habitat: "Bhutan e Tibet",
     fact: "Vive sugli altopiani del Tibet. In Bhutan, quando arriva, le persone fanno una festa per lei.",
+    sound: { xc: 516276, start: 4.4, dur: 10, highpass: 120, author: "Rolf A. de By", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-necked_crane", focus: "58% 35%",
     study: 4124813, taxon: "Grus nigricollis", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Gang Ling","Zang Ling","Sam Taen Ling","Gaser Ling","Gaen Tro Ling","Yeshi Ling","Ugyen Ling","Losar Ling"],
@@ -1292,6 +1370,7 @@ const ENTRIES = [
   {
     id: "guaciaro", name: "Guaciaro", kind: "uccello", color: "#3a86c8", habitat: "Grotte del Venezuela",
     fact: "Vive nelle grotte e si orienta al buio con l'eco, come un pipistrello!",
+    sound: { xc: 440114, start: 0, dur: 8.5, highpass: 120, author: "Julián Alberto Rios Soto", license: "CC BY-NC-SA 4.0" },
     wiki: "Oilbird", focus: "30% 76%",
     study: 2930072, taxon: "Steatornis caripensis", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["#80198","#79931","#80017","#79913","#79929","#79915","#79933","#80009"],
@@ -1300,6 +1379,7 @@ const ENTRIES = [
   {
     id: "gufo-della-virginia", name: "Gufo della Virginia", kind: "gufo", color: "#c2571a", habitat: "Saint Louis, USA",
     fact: "I ciuffi che ha in testa non sono orecchie: sono solo piume!",
+    sound: { xc: 1040200, start: 0, dur: 10, highpass: 120, author: "Greg Irving", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_horned_owl", focus: "35% 28%",
     study: 1605024900, taxon: "Bubo virginianus", sensor: 653, gapHours: 12, maxSpeed: 90,
     tags: ["21FPBV001"],
@@ -1308,6 +1388,7 @@ const ENTRIES = [
   {
     id: "gufo-di-palude", name: "Gufo di palude", kind: "gufo", color: "#b8860b", habitat: "Dal Belgio al Nord Europa",
     fact: "È un gufo che vola spesso di giorno e fa il nido per terra, nell'erba.",
+    sound: { xc: 1102080, start: 11.1, dur: 8.9, highpass: 120, author: "Romain Bazire", license: "CC BY-NC-SA 4.0" },
     wiki: "Short-eared_owl", focus: "65% 41%",
     study: 1278021460, taxon: "Asio flammeus", sensor: 653, gapHours: 6, maxSpeed: 90,
     tags: ["H215006","H215010","H215014","H197179","H197182","H215015","H215017","H197221"],
@@ -1316,6 +1397,7 @@ const ENTRIES = [
   {
     id: "ninox-del-giappone", name: "Gufo falco settentrionale", kind: "gufo", color: "#c2571a", habitat: "Dal Giappone al Borneo",
     fact: "In Giappone il suo arrivo in primavera annuncia le foglie nuove. D'inverno migra verso sud.",
+    sound: { xc: 1040476, start: 2, dur: 10, highpass: 120, author: "Lars Lachmann", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_boobook", focus: "35% 17%",
     study: 7577228439, taxon: "Ninox japonica", sensor: 653, gapHours: 12, maxSpeed: 90,
     tags: ["8A-45106"],
@@ -1324,6 +1406,7 @@ const ENTRIES = [
   {
     id: "gufo-reale", name: "Gufo reale", kind: "gufo", color: "#b8860b", habitat: "Germania",
     fact: "È uno dei gufi più grandi del mondo. I suoi grandi occhi arancioni vedono benissimo di notte. Vive anche in Italia!",
+    sound: { xc: 1136087, start: 9.8, dur: 10, highpass: 120, author: "András Schmidt", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_eagle-owl", focus: "44% 18%",
     study: 3780829, taxon: "Bubo bubo", sensor: 653, gapHours: 6, maxSpeed: 90,
     tags: ["Eagle Owl eobs 1753 / DEW A0345","Eagle Owl eobs 3897 / DER PS29371","Eagle Owl eobs 3893 / DEW A1806","Eagle owl eobs 4848 / DEW A 1834","Eagle Owl eobs 3899 / DEW A1817","Eagle Owl eobs 3896 / DEW A1809","Eagle Owl eobs 3892 / DEW A1805","Eagle Owl eobs 3898 / DER PS29373"],
@@ -1332,6 +1415,7 @@ const ENTRIES = [
   {
     id: "ibis-bianco", name: "Ibis bianco americano", kind: "cicogna", color: "#9b4f96", habitat: "Florida, USA",
     fact: "Tasta il fango con il becco curvo per trovare i gamberi. In Florida passeggia anche nei giardini.",
+    sound: { xc: 518562, start: 0, dur: 10, highpass: 120, author: "Manuel Grosselet", license: "CC BY-NC-SA 4.0" },
     wiki: "American_white_ibis", focus: "32% 30%",
     study: 1031414292, taxon: "Eudocimus albus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["37_LKW04","43_LCS19","40_JB15","39_SWA18","38_JWC06","31_JB07","41_GP16","22_SWA03"],
@@ -1340,6 +1424,7 @@ const ENTRIES = [
   {
     id: "ibis-eremita", name: "Ibis eremita", kind: "cicogna", color: "#23889b", habitat: "Grünau, Austria",
     fact: "Era sparito dall'Europa centrale. Oggi gli scienziati gli insegnano la strada verso l'Italia volando con lui su un deltaplano a motore!",
+    sound: { xc: 361515, start: 1.7, dur: 10, highpass: 120, author: "José Carlos Sires y Eloisa Matheu", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_bald_ibis", focus: "12% 72%",
     study: 185780950, taxon: "Geronticus eremita", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Simon","Othello","Aleppo","Kleopatra","Khan","Ozzy","Taska","Schreckse"],
@@ -1356,6 +1441,7 @@ const ENTRIES = [
   {
     id: "labbo-codalunga", name: "Labbo codalunga", kind: "marino", color: "#b8860b", habitat: "Dall'Artico canadese all'Atlantico",
     fact: "D'estate nella tundra mangia i lemming, d'inverno vive in mezzo agli oceani del sud.",
+    sound: { xc: 1167680, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Long-tailed_jaeger", focus: "34% 30%",
     study: 1978859802, taxon: "Stercorarius longicaudus", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["0944-02518","0944-02507","0944-02511","0944-02516","0944-02525"],
@@ -1432,6 +1518,7 @@ const ENTRIES = [
   {
     id: "marzaiola-americana", name: "Marzaiola americana", kind: "anatra", color: "#c2571a", habitat: "Dalla Louisiana al Canada",
     fact: "È una delle prime anatre a partire in autunno: alcune arrivano fino in Sud America.",
+    sound: { xc: 257286, start: 1.4, dur: 10, highpass: 120, author: "John V. Moore", license: "CC BY-NC-SA 4.0" },
     wiki: "Blue-winged_teal", focus: "42% 21%",
     study: 446107870, taxon: "Anas discors", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["BWTE13S_131011","BWTE15S_135852","BWTE15S_135860","BWTE15S_135849","BWTE15S_135861","BWTE15S_135841","BWTE15S_135867","BWTE13S_131015"],
@@ -1440,6 +1527,7 @@ const ENTRIES = [
   {
     id: "merlo", name: "Merlo", kind: "uccello", color: "#4f8a3a", habitat: "Svizzera e Germania",
     fact: "Il maschio è nero con il becco arancione. Canta all'alba, prima di quasi tutti gli altri.",
+    sound: { xc: 1073251, start: 8.2, dur: 10, highpass: 120, author: "David Bissett", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_blackbird", focus: "22% 21%",
     study: 1280147897, taxon: "Turdus merula", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["h145191","h128504","h128465"],
@@ -1448,6 +1536,7 @@ const ENTRIES = [
   {
     id: "merlo-rugginoso", name: "Merlo rugginoso", kind: "uccello", color: "#b8860b", habitat: "Dal Canada al sud degli USA",
     fact: "In autunno le sue piume prendono il colore della ruggine. Vive nei boschi allagati.",
+    sound: { xc: 364516, start: 0, dur: 10, highpass: 120, author: "William Whitehead", license: "CC BY-NC-SA 4.0" },
     wiki: "Rusty_blackbird", focus: "18% 14%",
     study: 613825248, taxon: "Euphagus carolinus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["1677","1676","2137","40255"],
@@ -1465,6 +1554,7 @@ const ENTRIES = [
   {
     id: "moretta-americana", name: "Moretta americana minore", kind: "anatra", color: "#a34a28", habitat: "Dall'Alaska al Messico",
     fact: "È un'anatra tuffatrice: va sott'acqua a cercare vongole e lumache.",
+    sound: { xc: 284599, start: 2.5, dur: 10, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 4.0" },
     wiki: "Lesser_scaup", focus: "36% 30%",
     study: 1081716933, taxon: "Aythya affinis", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["1146-32150","1146-32144","1146-32146","1106-17919","1146-32147","1106-17924","1146-32141","1146-32143"],
@@ -1473,6 +1563,7 @@ const ENTRIES = [
   {
     id: "moretta-codona", name: "Moretta codona", kind: "anatra", color: "#4f8a3a", habitat: "Dall'Alaska al Giappone",
     fact: "Si tuffa fino a 60 metri: pochissime anatre vanno così in profondità.",
+    sound: { xc: 1013508, start: 5.6, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Long-tailed_duck", focus: "38% 49%",
     study: 1990733838, taxon: "Clangula hyemalis", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["LTDU_2002_6219","LTDU_2002_6215","LTDU_2002_6216","LTDU_2002_6218","LTDU_2002_6214","LTDU_2002_6227","LTDU_2004_1724","LTDU_2003_1702"],
@@ -1481,6 +1572,7 @@ const ENTRIES = [
   {
     id: "moriglione", name: "Moriglione", kind: "anatra", color: "#23889b", habitat: "Lago di Costanza, Germania",
     fact: "Il maschio ha la testa rossa e gli occhi rossi. D'inverno si vede sui laghi italiani.",
+    sound: { xc: 842377, start: 0.1, dur: 10, highpass: 120, author: "Paul Kelly", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_pochard", focus: "62% 30%",
     study: 2927282, taxon: "Aythya ferina", sensor: 653, gapHours: 0.25, maxSpeed: 120,
     tags: ["Common Pochard DER XJ12436"],
@@ -1498,6 +1590,7 @@ const ENTRIES = [
   {
     id: "mugnaiaccio", name: "Mugnaiaccio", kind: "marino", color: "#c0436b", habitat: "Mare del Nord, Germania",
     fact: "È il gabbiano più grande del mondo: ad ali aperte supera il metro e mezzo.",
+    sound: { xc: 1153660, start: 0.4, dur: 10, highpass: 120, author: "Aku Kalliomäki", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_black-backed_gull", focus: "35% 21%",
     study: 1007794443, taxon: "Larus marinus", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["GBBG-Foehr-2016-03","GBBG-Foehr-2016-04","GBBG-Foehr-2016-05","GBBG-Foehr-2016-06","GBBG-Foehr-2016-07","GBBG-Foehr-2016-02","GBBG-Foehr-2016-01"],
@@ -1514,6 +1607,7 @@ const ENTRIES = [
   {
     id: "nibbio-bruno", name: "Nibbio bruno", kind: "rapace", color: "#c0436b", habitat: "Stretto di Gibilterra",
     fact: "Decora il nido con pezzi di plastica e stoffa bianca per far vedere agli altri quanto è forte.",
+    sound: { xc: 972832, start: 1.7, dur: 10, highpass: 120, author: "Sam Hambly", license: "CC BY-NC-SA 4.0" },
     wiki: "Black_kite", focus: "35% 12%",
     study: 1402467516, taxon: "Milvus migrans", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["55","p11","52","48","36","20","63","28"],
@@ -1522,6 +1616,7 @@ const ENTRIES = [
   {
     id: "nibbio-chiocciolaio", name: "Nibbio delle chiocciole", kind: "rapace", color: "#a34a28", habitat: "Dal sud del Brasile all'Amazzonia",
     fact: "Mangia quasi soltanto lumache d'acqua: ha il becco a uncino fatto apposta per tirarle fuori dal guscio.",
+    sound: { xc: 358590, start: 13.8, dur: 7, highpass: 120, author: "Tulio Dornas", license: "CC BY-NC-SA 4.0" },
     wiki: "Snail_kite", focus: "48% 21%",
     study: 377236888, taxon: "Rostrhamus sociabilis", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["S26650","S26647 ","S32478","S32482","S26648","S32480","S32479","S32477"],
@@ -1530,6 +1625,7 @@ const ENTRIES = [
   {
     id: "nitticora", name: "Nitticora", kind: "cicogna", color: "#4f8a3a", habitat: "Da Chicago al Golfo del Messico",
     fact: "Pesca di notte con i suoi grandi occhi rossi. Vive anche in Italia, soprattutto vicino alle risaie.",
+    sound: { xc: 1157714, start: 11.3, dur: 8.8, highpass: 120, author: "Bernard hanus", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-crowned_night_heron", focus: "35% 28%",
     study: 2830157729, taxon: "Nycticorax nycticorax", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["A24","A23","A39","A26","A50","A32","A42","A40"],
@@ -1546,6 +1642,7 @@ const ENTRIES = [
   {
     id: "oca-canadese", name: "Oca canadese", kind: "oca", color: "#9b4f96", habitat: "Costa orientale degli USA",
     fact: "Vola in formazione a V: chi sta dietro fa meno fatica, e davanti si fanno i turni.",
+    sound: { xc: 1106616, start: 1.2, dur: 10, highpass: 120, author: "Molly Bell", license: "CC BY-NC-SA 4.0" },
     wiki: "Canada_goose", focus: "71% 61%",
     study: 1509697502, taxon: "Branta canadensis", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["CANG - 523","CANG - 534","CANG - 533","CANG - 524","CANG - 539","CANG - 529","CANG - 528","CANG - 538"],
@@ -1554,6 +1651,7 @@ const ENTRIES = [
   {
     id: "oca-colombaccio", name: "Oca colombaccio", kind: "oca", color: "#3a86c8", habitat: "Dall'Artico canadese al Pacifico",
     fact: "È grande quasi come un germano ed è l'oca più marina: mangia le erbe che crescono in mare.",
+    sound: { xc: 1058965, start: 0, dur: 10, highpass: 120, author: "Arjun Dutta", license: "CC BY-NC-SA 4.0" },
     wiki: "Brant_goose", focus: "36% 34%",
     study: 1518377, taxon: "Branta bernicla", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["59137","59135","59133","59144","59142","59130","59132","59129"],
@@ -1562,6 +1660,7 @@ const ENTRIES = [
   {
     id: "oca-dell-orinoco", name: "Oca dell'Orinoco", kind: "oca", color: "#2f8f5b", habitat: "Dal Perù alla Bolivia",
     fact: "Vive lungo i fiumi del Sud America e fa il nido nei buchi degli alberi.",
+    sound: { xc: 264362, start: 1.9, dur: 10, highpass: 120, author: "Paul Coopmans", license: "CC BY-NC-SA 4.0" },
     wiki: "Orinoco_goose", focus: "30% 12%",
     study: 6981683, taxon: "Neochen jubata", sensor: 653, gapHours: 1, maxSpeed: 120,
     tags: ["GBFemale1","GBMale1"],
@@ -1570,6 +1669,7 @@ const ENTRIES = [
   {
     id: "oca-di-hutchins", name: "Oca di Hutchins", kind: "oca", color: "#8a5cc2", habitat: "Dal Giappone alle isole Curili",
     fact: "Sembra un'oca canadese in miniatura, con il becco piccolino e la voce più acuta.",
+    sound: { xc: 1049720, start: 6, dur: 10, highpass: 120, author: "Ed Pandolfino", license: "CC BY-NC-SA 4.0" },
     wiki: "Cackling_goose", focus: "36% 32%",
     study: 6428591553, taxon: "Branta hutchinsii", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["ACG001","ACG002"],
@@ -1578,6 +1678,7 @@ const ENTRIES = [
   {
     id: "oca-facciabianca", name: "Oca facciabianca", kind: "oca", color: "#5472d3", habitat: "Dalla Scozia alle Svalbard",
     fact: "Fa il nido sulle scogliere: i pulcini, piccolissimi, si buttano giù e atterrano sul loro piumino!",
+    sound: { xc: 1046681, start: 6.3, dur: 10, highpass: 120, author: "Uku Paal", license: "CC BY-NC-SA 4.0" },
     wiki: "Barnacle_goose", focus: "29% 19%",
     study: 31888520, taxon: "Branta leucopsis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["170563","78378","64687","33953","86828","86824","186827","178199"],
@@ -1586,6 +1687,7 @@ const ENTRIES = [
   {
     id: "oca-granaiola", name: "Oca granaiola", kind: "oca", color: "#a34a28", habitat: "Dalla Finlandia a Novaja Zemlja",
     fact: "Si chiama così perché d'inverno le piacciono i campi coltivati, dove cerca semi e piantine.",
+    sound: { xc: 1168175, start: 5.3, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Bean_goose", focus: "21% 17%",
     study: 1415844328, taxon: "Anser fabalis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["X32","X15","X27","X28","X26","X12.1","X21","X23"],
@@ -1594,6 +1696,7 @@ const ENTRIES = [
   {
     id: "oca-imperatore", name: "Oca imperatore", kind: "oca", color: "#a34a28", habitat: "Alaska e mare di Bering",
     fact: "Vive quasi solo in Alaska e in Siberia, e d'inverno sta sulle spiagge a mangiare molluschi.",
+    sound: { xc: 185373, start: 0, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 4.0" },
     wiki: "Emperor_goose", focus: "42% 29%",
     study: 1350186061, taxon: "Chen canagica", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["91J_2003_YK3_6320","5N7_2003_YK3_40166","6N7_2003_YK3_40159","3N5_2003_YK3_40015","1N7_2003_YK3_40156","28A_2003_YK3_40161","X69_2003_YK3_39590","5N2_2003_YK3_40164"],
@@ -1602,6 +1705,7 @@ const ENTRIES = [
   {
     id: "oca-indiana", name: "Oca indiana", kind: "oca", color: "#7a6248", habitat: "Dal Kirghizistan all'India",
     fact: "È una scalatrice volante: attraversa l'Himalaya a più di 7.000 metri!",
+    sound: { xc: 1024864, start: 8.5, dur: 10, highpass: 120, author: "Richard E. Webster", license: "CC BY-NC-SA 4.0" },
     wiki: "Bar-headed_goose", focus: "31% 14%",
     study: 446487, taxon: "Anser indicus", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["14554F","14553F","14550E","14545F","14553H"],
@@ -1610,6 +1714,7 @@ const ENTRIES = [
   {
     id: "oca-lombardella", name: "Oca lombardella", kind: "oca", color: "#3a86c8", habitat: "Dalla Germania all'Artico russo",
     fact: "Ha la fronte bianca e la pancia a strisce. Le famiglie viaggiano insieme dalla Siberia.",
+    sound: { xc: 1089177, start: 9.6, dur: 10, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Greater_white-fronted_goose", focus: "66% 59%",
     study: 133992043, taxon: "Anser albifrons", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["3084","79694","716","720","3097","727","72413","3271"],
@@ -1618,6 +1723,7 @@ const ENTRIES = [
   {
     id: "oca-selvatica", name: "Oca selvatica", kind: "oca", color: "#c2571a", habitat: "Lago di Neusiedl, Austria",
     fact: "È la nonna delle oche di fattoria. I pulcini seguono il primo essere che vedono quando nascono.",
+    sound: { xc: 1184121, start: 0, dur: 10, highpass: 120, author: "Julien Birard", license: "CC BY-NC-SA 4.0" },
     wiki: "Greylag_goose", focus: "69% 13%",
     study: 505156776, taxon: "Anser anser", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["X05-DA0195r Mitzi","X00-DA0044r Flo","X17-DA0348r Patschi","X03-DA0192r Andi","X04-DA0193r Michi","X08-DA0181r Dani","X12-DA0171r Gretl","X01-DA0045r Willi"],
@@ -1626,6 +1732,7 @@ const ENTRIES = [
   {
     id: "oca-zamperosee", name: "Oca zamperosee", kind: "oca", color: "#4f8a3a", habitat: "Dalla Danimarca alle Svalbard",
     fact: "Le sue zampe sono davvero rosa! D'estate fa il nido nell'Artico.",
+    sound: { xc: 1179118, start: 0.5, dur: 10, highpass: 120, author: "Sam Hambly", license: "CC BY-NC-SA 4.0" },
     wiki: "Pink-footed_goose", focus: "71% 21%",
     study: 49535504, taxon: "Anser brachyrhynchus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["105863","105859","105861","105860","105864","105862","115282","115281"],
@@ -1642,6 +1749,7 @@ const ENTRIES = [
   {
     id: "orchetto-marino", name: "Orchetto marino", kind: "anatra", color: "#b8860b", habitat: "Coste dell'Alaska",
     fact: "Il maschio è tutto nero con una macchia gialla sul becco. Passa l'inverno in mare, in grandi gruppi.",
+    sound: { xc: 1106666, start: 0, dur: 10, highpass: 120, author: "Petter Westberg", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_scoter", focus: "42% 49%",
     study: 1023074898, taxon: "Melanitta nigra", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["BLSC_32930_2007","BLSC_36415_2007","BLSC_11522_2005","BLSC_11009_2005","BLSC_11005_2005","BLSC_11001_2004","BLSC_36414_2005","BLSC_05876_2005"],
@@ -1650,6 +1758,7 @@ const ENTRIES = [
   {
     id: "orco-marino", name: "Orco marino", kind: "anatra", color: "#7a6248", habitat: "Mar Baltico",
     fact: "È nera con una virgola bianca vicino all'occhio. Ingoia le cozze intere, con tutto il guscio!",
+    sound: { xc: 511805, start: 0, dur: 10, highpass: 120, author: "Patrik Åberg", license: "CC BY-NC-SA 4.0" },
     wiki: "Velvet_scoter", focus: "50% 48%", zoom: 1.9,
     study: 6432602888, taxon: "Melanitta fusca", sensor: 653, gapHours: 2, maxSpeed: 120,
     tags: ["Hävringe scoter 2025:1","Hävringe scoter 2025:2","Hävringe scoter 2025:4","Hävringe scoter 2025:3"],
@@ -1658,6 +1767,7 @@ const ENTRIES = [
   {
     id: "orco-marino-dagli-occhiali", name: "Orco marino dagli occhiali", kind: "anatra", color: "#23889b", habitat: "Dall'Alaska alla California",
     fact: "Ha il becco colorato di bianco, rosso e giallo, e si tuffa in mezzo alle onde.",
+    sound: { xc: 452393, start: 0, dur: 10, highpass: 120, author: "Bruce Lagerquist", license: "CC BY-NC-SA 4.0" },
     wiki: "Surf_scoter", focus: "36% 39%",
     study: 861839307, taxon: "Melanitta perspicillata", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["SUSC2009_700201","SUSC2008_700826","SUSC2009_700205","SUSC2008_700818","SUSC2005_782052","SUSC2008_700831","SUSC2006_782451","SUSC2009_700161"],
@@ -1675,6 +1785,7 @@ const ENTRIES = [
   {
     id: "parrocchetto-dal-collare", name: "Parrocchetto dal collare", kind: "uccello", color: "#5472d3", habitat: "Gand, Belgio",
     fact: "È un pappagallo verde arrivato dall'Asia e dall'Africa. Oggi vive libero anche nei parchi di Roma!",
+    sound: { xc: 1142621, start: 4.2, dur: 10, highpass: 120, author: "Susanne Kuijpers", license: "CC BY-NC-SA 4.0" },
     wiki: "Rose-ringed_parakeet", focus: "68% 28%",
     study: 9343041295, taxon: "Psittacula krameri", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["rrp_20250820"],
@@ -1683,6 +1794,7 @@ const ENTRIES = [
   {
     id: "passero-corona-dorata", name: "Passero dalla corona dorata", kind: "uccello", color: "#c0436b", habitat: "Alaska",
     fact: "Ha una striscia gialla sulla testa come una corona. Ogni inverno ritrova gli stessi amici.",
+    sound: { xc: 347902, start: 0.2, dur: 10, highpass: 120, author: "Jim Holmes", license: "CC BY-NC-SA 4.0" },
     wiki: "Golden-crowned_sparrow", focus: "71% 34%",
     study: 3225293084, taxon: "Zonotrichia atricapilla", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["P","J","I","M","K","N","C","O"],
@@ -1691,6 +1803,7 @@ const ENTRIES = [
   {
     id: "pavoncella", name: "Pavoncella", kind: "limicolo", color: "#2f8f5b", habitat: "Dai Paesi Bassi alla Spagna",
     fact: "Ha un ciuffo sottile in testa e in primavera fa acrobazie incredibili nel cielo.",
+    sound: { xc: 1153215, start: 0.5, dur: 10, highpass: 120, author: "Arjun Dutta", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_lapwing", focus: "36% 30%",
     study: 1448409403, taxon: "Vanellus vanellus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Joris","Jorn","Driezum","Lekkum","Dokkum","Wyns","Buitenpost","Kollumerpomp"],
@@ -1733,6 +1846,7 @@ const ENTRIES = [
   {
     id: "pedionomo", name: "Pedionomo", kind: "uccello", color: "#c0436b", habitat: "Praterie di Victoria, Australia",
     fact: "È un uccellino rarissimo delle praterie australiane, senza parenti stretti. La femmina è più colorata del maschio.",
+    sound: { xc: 1024916, start: 5.4, dur: 10, highpass: 120, author: "Gregor Smith", license: "CC BY-NC-SA 4.0" },
     wiki: "Plains-wanderer", focus: "58% 45%", zoom: 1.7,
     study: 8828410463, taxon: "Pedionomus torquatus", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["0F25","10C6"],
@@ -1741,6 +1855,7 @@ const ENTRIES = [
   {
     id: "pellicano-bianco", name: "Pellicano bianco", kind: "marino", color: "#c0436b", habitat: "Da Israele al Sudan",
     fact: "I pellicani pescano in squadra: formano un semicerchio e spingono i pesci tutti insieme.",
+    sound: { xc: 1083380, start: 0, dur: 9, highpass: 120, author: "David Darrell-Lambert", license: "CC BY-NC-SA 4.0" },
     wiki: "Great_white_pelican", focus: "56% 17%",
     study: 914913822, taxon: "Pelecanus onocrotalus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["2584","3686","3675","3716","3680","3677","3685","3714"],
@@ -1749,6 +1864,7 @@ const ENTRIES = [
   {
     id: "pellicano-bruno", name: "Pellicano bruno", kind: "marino", color: "#a34a28", habitat: "Golfo del Messico",
     fact: "Si tuffa in mare dall'alto e nella sacca del becco raccoglie anche dieci litri d'acqua!",
+    sound: { xc: 357928, start: 0, dur: 10, highpass: 120, author: "Judith PRIAM", license: "CC BY-NC-SA 4.0" },
     wiki: "Brown_pelican", focus: "57% 36%",
     study: 296027617, taxon: "Pelecanus occidentalis", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["AU40","SM67","CH19","AU47","FE73","RA51","RAJ23","FE77"],
@@ -1757,6 +1873,7 @@ const ENTRIES = [
   {
     id: "pernice-di-mare", name: "Pernice di mare", kind: "limicolo", color: "#a34a28", habitat: "Dalla Camargue all'Africa",
     fact: "È un uccello di riva che caccia gli insetti in volo, come una rondine.",
+    sound: { xc: 996336, start: 6.3, dur: 10, highpass: 120, author: "Manusan", license: "CC BY-NC-SA 4.0" },
     wiki: "Collared_pratincole", focus: "36% 46%",
     study: 1552820885, taxon: "Glareola pratincola", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["GLAPRA_2024_[FRP-JA787022]","GLAPRA_2024_[FRP-JA787032]","Glareola pratincola [FRP-JA787033]","Glareola pratincola [FRP-JA787029]","Glareola pratincola [FRP-JA787031]","Glareola pratincola [FRP-JA787027]","Glareola pratincola [FRP-JA787028]"],
@@ -1765,6 +1882,7 @@ const ENTRIES = [
   {
     id: "petrello-antartico", name: "Petrello antartico", kind: "marino", color: "#3a86c8", habitat: "Antartide",
     fact: "Fa il nido sulle montagne dell'Antartide, anche a 200 chilometri dal mare.",
+    sound: { xc: 305318, start: 52.7, dur: 7.7, highpass: 120, author: "Stein Ø. Nilsen", license: "CC BY-NC-SA 4.0" },
     wiki: "Antarctic_petrel", focus: "33% 45%",
     study: 180290122, taxon: "Thalassoica antarctica", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["4181878","4182101","4182164","4165857","4182403","4165872","4155779","4165864"],
@@ -1781,6 +1899,7 @@ const ENTRIES = [
   {
     id: "pettirosso-americano", name: "Pettirosso americano", kind: "uccello", color: "#8a5cc2", habitat: "Dal Canada all'Alaska",
     fact: "Le sue uova sono di un azzurro così bello che ha dato il nome a un colore.",
+    sound: { xc: 1102118, start: 6.4, dur: 10, highpass: 120, author: "Greg Irving", license: "CC BY-NC-SA 4.0" },
     wiki: "American_robin", focus: "57% 27%",
     study: 136953438, taxon: "Turdus migratorius", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["Hippy","Twitter","Twitter17","Star","Robbie","Sky","615","Paul"],
@@ -1789,6 +1908,7 @@ const ENTRIES = [
   {
     id: "piccione-plumbeo", name: "Piccione plumbeo", kind: "uccello", color: "#3a86c8", habitat: "Brasile",
     fact: "Vive in alto nelle foreste del Sud America: è più facile sentirlo che vederlo.",
+    sound: { xc: 709637, start: 1.6, dur: 10, highpass: 120, author: "Ron Overholtz", license: "CC BY-NC-SA 4.0" },
     wiki: "Plumbeous_pigeon", focus: "50% 45%", zoom: 1.9,
     study: 395654442, taxon: "Patagioenas plumbea", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["N30609 XMXX","N30608 XMXX"],
@@ -1797,6 +1917,7 @@ const ENTRIES = [
   {
     id: "pinguino-del-fiordland", name: "Pinguino del Fiordland", kind: "pinguino", color: "#5472d3", habitat: "Nuova Zelanda e Oceano Antartico",
     fact: "Ha due sopracciglia gialle e vive nella foresta della Nuova Zelanda! In pochi mesi nuota per migliaia di chilometri.",
+    sound: { xc: 973955, start: 0, dur: 10, highpass: 120, author: "Raphaël SANE", license: "CC BY-NC-SA 4.0" },
     wiki: "Fiordland_penguin", focus: "52% 50%", zoom: 2.4,
     study: 691598094, taxon: "Eudyptes pachyrhynchus", sensor: 82798, gapHours: 6, maxSpeed: 12,
     tags: ["JH63355","WH63346","WH63340","HC63331","HC63337","WH63341","WH63343","WH63345"],
@@ -1805,6 +1926,7 @@ const ENTRIES = [
   {
     id: "pinguino-di-adelia", name: "Pinguino di Adelia", kind: "pinguino", color: "#9b4f96", habitat: "Terra Adelia, Antartide",
     fact: "Costruisce il nido con i sassolini, e ogni tanto li ruba ai vicini!",
+    sound: { xc: 782576, start: 8.4, dur: 10, highpass: 120, author: "王自堃", license: "CC BY-NC-SA 4.0" },
     wiki: "Adélie_penguin", focus: "48% 27%",
     study: 1375204238, taxon: "Pygoscelis adeliae", sensor: 653, gapHours: 2, maxSpeed: 20,
     tags: ["2016_A2b","2016_B2b","2016_D2b","2016_C2b","2016_F2b","2016_J2b","2016_H2b","2012_GG"],
@@ -1813,6 +1935,7 @@ const ENTRIES = [
   {
     id: "pinguino-di-humboldt", name: "Pinguino di Humboldt", kind: "pinguino", color: "#b8860b", habitat: "Costa del Cile",
     fact: "Questo pinguino vive al caldo, tra Perù e Cile, vicino al deserto. Però il mare lì è bello fresco.",
+    sound: { xc: 520046, start: 9.6, dur: 10, highpass: 120, author: "Cristian Pinto", license: "CC BY-NC-SA 4.0" },
     wiki: "Humboldt_penguin", focus: "42% 23%",
     study: 5371230531, taxon: "Spheniscus humboldti", sensor: 653, gapHours: 1, maxSpeed: 20,
     tags: ["CH-A4-35_Payaso","CH-A4-41_Pequena","CH-A4-29_Betty","CH-A5-16_Arana","CH-W-18_Vendetta","CH-A5-04_Terco","CH-W-19_Pasta","CH-A4-39_Calmita"],
@@ -1821,6 +1944,7 @@ const ENTRIES = [
   {
     id: "piovanello-degli-scogli", name: "Piovanello degli scogli", kind: "limicolo", color: "#4f8a3a", habitat: "Dall'Alaska al Messico",
     fact: "Corre sugli scogli in mezzo agli spruzzi, ma fa il nido in cima alle montagne dell'Alaska.",
+    sound: { xc: 140485, start: 5.3, dur: 10, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 3.0" },
     wiki: "Surfbird", focus: "39% 71%",
     study: 3945977313, taxon: "Calidris virgata", sensor: 653, gapHours: 2, maxSpeed: 120,
     tags: ["Purl","Yoke","Declan","Skein","Kitchener"],
@@ -1829,6 +1953,7 @@ const ENTRIES = [
   {
     id: "piovanello-maggiore", name: "Piovanello maggiore", kind: "limicolo", color: "#5472d3", habitat: "Spiagge della Florida, USA",
     fact: "Prima dei grandi viaggi raddoppia quasi il suo peso, e il suo stomaco si rimpicciolisce!",
+    sound: { xc: 1000308, start: 4.1, dur: 10, highpass: 120, author: "Aku Kalliomäki", license: "CC BY-NC-SA 4.0" },
     wiki: "Red_knot", focus: "65% 24%",
     study: 3512638819, taxon: "Calidris canutus", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["1352-23547","1392-23535","1322-28107","1392-23536","1392-23537","1392-23545","1392-23574","1392-23555"],
@@ -1888,6 +2013,7 @@ const ENTRIES = [
   {
     id: "piro-piro-codalunga", name: "Piro piro codalunga", kind: "limicolo", color: "#9b4f96", habitat: "Dal Kansas all'Argentina",
     fact: "È parente degli uccelli di spiaggia, ma vive nei prati. Il suo canto sembra un fischio di meraviglia!",
+    sound: { xc: 432598, start: 0.7, dur: 10, highpass: 120, author: "Logan McLeod", license: "CC BY-NC-SA 4.0" },
     wiki: "Upland_sandpiper", focus: "46% 17%",
     study: 176770813, taxon: "Bartramia longicauda", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["JBCC_1","Konza_1","Konza_2","Westover_1"],
@@ -1896,6 +2022,7 @@ const ENTRIES = [
   {
     id: "piro-piro-fulvo", name: "Piro piro fulvo", kind: "limicolo", color: "#9b4f96", habitat: "Dall'Uruguay all'Alaska",
     fact: "I maschi ballano alzando un'ala per volta, come se facessero ciao!",
+    sound: { xc: 997531, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Buff-breasted_sandpiper", focus: "71% 40%",
     study: 1128676353, taxon: "Tryngites subruficollis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["ak_175237","txs_175226","txs_175185","ur_172763","txs_175230","ak_175235","ak_172767","txs_175239"],
@@ -1904,6 +2031,7 @@ const ENTRIES = [
   {
     id: "pittima-marmorizzata", name: "Pittima marmorizzata", kind: "limicolo", color: "#9b4f96", habitat: "Dal Canada al Messico",
     fact: "Ha un becco lungo, rosa alla base e nero in punta, perfetto per cercare cibo nella sabbia.",
+    sound: { xc: 185545, start: 4, dur: 10, highpass: 120, author: "Richard E. Webster", license: "CC BY-NC-SA 4.0" },
     wiki: "Marbled_godwit", focus: "45% 30%",
     study: 1097938025, taxon: "Limosa fedoa", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["MAGO_EC","MAGO_CU","MAGO_EK","MAGO_CC","MAGO_EP","MAGO_EE","MAGO_CX"],
@@ -1912,6 +2040,7 @@ const ENTRIES = [
   {
     id: "pittima-minore", name: "Pittima minore", kind: "limicolo", color: "#3a86c8", habitat: "Dalla Nuova Zelanda all'Alaska",
     fact: "È la maratoneta dei cieli: vola dall'Alaska alla Nuova Zelanda senza fermarsi mai, per più di 11.000 chilometri!",
+    sound: { xc: 1005162, start: 4.2, dur: 10, highpass: 120, author: "Lars Edenius", license: "CC BY-NC-SA 4.0" },
     wiki: "Bar-tailed_godwit", focus: "41% 26%",
     study: 1718959411, taxon: "Limosa lapponica", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["BARG_Y3","BARG_C0","BARG_Z0","BARG_H0","BARG_C7","BARG_E5","BARG_A9","BARG_E8"],
@@ -1920,6 +2049,7 @@ const ENTRIES = [
   {
     id: "pittima-reale", name: "Pittima reale", kind: "limicolo", color: "#7a6248", habitat: "Dal Portogallo all'Islanda",
     fact: "È l'uccello nazionale dei Paesi Bassi. Ama i prati bagnati e le risaie.",
+    sound: { xc: 1141116, start: 6.5, dur: 10, highpass: 120, author: "Tomasz Kułakowski", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-tailed_godwit", focus: "37% 27%",
     study: 1552820885, taxon: "Limosa limosa", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["Barge à queue noire Tagus mars24 [Portugal]","Limosa limosa (adult male Belarus)"],
@@ -1928,6 +2058,7 @@ const ENTRIES = [
   {
     id: "piviere-montano", name: "Piviere montano", kind: "limicolo", color: "#2f8f5b", habitat: "Dal Colorado al Texas, USA",
     fact: "Nonostante il nome non vive in montagna, ma nelle grandi praterie americane.",
+    sound: { xc: 131896, start: 0, dur: 8.9, highpass: 120, author: "Dan Lane", license: "CC BY-NC-SA 3.0" },
     wiki: "Mountain_plover", focus: "48% 23%",
     study: 1165647238, taxon: "Charadrius montanus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["1713-39969","1383-02779","1803-24329","2003-85470","1383-02774","1803-24136","1803-24347","1713-39965"],
@@ -1936,6 +2067,7 @@ const ENTRIES = [
   {
     id: "piviere-tortolino", name: "Piviere tortolino", kind: "limicolo", color: "#b8860b", habitat: "Dalla Camargue al Marocco",
     fact: "È il papà che cova le uova e cresce i pulcini. La femmina è più colorata!",
+    sound: { xc: 1153881, start: 6.3, dur: 10, highpass: 120, author: "Håkan Johansson", license: "CC BY-NC-SA 4.0" },
     wiki: "Eurasian_dotterel", focus: "25% 23%",
     study: 1552820885, taxon: "Charadrius morinellus", sensor: 653, gapHours: 6, maxSpeed: 120,
     tags: ["Charadrius morinellus [FRP-JA618043]","Charadrius morinellus [FRP-JA744334]","Charadrius morinellus [FRP-JA618038]","Charadrius morinellus [FRP-JA618039]","Charadrius morinellus [FRP-JA618033]","Charadrius morinellus [FRP-JA618035]","Charadrius morinellus [FRP-JA744340]","Charadrius morinellus [FRP-JA744337]"],
@@ -1944,6 +2076,7 @@ const ENTRIES = [
   {
     id: "pivieressa", name: "Pivieressa", kind: "limicolo", color: "#5472d3", habitat: "Dalla Germania alla Siberia",
     fact: "D'estate ha la pancia nera, d'inverno è grigia. Fa il nido nell'Artico.",
+    sound: { xc: 1105912, start: 1.3, dur: 10, highpass: 120, author: "Thierry THOMAS", license: "CC BY-NC-SA 4.0" },
     wiki: "Grey_plover", focus: "56% 30%",
     study: 533575900, taxon: "Pluvialis squatarola", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["Magnus","Yanis","Emma","113999","Alba","114001","113998","113996"],
@@ -1952,6 +2085,7 @@ const ENTRIES = [
   {
     id: "poiana-alilarghe", name: "Poiana alilarghe", kind: "rapace", color: "#c0436b", habitat: "Dal Canada al Sud America",
     fact: "In autunno viaggia in stormi di migliaia di poiane che girano insieme nell'aria calda, come in un pentolone.",
+    sound: { xc: 933601, start: 0, dur: 10, highpass: 120, author: "Thomas Magarian", license: "CC BY-NC-SA 4.0" },
     wiki: "Broad-winged_hawk", focus: "19% 8%",
     study: 28691134, taxon: "Buteo platypterus", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["Seguin","Catherine","Largo","Potts","Muskoka","Skatutakee","Kathleen","Stuart"],
@@ -1960,6 +2094,7 @@ const ENTRIES = [
   {
     id: "poiana-calzata", name: "Poiana calzata", kind: "rapace", color: "#2f8f5b", habitat: "Dalla Norvegia alla Russia",
     fact: "Ha le zampe coperte di piume fino alle dita, come calzettoni di lana per il freddo del Nord.",
+    sound: { xc: 665963, start: 0.2, dur: 10, highpass: 120, author: "Lars Edenius", license: "CC BY-NC-SA 4.0" },
     wiki: "Rough-legged_buzzard", focus: "48% 42%", zoom: 1.9,
     study: 944655375, taxon: "Buteo lagopus", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["126632"],
@@ -1968,6 +2103,7 @@ const ENTRIES = [
   {
     id: "poiana-codabianca", name: "Poiana codabianca", kind: "rapace", color: "#8a5cc2", habitat: "Israele e Medio Oriente",
     fact: "Ha le zampe lunghe e vive nelle zone asciutte e sassose, dove caccia roditori e lucertole.",
+    sound: { xc: 1078341, start: 9.3, dur: 10, highpass: 120, author: "Mischa Keijmel", license: "CC BY-NC-SA 4.0" },
     wiki: "Long-legged_buzzard", focus: "51% 34%",
     study: 34551859, taxon: "Buteo rufinus", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["2180","2181","2177","2143","2184","1672","1677","1676"],
@@ -1976,6 +2112,7 @@ const ENTRIES = [
   {
     id: "poiana-di-swainson", name: "Poiana di Swainson", kind: "rapace", color: "#b8860b", habitat: "Sacramento, California",
     fact: "Ogni anno vola dal Nord America all'Argentina e ritorno: circa 20.000 chilometri!",
+    sound: { xc: 468974, start: 0, dur: 10, highpass: 120, author: "Bruce Lagerquist", license: "CC BY-NC-SA 4.0" },
     wiki: "Swainson's_hawk", focus: "72% 17%",
     study: 164144882, taxon: "Buteo swainsoni", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["105930","105928","105922","105936","117527","105927","105921","105935"],
@@ -1984,6 +2121,7 @@ const ENTRIES = [
   {
     id: "poiana-golabianca", name: "Poiana golabianca", kind: "rapace", color: "#8a5cc2", habitat: "Ande, dall'Argentina all'Ecuador",
     fact: "È una poiana misteriosa delle Ande: proprio i trasmettitori hanno aiutato a scoprire dove passa l'inverno.",
+    sound: { xc: 500696, start: 8.8, dur: 8.1, highpass: 120, author: "Gonzalo Labarrera Valdivieso", license: "CC BY-NC-SA 4.0" },
     wiki: "White-throated_hawk", focus: "34% 43%",
     study: 125221, taxon: "Buteo albigula", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["72350","72349","BA1"],
@@ -2017,6 +2155,7 @@ const ENTRIES = [
   {
     id: "pulcinella-di-mare", name: "Pulcinella di mare", kind: "marino", color: "#2f8f5b", habitat: "Labrador, Canada",
     fact: "Nel becco colorato può portare anche dieci pesciolini tutti insieme!",
+    sound: { xc: 663986, start: 0, dur: 10, highpass: 120, author: "Stein Ø. Nilsen", license: "CC BY-NC-SA 4.0" },
     wiki: "Atlantic_puffin", focus: "53% 21%",
     study: 1554008783, taxon: "Fratercula arctica", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["A26","A23"],
@@ -2034,6 +2173,7 @@ const ENTRIES = [
   {
     id: "rallo-reale", name: "Rallo reale", kind: "uccello", color: "#7a6248", habitat: "Paludi della Louisiana, USA",
     fact: "È magro e stretto, così passa tra le canne senza farle muovere.",
+    sound: { xc: 383659, start: 1.2, dur: 10, highpass: 120, author: "Eric Hough", license: "CC BY-NC-SA 4.0" },
     wiki: "King_rail", focus: "36% 12%",
     study: 4739876185, taxon: "Rallus elegans", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["KIRA 5691","KIRA 572","KIRA 5741","KIRA 036","KIRA 041","KIRA 040","KIRA 045","KIRA 0441"],
@@ -2051,6 +2191,7 @@ const ENTRIES = [
   {
     id: "re-degli-edredoni", name: "Re degli edredoni", kind: "anatra", color: "#a34a28", habitat: "Dall'Alaska alla Siberia",
     fact: "Il maschio ha una corona arancione sul becco e la testa azzurra. Vive nei mari ghiacciati.",
+    sound: { xc: 696420, start: 0, dur: 10, highpass: 120, author: "Stein Ø. Nilsen", license: "CC BY-NC-SA 4.0" },
     wiki: "King_eider", focus: "62% 36%",
     study: 213511247, taxon: "Somateria spectabilis", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["1587-59819","1587-59822","1587-59813","1587-59815","1797-65299","1587-59816","1587-59810","1587-59820"],
@@ -2059,6 +2200,7 @@ const ENTRIES = [
   {
     id: "re-di-quaglie", name: "Re di quaglie", kind: "uccello", color: "#a34a28", habitat: "Dal Belgio ai Balcani",
     fact: "Il suo nome latino è il verso che fa: \"crex crex\", tutta la notte!",
+    sound: { xc: 1145673, start: 1.1, dur: 10, highpass: 120, author: "Théo Treels", license: "CC BY-NC-SA 4.0" },
     wiki: "Corn_crake", focus: "49% 17%",
     study: 9058311756, taxon: "Crex crex", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["E464123","E464115","E464116","E464117","E464122","E464118"],
@@ -2075,6 +2217,7 @@ const ENTRIES = [
   {
     id: "rondine", name: "Rondine", kind: "uccello", color: "#2f8f5b", habitat: "Colorado, USA",
     fact: "Pesa come tre monete, ma ogni anno vola fino in Africa e ritorna allo stesso nido.",
+    sound: { xc: 1104148, start: 3.8, dur: 10, highpass: 120, author: "Thierry THOMAS", license: "CC BY-NC-SA 4.0" },
     wiki: "Barn_swallow", focus: "22% 26%",
     study: 2660463330, taxon: "Hirundo rustica", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["2850-57550","2640-97385","2850-57556","2640-97370","2850-57612","2850-57853","2850-57610","2850-57558"],
@@ -2083,6 +2226,7 @@ const ENTRIES = [
   {
     id: "rondine-purpurea", name: "Rondine purpurea", kind: "uccello", color: "#9b4f96", habitat: "Tra Bolivia e Brasile",
     fact: "In gran parte del Nord America fa il nido solo nelle casette preparate dalle persone.",
+    sound: { xc: 758696, start: 1.6, dur: 10, highpass: 120, author: "Bruce Lagerquist", license: "CC BY-NC-SA 4.0" },
     wiki: "Purple_martin", focus: "62% 23%",
     study: 1910442974, taxon: "Progne subis", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["A022"],
@@ -2133,6 +2277,7 @@ const ENTRIES = [
   {
     id: "sgarza-ciuffetto", name: "Sgarza ciuffetto", kind: "cicogna", color: "#9b4f96", habitat: "Dalla Camargue all'Africa",
     fact: "Da ferma è color sabbia, ma appena vola diventa tutta bianca, come per magia.",
+    sound: { xc: 955187, start: 0.4, dur: 10, highpass: 120, author: "GABRIEL LEITE", license: "CC BY-NC-SA 4.0" },
     wiki: "Squacco_heron", focus: "38% 45%",
     study: 1552820885, taxon: "Ardeola ralloides", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["ARDRAL_2023_[FRP-FA70861]","Ardeola ralloides [FRP-FA63869]","Ardeola ralloides [FRP-EA677487]","Ardeola ralloides [FRP-EA677479]","Ardeola ralloides [FRP-FA70854]","Ardeola ralloides [FRP-FA63874]","Ardeola ralloides [FRP-FA63870]","Ardeola ralloides [FRP-FA63875]"],
@@ -2141,6 +2286,7 @@ const ENTRIES = [
   {
     id: "smergo-maggiore", name: "Smergo maggiore", kind: "anatra", color: "#3a86c8", habitat: "Dalla Scozia alla Norvegia",
     fact: "Ha il becco con i dentini per tenere i pesci. I piccoli viaggiano sulla schiena della mamma!",
+    sound: { xc: 1028625, start: 6.9, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_merganser", focus: "70% 35%",
     study: 2526306516, taxon: "Mergus merganser", sensor: 653, gapHours: 2, maxSpeed: 120,
     tags: ["HW93665","HW93668","HW93669","HW93666","HW63970","HT96740","HW93661","HW93664"],
@@ -2149,6 +2295,7 @@ const ENTRIES = [
   {
     id: "sparviere-di-cooper", name: "Sparviere di Cooper", kind: "rapace", color: "#a34a28", habitat: "Saint Louis, USA",
     fact: "Insegue le prede a tutta velocità in mezzo ai rami, facendo lo slalom tra gli alberi.",
+    sound: { xc: 944418, start: 9.6, dur: 10, highpass: 120, author: "Scott Crabtree", license: "CC BY-NC-SA 4.0" },
     wiki: "Cooper's_hawk", focus: "83% 32%",
     study: 1605024900, taxon: "Accipiter cooperii", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["24FPAC001"],
@@ -2157,6 +2304,7 @@ const ENTRIES = [
   {
     id: "sparviere-giapponese", name: "Sparviere giapponese", kind: "rapace", color: "#4f8a3a", habitat: "Isola di Okinawa, Giappone",
     fact: "È un rapace piccolissimo, poco più grande di un merlo, ma attraversa il mare per migrare.",
+    sound: { xc: 127892, start: 4.8, dur: 10, highpass: 120, author: "yann muzika", license: "CC BY-NC-SA 3.0" },
     wiki: "Japanese_sparrowhawk", focus: "61% 31%",
     study: 2116900796, taxon: "Accipiter gularis", sensor: 653, gapHours: 2, maxSpeed: 120,
     tags: ["5395","5376"],
@@ -2165,6 +2313,7 @@ const ENTRIES = [
   {
     id: "sparviere-levantino", name: "Sparviere levantino", kind: "rapace", color: "#8a5cc2", habitat: "Dall'Armenia all'Africa",
     fact: "A differenza degli altri sparvieri viaggia in grandi stormi, tutti insieme verso l'Africa.",
+    sound: { xc: 1134976, start: 0.2, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Levant_sparrowhawk", focus: "54% 17%",
     study: 14703885, taxon: "Accipiter brevipes", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["Tatev","Adam"],
@@ -2181,6 +2330,7 @@ const ENTRIES = [
   {
     id: "sterna-artica", name: "Sterna artica", kind: "marino", color: "#c0436b", habitat: "Nuova Scozia, Canada",
     fact: "È la campionessa dei viaggi: ogni anno va dall'Artico all'Antartide e ritorno. Vede più luce del sole di tutti!",
+    sound: { xc: 1176898, start: 11.6, dur: 10, highpass: 120, author: "Sonothèque ADVL", license: "CC0" },
     wiki: "Arctic_tern", focus: "69% 45%",
     study: 9726822648, taxon: "Sterna paradisaea", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["AT82401","AT31086","AT82546","AT82552","AT82549","AT82548","AT82551","AT82555"],
@@ -2189,6 +2339,7 @@ const ENTRIES = [
   {
     id: "sterna-comune", name: "Sterna comune", kind: "marino", color: "#3a86c8", habitat: "Isole del New Hampshire, USA",
     fact: "La chiamano rondine di mare. Il maschio regala un pesciolino alla femmina per conquistarla.",
+    sound: { xc: 1157508, start: 0, dur: 10, highpass: 120, author: "Lionel FREDERIC", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_tern", focus: "31% 32%",
     study: 9022680555, taxon: "Sterna hirundo", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["48764","48770","48693","48771","48765","48743","48767","48692"],
@@ -2197,6 +2348,7 @@ const ENTRIES = [
   {
     id: "sterna-di-dougall", name: "Sterna di Dougall", kind: "marino", color: "#a34a28", habitat: "Nuova Scozia, Canada",
     fact: "In primavera il petto diventa un po' rosa. Ha la coda lunghissima.",
+    sound: { xc: 785031, start: 10.6, dur: 10, highpass: 120, author: "Carlos Pereira", license: "CC BY-NC-SA 4.0" },
     wiki: "Roseate_tern", focus: "70% 32%",
     study: 1623435186, taxon: "Sterna dougallii", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["rt19","rt15","rt30","rt22","rt14","rt21","rt17"],
@@ -2205,6 +2357,7 @@ const ENTRIES = [
   {
     id: "sterna-maggiore", name: "Sterna maggiore", kind: "marino", color: "#2f8f5b", habitat: "Dalla Svezia all'Africa",
     fact: "È la sterna più grande del mondo. I genitori accompagnano i giovani per tutto il primo viaggio.",
+    sound: { xc: 1071684, start: 8.8, dur: 10, highpass: 120, author: "C PAL", license: "CC BY-NC-SA 4.0" },
     wiki: "Caspian_tern", focus: "25% 21%",
     study: 1575973021, taxon: "Hydroprogne caspia", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["AC71","AA20","F9H","FA05","A50","AC75","A4Y","AC77"],
@@ -2213,6 +2366,7 @@ const ENTRIES = [
   {
     id: "sterna-scura", name: "Sterna scura", kind: "marino", color: "#9b4f96", habitat: "Seychelles, Oceano Indiano",
     fact: "Dopo aver lasciato il nido può restare in volo sull'oceano per anni, senza mai posarsi a terra!",
+    sound: { xc: 820930, start: 7.9, dur: 10, highpass: 120, author: "Manceau Lionel", license: "CC BY-NC-SA 4.0" },
     wiki: "Sooty_tern", focus: "48% 34%",
     study: 1543123177, taxon: "Onychoprion fuscatus", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["Sooty70b","Sooty57b","Sooty58b","DT89223","Sooty21b","Sooty58a","Sooty9a","DT89218"],
@@ -2221,6 +2375,7 @@ const ENTRIES = [
   {
     id: "strolaga-beccogiallo", name: "Strolaga beccogiallo", kind: "marino", color: "#9b4f96", habitat: "Dall'Alaska al Giappone",
     fact: "È la strolaga più grande. Fa il nido sui laghi della tundra ed è bravissima a pescare.",
+    sound: { xc: 1148194, start: 0, dur: 10, highpass: 120, author: "Seth Beaudreault (Toolik Field Station)", license: "CC BY-NC-SA 4.0" },
     wiki: "Yellow-billed_loon", focus: "46% 54%",
     study: 506737915, taxon: "Gavia adamsii", sensor: 82798, gapHours: 24, maxSpeed: 100,
     tags: ["YB08_32951","YB08_36405","YB10_57013","YB12_57012","YB02_32936","YB02_32933","YB07_32936","YB02_36404"],
@@ -2229,6 +2384,7 @@ const ENTRIES = [
   {
     id: "strolaga-minore", name: "Strolaga minore", kind: "marino", color: "#c2571a", habitat: "Dalla Carolina del Nord al Canada",
     fact: "D'estate ha la gola rossa. A terra cammina male, ma sott'acqua è velocissima.",
+    sound: { xc: 1157240, start: 6, dur: 10, highpass: 120, author: "Teet Sirotkin", license: "CC BY-SA 4.0" },
     wiki: "Red-throated_loon", focus: "39% 36%",
     study: 3168030668, taxon: "Gavia stellata", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["1367-19546","1587-50829","1587-50822","2017-14910","1587-50820","1367-19555","0767-05229","1367-19517"],
@@ -2237,6 +2393,7 @@ const ENTRIES = [
   {
     id: "struzzo", name: "Struzzo", kind: "struzzo", color: "#5472d3", habitat: "Ciad",
     fact: "È l'uccello più grande del mondo. Non vola, ma corre a 70 chilometri all'ora!",
+    sound: { xc: 845938, start: 0, dur: 4.5, highpass: 120, author: "Michael Chiappone", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_ostrich", focus: "38% 11%",
     study: 1671751878, taxon: "Struthio camelus", sensor: 653, gapHours: 12, maxSpeed: 60, homeKm: 80,
     tags: ["605","604","608","611","606","610","603","602"],
@@ -2245,6 +2402,7 @@ const ENTRIES = [
   {
     id: "allodola-dei-prati", name: "Sturnella orientale", kind: "uccello", color: "#8a5cc2", habitat: "Dal Wisconsin al sud degli USA",
     fact: "Ha il petto giallo con una V nera, come un maglione elegante.",
+    sound: { xc: 1176755, start: 8.2, dur: 10, highpass: 120, author: "Manuel Grosselet", license: "CC BY-NC-SA 4.0" },
     wiki: "Eastern_meadowlark", focus: "54% 36%",
     study: 369184377, taxon: "Sturnella magna", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["EAME.McCoy.146684","EAME.PAX.146700","EAME.Riley.146692","EAME.PAX.146691","EAME.JBCC.158655","EAME.McCoy.146698","EAME.McCoy.146685"],
@@ -2253,6 +2411,7 @@ const ENTRIES = [
   {
     id: "succiacapre-americano", name: "Succiacapre americano", kind: "uccello", color: "#4f8a3a", habitat: "Dal Canada al Brasile",
     fact: "Vola al tramonto a bocca spalancata, come un retino per gli insetti.",
+    sound: { xc: 1022363, start: 1.3, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_nighthawk", focus: "72% 31%",
     study: 399353330, taxon: "Chordeiles minor", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["806","98","795","31","4","109","26","46"],
@@ -2261,6 +2420,7 @@ const ENTRIES = [
   {
     id: "succiacapre-orientale", name: "Succiacapre orientale", kind: "uccello", color: "#b8860b", habitat: "Dagli USA all'America Centrale",
     fact: "Di notte ripete il suo nome inglese, \"whip-poor-will\", anche centinaia di volte di fila!",
+    sound: { xc: 844255, start: 5.5, dur: 10, highpass: 120, author: "Sue Riffe", license: "CC BY-NC-SA 4.0" },
     wiki: "Eastern_whip-poor-will", focus: "22% 41%",
     study: 1895314026, taxon: "Antrostomus vociferus", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["135292246","135292244","135292229","137257710","135292243","135292239","265153330","135292245"],
@@ -2269,6 +2429,7 @@ const ENTRIES = [
   {
     id: "sula-bassana", name: "Sula bassana", kind: "marino", color: "#4f8a3a", habitat: "Costa orientale di USA e Canada",
     fact: "Si tuffa a 100 chilometri all'ora! Sotto la pelle ha dei cuscinetti d'aria, come airbag.",
+    sound: { xc: 1076663, start: 3.3, dur: 10, highpass: 120, author: "Kelle Moreau", license: "CC BY-NC-SA 4.0" },
     wiki: "Northern_gannet", focus: "69% 68%",
     study: 3168000943, taxon: "Morus bassanus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["1078-62755","0968-87730","1078-62764","1078-62759","1078-62619","1108-07020","1078-62765","0968-87715"],
@@ -2277,6 +2438,7 @@ const ENTRIES = [
   {
     id: "sula-del-peru", name: "Sula del Perù", kind: "marino", color: "#c2571a", habitat: "Costa del Perù",
     fact: "Vive in colonie enormi sulle isole del Perù, dove la sua cacca veniva raccolta come fertilizzante prezioso.",
+    sound: { xc: 727034, start: 4, dur: 10, highpass: 120, author: "Cristian Pinto Fernandez", license: "CC BY-NC-SA 4.0" },
     wiki: "Peruvian_booby", focus: "61% 15%",
     study: 5549752586, taxon: "Sula variegata", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["G04PEBO_37_20191119","G02PEBO_21_20181126-190020","G14PEBO_G37_20181129-090717","G03PEBO_01_20181126-190204","G13PEBO_38_20181128-180248","G01PEBO_31_20181125-152024","A06PEBO_17112019_A105","G24PEBO_20191124_A156"],
@@ -2285,6 +2447,7 @@ const ENTRIES = [
   {
     id: "sula-fosca", name: "Sula fosca", kind: "marino", color: "#a34a28", habitat: "Isola di Ascensione, Atlantico",
     fact: "È marrone con la pancia bianchissima. Tiene le uova al caldo con i piedi!",
+    sound: { xc: 927122, start: 0, dur: 10, highpass: 120, author: "JAYRSON ARAUJO DE OLIVEIRA", license: "CC BY-NC-SA 4.0" },
     wiki: "Brown_booby", focus: "32% 14%",
     study: 1531481854, taxon: "Sula leucogaster", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["BrwnBo261E6A","BrBo2ED2CD","BrBo6E7A92","BrwnBo35FF5C","BrBo6DD5C4"],
@@ -2293,6 +2456,7 @@ const ENTRIES = [
   {
     id: "sula-mascherata", name: "Sula mascherata", kind: "marino", color: "#3a86c8", habitat: "Isola di Ascensione, Atlantico",
     fact: "È la sula più grande e ha una mascherina scura sulla faccia.",
+    sound: { xc: 233858, start: 6.5, dur: 10, highpass: 120, author: "Daniel Danckwerts", license: "CC BY-NC-SA 4.0" },
     wiki: "Masked_booby", focus: "64% 17%",
     study: 1531481854, taxon: "Sula dactylatra", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["MaBo38E14C","MaBo5706BD","MaBo35F306"],
@@ -2301,6 +2465,7 @@ const ENTRIES = [
   {
     id: "tacchino-selvatico", name: "Tacchino selvatico", kind: "uccello", color: "#7a6248", habitat: "Saint Louis, USA",
     fact: "Sembra pesante, ma sa volare: di notte dorme sugli alberi!",
+    sound: { xc: 575583, start: 0, dur: 10, highpass: 120, author: "Richard E. Webster", license: "CC BY-NC-SA 4.0" },
     wiki: "Wild_turkey", focus: "48% 41%",
     study: 1605024900, taxon: "Meleagris gallopavo", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["24FPMG001"],
@@ -2318,6 +2483,7 @@ const ENTRIES = [
   {
     id: "tantalo-americano", name: "Tantalo americano", kind: "cicogna", color: "#b8860b", habitat: "Dalla Georgia alla Florida, USA",
     fact: "Pesca tenendo il becco aperto nell'acqua: quando un pesce lo tocca, lo chiude in un lampo.",
+    sound: { xc: 149640, start: 7.1, dur: 10, highpass: 120, author: "Paul Marvin", license: "CC BY-NC-SA 3.0" },
     wiki: "Wood_stork", focus: "50% 17%",
     study: 1448377103, taxon: "Mycteria americana", sensor: 653, gapHours: 24, maxSpeed: 110,
     tags: ["407800","1134430","1134360","1134370","407700","1134390","1134420","407680"],
@@ -2343,6 +2509,7 @@ const ENTRIES = [
   {
     id: "tarabusino", name: "Tarabusino", kind: "cicogna", color: "#c0436b", habitat: "Camargue, Francia",
     fact: "È uno degli aironi più piccoli: si arrampica sulle canne e, se ha paura, si allunga e resta immobile.",
+    sound: { xc: 1188425, start: 19.1, dur: 10, highpass: 120, author: "Ernesto Occhiato", license: "CC BY-NC-SA 4.0" },
     wiki: "Little_bittern", focus: "35% 21%",
     study: 1552820885, taxon: "Ixobrychus minutus", sensor: 653, gapHours: 6, maxSpeed: 110,
     tags: ["IXOMIN_2024_[FRP-FA70871]","Ixobrychus minutus [FRP-FA70864]","Ixobrychus minutus [FRP-FA70878]","Ixobrychus minutus [FRP-FA70874]","Ixobrychus minutus [FRP-FA70872]","Ixobrychus minutus [FRP-FA70873]","Ixobrychus minutus [FRP-FA70876]","Ixobrychus minutus [FRP-FA63894]"],
@@ -2351,6 +2518,7 @@ const ENTRIES = [
   {
     id: "tarabuso-americano", name: "Tarabuso americano", kind: "cicogna", color: "#5472d3", habitat: "Dal Minnesota alla Florida, USA",
     fact: "Il suo richiamo sembra una pompa dell'acqua! Per nascondersi punta il becco al cielo e ondeggia come le canne.",
+    sound: { xc: 1013532, start: 0, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "American_bittern", focus: "39% 17%",
     study: 438644854, taxon: "Botaurus lentiginosus", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["ab_2057","ab_2039","ab_2061","ab_2097","ab_2065","ab_mcf4","ab_9406","ab_mcf5"],
@@ -2391,6 +2559,7 @@ const ENTRIES = [
   {
     id: "tordo-di-bicknell", name: "Tordo di Bicknell", kind: "uccello", color: "#3a86c8", habitat: "Dal Vermont ai Caraibi",
     fact: "Fa il nido solo sulle cime di alcune montagne del Nord America e d'inverno va ai Caraibi.",
+    sound: { xc: 1014540, start: 8.7, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Bicknell's_thrush", focus: "82% 58%",
     study: 2282953625, taxon: "Catharus bicknelli", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["282179107","282179190","234124629","282179213","234124794","282179208","282179115","282179262"],
@@ -2399,6 +2568,7 @@ const ENTRIES = [
   {
     id: "tortora-selvatica", name: "Tortora selvatica", kind: "uccello", color: "#c0436b", habitat: "Dal Mediterraneo all'Africa",
     fact: "Il suo canto è un dolce \"tur tur\". È l'unica tortora europea che migra fino in Africa.",
+    sound: { xc: 1092999, start: 8.5, dur: 10, highpass: 120, author: "Steven Van Garsse", license: "CC BY-NC-SA 4.0" },
     wiki: "European_turtle_dove", focus: "55% 40%",
     study: 3413045568, taxon: "Streptopelia turtur", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["Greece 2024_8","SP_Menorca 2024_3","SP_Menorca 2025_1","CZP_HN7160_F","SP_Menorca 2025_4","CZP_HN5211","Malta 2024_1","SP_Menorca 2025_11"],
@@ -2407,6 +2577,7 @@ const ENTRIES = [
   {
     id: "totano-semipalmato", name: "Totano semipalmato", kind: "limicolo", color: "#7a6248", habitat: "Dal Canada al Brasile",
     fact: "Fermo sembra tutto grigio, ma quando apre le ali appare una grande striscia bianca.",
+    sound: { xc: 651136, start: 6.7, dur: 10, highpass: 120, author: "Paul Driver", license: "CC BY-NC-SA 4.0" },
     wiki: "Willet", focus: "52% 24%",
     study: 3667138447, taxon: "Tringa semipalmata", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["884-01625","884-01619","884-01622","884-01623","884-01621","884-01620","884-01614","884-01624"],
@@ -2415,6 +2586,7 @@ const ENTRIES = [
   {
     id: "totano-zampegialle", name: "Totano zampegialle minore", kind: "limicolo", color: "#5472d3", habitat: "Dall'Alaska all'Argentina",
     fact: "Ha le zampe giallo limone. Dal Canada e dall'Alaska vola fino in Sud America.",
+    sound: { xc: 1013367, start: 7.2, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
     wiki: "Lesser_yellowlegs", focus: "32% 50%",
     study: 543061768, taxon: "Tringa flavipes", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["HY","A73","A61","16A","PH","A65","A77","A66"],
@@ -2431,6 +2603,7 @@ const ENTRIES = [
   {
     id: "tucano-carenato", name: "Tucano carenato", kind: "uccello", color: "#a34a28", habitat: "Gamboa, Panama",
     fact: "Il suo becco arcobaleno è enorme ma leggerissimo, perché dentro è quasi vuoto.",
+    sound: { xc: 453811, start: 9.6, dur: 10, highpass: 120, author: "Will Sweet", license: "CC BY-NC-SA 4.0" },
     wiki: "Keel-billed_toucan", focus: "30% 30%",
     study: 2931895, taxon: "Ramphastos sulfuratus", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["#80048","#80171","#80173","#80177"],
@@ -2439,6 +2612,7 @@ const ENTRIES = [
   {
     id: "tucano-di-swainson", name: "Tucano di Swainson", kind: "uccello", color: "#4f8a3a", habitat: "Gamboa, Panama",
     fact: "Usa il becco anche per rinfrescarsi: fa uscire il calore come un termosifone.",
+    sound: { xc: 1180967, start: 3.1, dur: 10, highpass: 120, author: "Juan Freile", license: "CC BY-NC-SA 4.0" },
     wiki: "Yellow-throated_toucan", focus: "61% 25%",
     study: 2931895, taxon: "Ramphastos swainsonii", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["#80046","#80175"],
@@ -2447,6 +2621,7 @@ const ENTRIES = [
   {
     id: "uria", name: "Uria", kind: "marino", color: "#5472d3", habitat: "Alaska e mare di Bering",
     fact: "Il suo uovo è a punta, così sulla scogliera è più stabile. Si tuffa anche a 100 metri!",
+    sound: { xc: 872484, start: 0.5, dur: 10, highpass: 120, author: "Sven Normant", license: "CC BY-NC-SA 4.0" },
     wiki: "Common_murre", focus: "66% 13%",
     study: 1207331095, taxon: "Uria aalge", sensor: 82798, gapHours: 6, maxSpeed: 100,
     tags: ["COMU_574_1995_LCF_20005","COMU_580_1995_TCF_20001","COMU_578_1995_TCM_7916","COMU_604_1996_LIS_5851","COMU_579_1995_TCF_7876","COMU_576_1995_LCF_7903","COMU_577_1995_TCM_7901","COMU_602_1996_LIS_7888"],
@@ -2455,6 +2630,7 @@ const ENTRIES = [
   {
     id: "uria-di-brunnich", name: "Uria di Brünnich", kind: "marino", color: "#b8860b", habitat: "Stretto di Hudson, Canada",
     fact: "È l'uccello volante che fa più fatica a volare, ma sott'acqua è un campione: supera i 100 metri di profondità.",
+    sound: { xc: 141227, start: 0, dur: 10, highpass: 120, author: "Andrew Spencer", license: "CC BY-NC-SA 3.0" },
     wiki: "Thick-billed_murre", focus: "24% 34%",
     study: 10006517, taxon: "Uria lomvia", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["996-92360","996-92035","996-92357","996-92351","996-92373","996-92375","996-92355","996-92372"],
@@ -2463,6 +2639,7 @@ const ENTRIES = [
   {
     id: "uria-nera", name: "Uria nera", kind: "marino", color: "#8a5cc2", habitat: "Irlanda del Nord",
     fact: "È tutta nera con una macchia bianca sulle ali e ha le zampe rosso fuoco.",
+    sound: { xc: 788209, start: 6.2, dur: 10, highpass: 120, author: "Paul Kelly", license: "CC BY-NC-SA 4.0" },
     wiki: "Black_guillemot", focus: "52% 29%",
     study: 1727177831, taxon: "Cepphus grylle", sensor: 653, gapHours: 0.25, maxSpeed: 110,
     tags: ["E3C","E9C","E2C","E8C","E6C","P8B","P13C"],
@@ -2471,6 +2648,7 @@ const ENTRIES = [
   {
     id: "urietta-antica", name: "Urietta antica", kind: "marino", color: "#3a86c8", habitat: "Isole Haida Gwaii, Canada",
     fact: "A due o tre giorni di vita i pulcini corrono di notte fino al mare, dove i genitori li chiamano.",
+    sound: { xc: 803907, start: 1.1, dur: 10, highpass: 120, author: "Fernando del Valle", license: "CC BY-NC-SA 4.0" },
     wiki: "Ancient_murrelet", focus: "61% 24%",
     study: 1895716931, taxon: "Synthliboramphus antiquus", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["131397553","155300547","131357896","155300538","131357880","131382900","155300529","131397554"],

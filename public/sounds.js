@@ -379,6 +379,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1045561"
   },
+  "airone-rosso": {
+    "file": "airone-rosso.mp3",
+    "v": "c17d3d",
+    "note": "",
+    "author": "Esperanza Poveda",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1075636"
+  },
   "airone-tricolore": {
     "file": "airone-tricolore.mp3",
     "v": "13241a",
@@ -423,6 +432,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1086528"
+  },
+  "anastomo-asiatico": {
+    "file": "anastomo-asiatico.mp3",
+    "v": "f9cc7b",
+    "note": "",
+    "author": "Jue Lei",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1179803"
   },
   "anatra-nera": {
     "file": "anatra-nera.mp3",
@@ -478,6 +496,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/800871"
   },
+  "aquila-pescatrice-panciabianca": {
+    "file": "aquila-pescatrice-panciabianca.mp3",
+    "v": "12cd2d",
+    "note": "",
+    "author": "Greg Irving",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/345588"
+  },
   "aquila-rapace": {
     "file": "aquila-rapace.mp3",
     "v": "0c2a9a",
@@ -513,6 +540,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/723475"
+  },
+  "avocetta": {
+    "file": "avocetta.mp3",
+    "v": "894808",
+    "note": "",
+    "author": "Manuel Grosselet",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1153366"
   },
   "avvoltoio-nero": {
     "file": "avvoltoio-nero.mp3",
@@ -586,6 +622,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1086087"
   },
+  "beccaccino": {
+    "file": "beccaccino.mp3",
+    "v": "7d2e39",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1168373"
+  },
   "beccapesci": {
     "file": "beccapesci.mp3",
     "v": "a96a35",
@@ -621,6 +666,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1180179"
+  },
+  "berta-minore": {
+    "file": "berta-minore.mp3",
+    "v": "cf06ce",
+    "note": "",
+    "author": "Egidio Fulco",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/360725"
   },
   "berta-minore-atlantica": {
     "file": "berta-minore-atlantica.mp3",
@@ -667,6 +721,24 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/607750"
   },
+  "bucero-coronato": {
+    "file": "bucero-coronato.mp3",
+    "v": "af2988",
+    "note": "",
+    "author": "Bo Shunqi 薄顺奇",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1180559"
+  },
+  "bucero-trombettiere": {
+    "file": "bucero-trombettiere.mp3",
+    "v": "c2965b",
+    "note": "",
+    "author": "Faansie Peacock",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/323374"
+  },
   "bufalo-indiano": {
     "file": "bufalo-indiano.mp3",
     "v": "43f713",
@@ -676,6 +748,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/249871642"
   },
+  "calliope": {
+    "file": "calliope.mp3",
+    "v": "4bbe36",
+    "note": "",
+    "author": "Bram Piot",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1075938"
+  },
   "camoscio": {
     "file": "camoscio.mp3",
     "v": "8bfa25",
@@ -684,6 +765,15 @@ export const SOUNDS = {
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/15486090"
+  },
+  "canapiglia": {
+    "file": "canapiglia.mp3",
+    "v": "ad3acc",
+    "note": "",
+    "author": "Thomas G. Graves",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/201284"
   },
   "cane": {
     "file": "cane.mp3",
@@ -712,6 +802,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/251576919"
   },
+  "avvoltoio-egiziano": {
+    "file": "avvoltoio-egiziano.mp3",
+    "v": "5b61ec",
+    "note": "",
+    "author": "Eduardo Realinho",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/654205"
+  },
   "capra": {
     "file": "capra.mp3",
     "v": "58aa20",
@@ -720,6 +819,24 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/139498822"
+  },
+  "caracara-striato": {
+    "file": "caracara-striato.mp3",
+    "v": "c48f09",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/254439"
+  },
+  "cavaliere-d-italia": {
+    "file": "cavaliere-d-italia.mp3",
+    "v": "d2f30c",
+    "note": "",
+    "author": "Manuel Grosselet",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1146908"
   },
   "mustang": {
     "file": "mustang.mp3",
@@ -757,6 +874,51 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/185526690"
   },
+  "chiurlo-maggiore": {
+    "file": "chiurlo-maggiore.mp3",
+    "v": "ab46cd",
+    "note": "",
+    "author": "Pablo Guillemaud",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1189136"
+  },
+  "chiurlo-piccolo": {
+    "file": "chiurlo-piccolo.mp3",
+    "v": "105a8a",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1167789"
+  },
+  "cicogna-nera": {
+    "file": "cicogna-nera.mp3",
+    "v": "3f3c9a",
+    "note": "",
+    "author": "Francesco Sottile",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/980027"
+  },
+  "cicogna-orientale": {
+    "file": "cicogna-orientale.mp3",
+    "v": "857256",
+    "note": "",
+    "author": "Alex Thomas",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/329268"
+  },
+  "cigno-selvatico": {
+    "file": "cigno-selvatico.mp3",
+    "v": "0dba3d",
+    "note": "",
+    "author": "Franck Hollander",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1082847"
+  },
   "cinghiale": {
     "file": "cinghiale.mp3",
     "v": "382a2c",
@@ -765,6 +927,15 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/252884974"
+  },
+  "civetta-delle-nevi": {
+    "file": "civetta-delle-nevi.mp3",
+    "v": "18da63",
+    "note": "",
+    "author": "Pietro DAmelio",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/424514"
   },
   "coati": {
     "file": "coati.mp3",
@@ -775,6 +946,78 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://www.inaturalist.org/observations/169476493"
   },
+  "codone": {
+    "file": "codone.mp3",
+    "v": "f61fd0",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1167897"
+  },
+  "condor": {
+    "file": "condor.mp3",
+    "v": "529910",
+    "note": "",
+    "author": "Fernando Castro",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1105093"
+  },
+  "cormorano-comune": {
+    "file": "cormorano-comune.mp3",
+    "v": "ab7477",
+    "note": "",
+    "author": "Paul Bate",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1082367"
+  },
+  "cormorano-facciarossa": {
+    "file": "cormorano-facciarossa.mp3",
+    "v": "10dde6",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/142574"
+  },
+  "cormorano-orecchiuto": {
+    "file": "cormorano-orecchiuto.mp3",
+    "v": "a0119c",
+    "note": "",
+    "author": "Thomas Magarian",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/807608"
+  },
+  "cormorano-pelagico": {
+    "file": "cormorano-pelagico.mp3",
+    "v": "8eedee",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/149497"
+  },
+  "cormorano-zamperosse": {
+    "file": "cormorano-zamperosse.mp3",
+    "v": "13e14c",
+    "note": "",
+    "author": "Heraldo V. Norambuena",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/775755"
+  },
+  "corvo-americano": {
+    "file": "corvo-americano.mp3",
+    "v": "a3bd82",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1013240"
+  },
   "coyote": {
     "file": "coyote.mp3",
     "v": "c191b1",
@@ -783,6 +1026,87 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://www.inaturalist.org/observations/145728437"
+  },
+  "cuculo": {
+    "file": "cuculo.mp3",
+    "v": "321778",
+    "note": "",
+    "author": "Arjun Dutta",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1162346"
+  },
+  "cuculo-africano": {
+    "file": "cuculo-africano.mp3",
+    "v": "8b1706",
+    "note": "",
+    "author": "isaac kilusu",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/905160"
+  },
+  "cuculo-dal-ciuffo": {
+    "file": "cuculo-dal-ciuffo.mp3",
+    "v": "12ed8b",
+    "note": "",
+    "author": "Paul Kelly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1106355"
+  },
+  "damigella-di-numidia": {
+    "file": "damigella-di-numidia.mp3",
+    "v": "6a0796",
+    "note": "",
+    "author": "Thijs Fijen",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/145250"
+  },
+  "dendrocigna-di-giava": {
+    "file": "dendrocigna-di-giava.mp3",
+    "v": "523cbd",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1069305"
+  },
+  "dendrocigna-fulva": {
+    "file": "dendrocigna-fulva.mp3",
+    "v": "c15fbc",
+    "note": "",
+    "author": "GABRIEL LEITE",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/121283"
+  },
+  "edredone": {
+    "file": "edredone.mp3",
+    "v": "72d36b",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/986517"
+  },
+  "edredone-dagli-occhiali": {
+    "file": "edredone-dagli-occhiali.mp3",
+    "v": "509aa8",
+    "note": "",
+    "author": "Daniel Lopez-Velasco / Ornis Birding",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/917237"
+  },
+  "edredone-di-steller": {
+    "file": "edredone-di-steller.mp3",
+    "v": "85f677",
+    "note": "",
+    "author": "Patrik Åberg",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/406366"
   },
   "elefante-di-foresta": {
     "file": "elefante-di-foresta.mp3",
@@ -802,6 +1126,51 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/106226296"
   },
+  "falco-della-regina": {
+    "file": "falco-della-regina.mp3",
+    "v": "b30b1d",
+    "note": "",
+    "author": "Giuseppe Speranza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/329075"
+  },
+  "falco-di-palude": {
+    "file": "falco-di-palude.mp3",
+    "v": "f23667",
+    "note": "",
+    "author": "Dimitri",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1090910"
+  },
+  "falco-pellegrino": {
+    "file": "falco-pellegrino.mp3",
+    "v": "789cb1",
+    "note": "",
+    "author": "Karol Łanocha",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1043777"
+  },
+  "falco-pescatore": {
+    "file": "falco-pescatore.mp3",
+    "v": "bae28a",
+    "note": "",
+    "author": "Olli Juhnke",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/826075"
+  },
+  "fenicottero-minore": {
+    "file": "fenicottero-minore.mp3",
+    "v": "33d812",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/267539"
+  },
   "ferro-di-cavallo": {
     "file": "ferro-di-cavallo.mp3",
     "v": "09b5cb",
@@ -810,6 +1179,33 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/172213935"
+  },
+  "fetonte-codabianca": {
+    "file": "fetonte-codabianca.mp3",
+    "v": "9fb726",
+    "note": "",
+    "author": "GABRIEL LEITE",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/998683"
+  },
+  "fetonte-codarossa": {
+    "file": "fetonte-codarossa.mp3",
+    "v": "947de2",
+    "note": "",
+    "author": "Matthias Feuersenger",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/110871"
+  },
+  "fischione": {
+    "file": "fischione.mp3",
+    "v": "0768a5",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1089403"
   },
   "foca-comune": {
     "file": "foca-comune.mp3",
@@ -829,6 +1225,168 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/130967361"
   },
+  "folaga": {
+    "file": "folaga.mp3",
+    "v": "7c9dc1",
+    "note": "",
+    "author": "Dimitri",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1087609"
+  },
+  "fratino": {
+    "file": "fratino.mp3",
+    "v": "7f7a23",
+    "note": "",
+    "author": "Arjun Dutta",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1027432"
+  },
+  "fregata": {
+    "file": "fregata.mp3",
+    "v": "1da59b",
+    "note": "",
+    "author": "JAYRSON ARAUJO DE OLIVEIRA",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/927123"
+  },
+  "fulmaro": {
+    "file": "fulmaro.mp3",
+    "v": "afd1ba",
+    "note": "",
+    "author": "Stuart Fisher",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/800963"
+  },
+  "gabbiano-glauco-del-pacifico": {
+    "file": "gabbiano-glauco-del-pacifico.mp3",
+    "v": "c779f0",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/109752"
+  },
+  "gabbiano-armeno": {
+    "file": "gabbiano-armeno.mp3",
+    "v": "746522",
+    "note": "",
+    "author": "Marcin Sołowiej",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/135048"
+  },
+  "gabbiano-avorio": {
+    "file": "gabbiano-avorio.mp3",
+    "v": "1cd80c",
+    "note": "",
+    "author": "Claire Mazard",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/284132"
+  },
+  "gabbiano-codadirondine": {
+    "file": "gabbiano-codadirondine.mp3",
+    "v": "a81b9c",
+    "note": "",
+    "author": "Roger Ahlman",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/135242"
+  },
+  "gabbiano-corso": {
+    "file": "gabbiano-corso.mp3",
+    "v": "1b14db",
+    "note": "",
+    "author": "Sergi Carreras",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1101028"
+  },
+  "gabbiano-del-caspio": {
+    "file": "gabbiano-del-caspio.mp3",
+    "v": "309e0f",
+    "note": "",
+    "author": "Jacek Betleja",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/641571"
+  },
+  "gabbiano-di-sabine": {
+    "file": "gabbiano-di-sabine.mp3",
+    "v": "67d6ea",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/185603"
+  },
+  "gabbiano-glauco": {
+    "file": "gabbiano-glauco.mp3",
+    "v": "af2344",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/487683"
+  },
+  "gabbiano-reale-mediterraneo": {
+    "file": "gabbiano-reale-mediterraneo.mp3",
+    "v": "4a3a86",
+    "note": "",
+    "author": "Pere Josa",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1149485"
+  },
+  "gabbiano-reale-americano": {
+    "file": "gabbiano-reale-americano.mp3",
+    "v": "4aae0c",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1021680"
+  },
+  "gabbiano-roseo": {
+    "file": "gabbiano-roseo.mp3",
+    "v": "1f37e1",
+    "note": "",
+    "author": "Esperanza Poveda",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1071557"
+  },
+  "gabbiano-tridattilo": {
+    "file": "gabbiano-tridattilo.mp3",
+    "v": "5f53f0",
+    "note": "",
+    "author": "Aku Kalliomäki",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1000356"
+  },
+  "gallo-cedrone": {
+    "file": "gallo-cedrone.mp3",
+    "v": "80b32c",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/641111"
+  },
+  "garzetta-nivea": {
+    "file": "garzetta-nivea.mp3",
+    "v": "5e9e66",
+    "note": "",
+    "author": "Paul Driver",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/780794"
+  },
   "gatto": {
     "file": "gatto.mp3",
     "v": "a6fb6d",
@@ -837,6 +1395,24 @@ export const SOUNDS = {
     "license": "CC0",
     "licenseUrl": null,
     "page": "https://www.inaturalist.org/observations/269815322"
+  },
+  "gazza-marina": {
+    "file": "gazza-marina.mp3",
+    "v": "77aa4b",
+    "note": "",
+    "author": "Sergi Carreras",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/764873"
+  },
+  "germano-reale": {
+    "file": "germano-reale.mp3",
+    "v": "1b0ad8",
+    "note": "",
+    "author": "Esperanza Poveda",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1176258"
   },
   "ghepardo": {
     "file": "ghepardo.mp3",
@@ -847,6 +1423,51 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/298525215"
   },
+  "gheppio": {
+    "file": "gheppio.mp3",
+    "v": "168797",
+    "note": "",
+    "author": "Dermot Breen",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://xeno-canto.org/1146961"
+  },
+  "gheppio-australiano": {
+    "file": "gheppio-australiano.mp3",
+    "v": "682eee",
+    "note": "",
+    "author": "Greg McLachlan",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/396000"
+  },
+  "ghiandaia": {
+    "file": "ghiandaia.mp3",
+    "v": "c1889e",
+    "note": "",
+    "author": "Tero Linjama",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1096698"
+  },
+  "ghiandaia-marina": {
+    "file": "ghiandaia-marina.mp3",
+    "v": "4e9bc8",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/805549"
+  },
+  "girfalco": {
+    "file": "girfalco.mp3",
+    "v": "8eaca6",
+    "note": "",
+    "author": "Lars Edenius",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1166841"
+  },
   "gnu": {
     "file": "gnu.mp3",
     "v": "15afd6",
@@ -855,6 +1476,159 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/59028295"
+  },
+  "grifone-del-bengala": {
+    "file": "grifone-del-bengala.mp3",
+    "v": "310ef4",
+    "note": "",
+    "author": "Jarmo Pirhonen",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/348100"
+  },
+  "grifone-dell-himalaya": {
+    "file": "grifone-dell-himalaya.mp3",
+    "v": "a2b853",
+    "note": "",
+    "author": "Tomas Carlberg",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/175964"
+  },
+  "grifone-africano": {
+    "file": "grifone-africano.mp3",
+    "v": "3b33ee",
+    "note": "",
+    "author": "Derek Solomon",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/661236"
+  },
+  "gru-americana": {
+    "file": "gru-americana.mp3",
+    "v": "eeeda4",
+    "note": "",
+    "author": "Sue Riffe",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/533637"
+  },
+  "gru-antigone": {
+    "file": "gru-antigone.mp3",
+    "v": "2d0a1f",
+    "note": "",
+    "author": "Ross Gallardy",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/454331"
+  },
+  "gru-canadese": {
+    "file": "gru-canadese.mp3",
+    "v": "d0c0ba",
+    "note": "",
+    "author": "Don Profota",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1060753"
+  },
+  "gru": {
+    "file": "gru.mp3",
+    "v": "cebf7b",
+    "note": "",
+    "author": "Carlo Stagnoli Montagna",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1161820"
+  },
+  "gru-collobianco": {
+    "file": "gru-collobianco.mp3",
+    "v": "fc3f8e",
+    "note": "",
+    "author": "Phil Gregory",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/210440"
+  },
+  "gru-collonero": {
+    "file": "gru-collonero.mp3",
+    "v": "df3982",
+    "note": "",
+    "author": "Rolf A. de By",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/516276"
+  },
+  "guaciaro": {
+    "file": "guaciaro.mp3",
+    "v": "4c917c",
+    "note": "",
+    "author": "Julián Alberto Rios Soto",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/440114"
+  },
+  "gufo-della-virginia": {
+    "file": "gufo-della-virginia.mp3",
+    "v": "44dac0",
+    "note": "",
+    "author": "Greg Irving",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1040200"
+  },
+  "gufo-di-palude": {
+    "file": "gufo-di-palude.mp3",
+    "v": "52bf8d",
+    "note": "",
+    "author": "Romain Bazire",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1102080"
+  },
+  "ninox-del-giappone": {
+    "file": "ninox-del-giappone.mp3",
+    "v": "a7d079",
+    "note": "",
+    "author": "Lars Lachmann",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1040476"
+  },
+  "gufo-reale": {
+    "file": "gufo-reale.mp3",
+    "v": "e8a2b7",
+    "note": "",
+    "author": "András Schmidt",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1136087"
+  },
+  "ibis-bianco": {
+    "file": "ibis-bianco.mp3",
+    "v": "098554",
+    "note": "",
+    "author": "Manuel Grosselet",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/518562"
+  },
+  "ibis-eremita": {
+    "file": "ibis-eremita.mp3",
+    "v": "2fa9b4",
+    "note": "",
+    "author": "José Carlos Sires y Eloisa Matheu",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/361515"
+  },
+  "labbo-codalunga": {
+    "file": "labbo-codalunga.mp3",
+    "v": "b60ecc",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1167680"
   },
   "lemure-catta": {
     "file": "lemure-catta.mp3",
@@ -892,6 +1666,33 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/196104539"
   },
+  "marzaiola-americana": {
+    "file": "marzaiola-americana.mp3",
+    "v": "d837b7",
+    "note": "",
+    "author": "John V. Moore",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/257286"
+  },
+  "merlo": {
+    "file": "merlo.mp3",
+    "v": "fdf08c",
+    "note": "",
+    "author": "David Bissett",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1073251"
+  },
+  "merlo-rugginoso": {
+    "file": "merlo-rugginoso.mp3",
+    "v": "1995a5",
+    "note": "",
+    "author": "William Whitehead",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/364516"
+  },
   "molosso-di-cestoni": {
     "file": "molosso-di-cestoni.mp3",
     "v": "40ec9c",
@@ -900,6 +1701,33 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/266430642"
+  },
+  "moretta-americana": {
+    "file": "moretta-americana.mp3",
+    "v": "e83ba7",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/284599"
+  },
+  "moretta-codona": {
+    "file": "moretta-codona.mp3",
+    "v": "8645c2",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1013508"
+  },
+  "moriglione": {
+    "file": "moriglione.mp3",
+    "v": "6c5f27",
+    "note": "",
+    "author": "Paul Kelly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/842377"
   },
   "mucca": {
     "file": "mucca.mp3",
@@ -910,6 +1738,168 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/321027764"
   },
+  "mugnaiaccio": {
+    "file": "mugnaiaccio.mp3",
+    "v": "72f51f",
+    "note": "",
+    "author": "Aku Kalliomäki",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1153660"
+  },
+  "nibbio-bruno": {
+    "file": "nibbio-bruno.mp3",
+    "v": "bd7d60",
+    "note": "",
+    "author": "Sam Hambly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/972832"
+  },
+  "nibbio-chiocciolaio": {
+    "file": "nibbio-chiocciolaio.mp3",
+    "v": "072dfe",
+    "note": "",
+    "author": "Tulio Dornas",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/358590"
+  },
+  "nitticora": {
+    "file": "nitticora.mp3",
+    "v": "fa7d15",
+    "note": "",
+    "author": "Bernard hanus",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1157714"
+  },
+  "oca-canadese": {
+    "file": "oca-canadese.mp3",
+    "v": "60bfe9",
+    "note": "",
+    "author": "Molly Bell",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1106616"
+  },
+  "oca-colombaccio": {
+    "file": "oca-colombaccio.mp3",
+    "v": "91ab4c",
+    "note": "",
+    "author": "Arjun Dutta",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1058965"
+  },
+  "oca-dell-orinoco": {
+    "file": "oca-dell-orinoco.mp3",
+    "v": "f0566e",
+    "note": "",
+    "author": "Paul Coopmans",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/264362"
+  },
+  "oca-di-hutchins": {
+    "file": "oca-di-hutchins.mp3",
+    "v": "da44f2",
+    "note": "",
+    "author": "Ed Pandolfino",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1049720"
+  },
+  "oca-facciabianca": {
+    "file": "oca-facciabianca.mp3",
+    "v": "90e4eb",
+    "note": "",
+    "author": "Uku Paal",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1046681"
+  },
+  "oca-granaiola": {
+    "file": "oca-granaiola.mp3",
+    "v": "bd7de0",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1168175"
+  },
+  "oca-imperatore": {
+    "file": "oca-imperatore.mp3",
+    "v": "c67776",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/185373"
+  },
+  "oca-indiana": {
+    "file": "oca-indiana.mp3",
+    "v": "bd6b17",
+    "note": "",
+    "author": "Richard E. Webster",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1024864"
+  },
+  "oca-lombardella": {
+    "file": "oca-lombardella.mp3",
+    "v": "6f0239",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1089177"
+  },
+  "oca-selvatica": {
+    "file": "oca-selvatica.mp3",
+    "v": "f77bb6",
+    "note": "",
+    "author": "Julien Birard",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1184121"
+  },
+  "oca-zamperosee": {
+    "file": "oca-zamperosee.mp3",
+    "v": "f128f3",
+    "note": "",
+    "author": "Sam Hambly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1179118"
+  },
+  "orchetto-marino": {
+    "file": "orchetto-marino.mp3",
+    "v": "6d2a15",
+    "note": "",
+    "author": "Petter Westberg",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1106666"
+  },
+  "orco-marino": {
+    "file": "orco-marino.mp3",
+    "v": "2aac96",
+    "note": "",
+    "author": "Patrik Åberg",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/511805"
+  },
+  "orco-marino-dagli-occhiali": {
+    "file": "orco-marino-dagli-occhiali.mp3",
+    "v": "da27bd",
+    "note": "",
+    "author": "Bruce Lagerquist",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/452393"
+  },
   "orso-nero": {
     "file": "orso-nero.mp3",
     "v": "9a4480",
@@ -918,6 +1908,33 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/293522689"
+  },
+  "parrocchetto-dal-collare": {
+    "file": "parrocchetto-dal-collare.mp3",
+    "v": "b2eed0",
+    "note": "",
+    "author": "Susanne Kuijpers",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1142621"
+  },
+  "passero-corona-dorata": {
+    "file": "passero-corona-dorata.mp3",
+    "v": "b2874e",
+    "note": "",
+    "author": "Jim Holmes",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/347902"
+  },
+  "pavoncella": {
+    "file": "pavoncella.mp3",
+    "v": "262269",
+    "note": "",
+    "author": "Arjun Dutta",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1153215"
   },
   "pecora": {
     "file": "pecora.mp3",
@@ -936,6 +1953,114 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/415160874"
+  },
+  "pedionomo": {
+    "file": "pedionomo.mp3",
+    "v": "2cad8d",
+    "note": "",
+    "author": "Gregor Smith",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1024916"
+  },
+  "pellicano-bianco": {
+    "file": "pellicano-bianco.mp3",
+    "v": "5ccea3",
+    "note": "",
+    "author": "David Darrell-Lambert",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1083380"
+  },
+  "pellicano-bruno": {
+    "file": "pellicano-bruno.mp3",
+    "v": "33e4cd",
+    "note": "",
+    "author": "Judith PRIAM",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/357928"
+  },
+  "pernice-di-mare": {
+    "file": "pernice-di-mare.mp3",
+    "v": "553d87",
+    "note": "",
+    "author": "Manusan",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/996336"
+  },
+  "petrello-antartico": {
+    "file": "petrello-antartico.mp3",
+    "v": "fcbebc",
+    "note": "",
+    "author": "Stein Ø. Nilsen",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/305318"
+  },
+  "pettirosso-americano": {
+    "file": "pettirosso-americano.mp3",
+    "v": "bf01cc",
+    "note": "",
+    "author": "Greg Irving",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1102118"
+  },
+  "piccione-plumbeo": {
+    "file": "piccione-plumbeo.mp3",
+    "v": "19fe65",
+    "note": "",
+    "author": "Ron Overholtz",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/709637"
+  },
+  "pinguino-del-fiordland": {
+    "file": "pinguino-del-fiordland.mp3",
+    "v": "40f7c0",
+    "note": "",
+    "author": "Raphaël SANE",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/973955"
+  },
+  "pinguino-di-adelia": {
+    "file": "pinguino-di-adelia.mp3",
+    "v": "2b308e",
+    "note": "",
+    "author": "王自堃",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/782576"
+  },
+  "pinguino-di-humboldt": {
+    "file": "pinguino-di-humboldt.mp3",
+    "v": "7a9f26",
+    "note": "",
+    "author": "Cristian Pinto",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/520046"
+  },
+  "piovanello-degli-scogli": {
+    "file": "piovanello-degli-scogli.mp3",
+    "v": "d40dfe",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/140485"
+  },
+  "piovanello-maggiore": {
+    "file": "piovanello-maggiore.mp3",
+    "v": "6604c7",
+    "note": "",
+    "author": "Aku Kalliomäki",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1000308"
   },
   "pipistrello-della-frutta": {
     "file": "pipistrello-della-frutta.mp3",
@@ -964,6 +2089,123 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/247472126"
   },
+  "piro-piro-codalunga": {
+    "file": "piro-piro-codalunga.mp3",
+    "v": "04d5f8",
+    "note": "",
+    "author": "Logan McLeod",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/432598"
+  },
+  "piro-piro-fulvo": {
+    "file": "piro-piro-fulvo.mp3",
+    "v": "26f83b",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/997531"
+  },
+  "pittima-marmorizzata": {
+    "file": "pittima-marmorizzata.mp3",
+    "v": "45d64f",
+    "note": "",
+    "author": "Richard E. Webster",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/185545"
+  },
+  "pittima-minore": {
+    "file": "pittima-minore.mp3",
+    "v": "43f051",
+    "note": "",
+    "author": "Lars Edenius",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1005162"
+  },
+  "pittima-reale": {
+    "file": "pittima-reale.mp3",
+    "v": "1b8578",
+    "note": "",
+    "author": "Tomasz Kułakowski",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1141116"
+  },
+  "piviere-montano": {
+    "file": "piviere-montano.mp3",
+    "v": "2cef30",
+    "note": "",
+    "author": "Dan Lane",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/131896"
+  },
+  "piviere-tortolino": {
+    "file": "piviere-tortolino.mp3",
+    "v": "d64d31",
+    "note": "",
+    "author": "Håkan Johansson",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1153881"
+  },
+  "pivieressa": {
+    "file": "pivieressa.mp3",
+    "v": "b5dfce",
+    "note": "",
+    "author": "Thierry THOMAS",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1105912"
+  },
+  "poiana-alilarghe": {
+    "file": "poiana-alilarghe.mp3",
+    "v": "9c3a47",
+    "note": "",
+    "author": "Thomas Magarian",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/933601"
+  },
+  "poiana-calzata": {
+    "file": "poiana-calzata.mp3",
+    "v": "a064f0",
+    "note": "",
+    "author": "Lars Edenius",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/665963"
+  },
+  "poiana-codabianca": {
+    "file": "poiana-codabianca.mp3",
+    "v": "01cbd6",
+    "note": "",
+    "author": "Mischa Keijmel",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1078341"
+  },
+  "poiana-di-swainson": {
+    "file": "poiana-di-swainson.mp3",
+    "v": "ad8f44",
+    "note": "",
+    "author": "Bruce Lagerquist",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/468974"
+  },
+  "poiana-golabianca": {
+    "file": "poiana-golabianca.mp3",
+    "v": "660983",
+    "note": "",
+    "author": "Gonzalo Labarrera Valdivieso",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/500696"
+  },
   "procione": {
     "file": "procione.mp3",
     "v": "2279ce",
@@ -972,6 +2214,15 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/189863495"
+  },
+  "pulcinella-di-mare": {
+    "file": "pulcinella-di-mare.mp3",
+    "v": "52f653",
+    "note": "",
+    "author": "Stein Ø. Nilsen",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/663986"
   },
   "puma": {
     "file": "puma.mp3",
@@ -982,6 +2233,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/287225353"
   },
+  "rallo-reale": {
+    "file": "rallo-reale.mp3",
+    "v": "a9fcda",
+    "note": "",
+    "author": "Eric Hough",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/383659"
+  },
   "rana-temporaria": {
     "file": "rana-temporaria.mp3",
     "v": "3be2ca",
@@ -990,6 +2250,42 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/65137611"
+  },
+  "re-degli-edredoni": {
+    "file": "re-degli-edredoni.mp3",
+    "v": "f5bdf9",
+    "note": "",
+    "author": "Stein Ø. Nilsen",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/696420"
+  },
+  "re-di-quaglie": {
+    "file": "re-di-quaglie.mp3",
+    "v": "18c058",
+    "note": "",
+    "author": "Théo Treels",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1145673"
+  },
+  "rondine": {
+    "file": "rondine.mp3",
+    "v": "292f59",
+    "note": "",
+    "author": "Thierry THOMAS",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1104148"
+  },
+  "rondine-purpurea": {
+    "file": "rondine-purpurea.mp3",
+    "v": "1af8a0",
+    "note": "",
+    "author": "Bruce Lagerquist",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/758696"
   },
   "sciacallo-dorato": {
     "file": "sciacallo-dorato.mp3",
@@ -1009,6 +2305,195 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/69692869"
   },
+  "sgarza-ciuffetto": {
+    "file": "sgarza-ciuffetto.mp3",
+    "v": "65ab39",
+    "note": "",
+    "author": "GABRIEL LEITE",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/955187"
+  },
+  "smergo-maggiore": {
+    "file": "smergo-maggiore.mp3",
+    "v": "664d6d",
+    "note": "",
+    "author": "Esperanza Poveda",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1028625"
+  },
+  "sparviere-di-cooper": {
+    "file": "sparviere-di-cooper.mp3",
+    "v": "7edac0",
+    "note": "",
+    "author": "Scott Crabtree",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/944418"
+  },
+  "sparviere-giapponese": {
+    "file": "sparviere-giapponese.mp3",
+    "v": "6dafeb",
+    "note": "",
+    "author": "yann muzika",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/127892"
+  },
+  "sparviere-levantino": {
+    "file": "sparviere-levantino.mp3",
+    "v": "3f4f6a",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1134976"
+  },
+  "sterna-artica": {
+    "file": "sterna-artica.mp3",
+    "v": "ba6276",
+    "note": "",
+    "author": "Sonothèque ADVL",
+    "license": "CC0",
+    "licenseUrl": null,
+    "page": "https://xeno-canto.org/1176898"
+  },
+  "sterna-comune": {
+    "file": "sterna-comune.mp3",
+    "v": "3a372e",
+    "note": "",
+    "author": "Lionel FREDERIC",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1157508"
+  },
+  "sterna-di-dougall": {
+    "file": "sterna-di-dougall.mp3",
+    "v": "aae989",
+    "note": "",
+    "author": "Carlos Pereira",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/785031"
+  },
+  "sterna-maggiore": {
+    "file": "sterna-maggiore.mp3",
+    "v": "6684da",
+    "note": "",
+    "author": "C PAL",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1071684"
+  },
+  "sterna-scura": {
+    "file": "sterna-scura.mp3",
+    "v": "cf9c58",
+    "note": "",
+    "author": "Manceau Lionel",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/820930"
+  },
+  "strolaga-beccogiallo": {
+    "file": "strolaga-beccogiallo.mp3",
+    "v": "e61bab",
+    "note": "",
+    "author": "Seth Beaudreault (Toolik Field Station)",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1148194"
+  },
+  "strolaga-minore": {
+    "file": "strolaga-minore.mp3",
+    "v": "f47b12",
+    "note": "",
+    "author": "Teet Sirotkin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://xeno-canto.org/1157240"
+  },
+  "struzzo": {
+    "file": "struzzo.mp3",
+    "v": "9681cd",
+    "note": "",
+    "author": "Michael Chiappone",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/845938"
+  },
+  "allodola-dei-prati": {
+    "file": "allodola-dei-prati.mp3",
+    "v": "fd9d61",
+    "note": "",
+    "author": "Manuel Grosselet",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1176755"
+  },
+  "succiacapre-americano": {
+    "file": "succiacapre-americano.mp3",
+    "v": "565bf4",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1022363"
+  },
+  "succiacapre-orientale": {
+    "file": "succiacapre-orientale.mp3",
+    "v": "6e07d4",
+    "note": "",
+    "author": "Sue Riffe",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/844255"
+  },
+  "sula-bassana": {
+    "file": "sula-bassana.mp3",
+    "v": "28286b",
+    "note": "",
+    "author": "Kelle Moreau",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1076663"
+  },
+  "sula-del-peru": {
+    "file": "sula-del-peru.mp3",
+    "v": "8f9a34",
+    "note": "",
+    "author": "Cristian Pinto Fernandez",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/727034"
+  },
+  "sula-fosca": {
+    "file": "sula-fosca.mp3",
+    "v": "60ef01",
+    "note": "",
+    "author": "JAYRSON ARAUJO DE OLIVEIRA",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/927122"
+  },
+  "sula-mascherata": {
+    "file": "sula-mascherata.mp3",
+    "v": "cf4f6d",
+    "note": "",
+    "author": "Daniel Danckwerts",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/233858"
+  },
+  "tacchino-selvatico": {
+    "file": "tacchino-selvatico.mp3",
+    "v": "3dffd5",
+    "note": "",
+    "author": "Richard E. Webster",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/575583"
+  },
   "taira": {
     "file": "taira.mp3",
     "v": "09ee3a",
@@ -1018,6 +2503,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/233920272"
   },
+  "tantalo-americano": {
+    "file": "tantalo-americano.mp3",
+    "v": "f30e0c",
+    "note": "",
+    "author": "Paul Marvin",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/149640"
+  },
   "tapiro-di-baird": {
     "file": "tapiro-di-baird.mp3",
     "v": "9f162b",
@@ -1026,6 +2520,114 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/256456679"
+  },
+  "tarabusino": {
+    "file": "tarabusino.mp3",
+    "v": "3cbb3b",
+    "note": "",
+    "author": "Ernesto Occhiato",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1188425"
+  },
+  "tarabuso-americano": {
+    "file": "tarabuso-americano.mp3",
+    "v": "db6e5a",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1013532"
+  },
+  "tordo-di-bicknell": {
+    "file": "tordo-di-bicknell.mp3",
+    "v": "cb81ff",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1014540"
+  },
+  "tortora-selvatica": {
+    "file": "tortora-selvatica.mp3",
+    "v": "d62dc0",
+    "note": "",
+    "author": "Steven Van Garsse",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1092999"
+  },
+  "totano-semipalmato": {
+    "file": "totano-semipalmato.mp3",
+    "v": "05a8ec",
+    "note": "",
+    "author": "Paul Driver",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/651136"
+  },
+  "totano-zampegialle": {
+    "file": "totano-zampegialle.mp3",
+    "v": "da725c",
+    "note": "",
+    "author": "Stanislas Wroza",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1013367"
+  },
+  "tucano-carenato": {
+    "file": "tucano-carenato.mp3",
+    "v": "957101",
+    "note": "",
+    "author": "Will Sweet",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/453811"
+  },
+  "tucano-di-swainson": {
+    "file": "tucano-di-swainson.mp3",
+    "v": "c7e33e",
+    "note": "",
+    "author": "Juan Freile",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1180967"
+  },
+  "uria": {
+    "file": "uria.mp3",
+    "v": "0415ec",
+    "note": "",
+    "author": "Sven Normant",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/872484"
+  },
+  "uria-di-brunnich": {
+    "file": "uria-di-brunnich.mp3",
+    "v": "c70029",
+    "note": "",
+    "author": "Andrew Spencer",
+    "license": "CC BY-NC-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+    "page": "https://xeno-canto.org/141227"
+  },
+  "uria-nera": {
+    "file": "uria-nera.mp3",
+    "v": "a56388",
+    "note": "",
+    "author": "Paul Kelly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/788209"
+  },
+  "urietta-antica": {
+    "file": "urietta-antica.mp3",
+    "v": "9fc96c",
+    "note": "",
+    "author": "Fernando del Valle",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/803907"
   },
   "volpe-delle-ande": {
     "file": "volpe-delle-ande.mp3",
