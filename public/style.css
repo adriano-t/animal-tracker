@@ -6,6 +6,8 @@
   --ink-soft: #4d6680;
   --card: #ffffff;
   --accent: #ff8a3d;
+  --btn: #0f6cae;
+  --btn-soft: #e6f1fa;
   --live: #ff3b5c;
   --radius: 22px;
   --shadow: 0 10px 30px rgba(14, 60, 110, 0.14);
@@ -110,7 +112,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .card-name { font-family: var(--font-title); font-size: 1.4rem; margin: 0 0 2px; font-weight: 600; }
 .card-habitat { margin: 0; color: var(--ink-soft); font-weight: 700; font-size: .95rem; }
 .card-years { margin: 2px 0 0; color: var(--ink-soft); font-weight: 800; font-size: .88rem; }
-.card-go { position: absolute; right: 14px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; font-size: 1.2rem; }
+.card-go { position: absolute; right: 14px; bottom: 16px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--btn); color: #fff; font-weight: 800; font-size: 1.2rem; }
 .card .live-badge { position: absolute; top: 12px; right: 12px; z-index: 1; }
 .no-photo { display: grid; place-items: center; font-size: 80px; background: linear-gradient(135deg, var(--c), #fff); }
 
@@ -306,13 +308,16 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 }
 .btn-trivia:active { transform: scale(.95); }
 .card-tools { position: absolute; bottom: 14px; left: 14px; z-index: 1; display: flex; align-items: center; gap: 8px; } /* outside the photo: it must not cover the face */
-.card-trivia { background: #fff3c9; box-shadow: none; }
+/* the three buttons of a card share one color: light blue, and full blue for the arrow and the progress of the voice */
+.card-trivia { background: var(--btn-soft); color: var(--btn); box-shadow: none; padding: 0 18px; }
 /* round 🔊 button: it fills up clockwise while the voice plays (--p from 0 to 1) */
 .card-voice {
   width: 44px; height: 44px; flex: none; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
-  font-size: 1.15rem; line-height: 1; background: conic-gradient(var(--accent) calc(var(--p, 0) * 1turn), #ffe3cf 0); transition: transform .1s;
+  color: var(--btn); background: radial-gradient(circle, var(--btn-soft) 17px, transparent 17.5px), conic-gradient(var(--btn) calc(var(--p, 0) * 1turn), var(--btn-soft) 0); transition: transform .1s;
 }
-.card-voice.on { color: var(--ink); }
+.card-voice svg { width: 24px; height: 24px; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.card-voice .ico-stop, .card-voice.on .ico-play { display: none; }
+.card-voice.on .ico-stop { display: block; }
 .card-voice:active { transform: scale(.92); }
 #btn-trivia { position: absolute; z-index: 1000; left: 12px; top: calc(76px + var(--safe-t)); }
 

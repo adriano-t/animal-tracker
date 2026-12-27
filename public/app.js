@@ -166,8 +166,8 @@ function card(a, it = null) {
     </div>
     <span class="card-go" aria-hidden="true">➜</span>
   </button>
-  <div class="card-tools">${triviaOf(a) ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}"><span aria-hidden="true">💡</span> Curiosità</button>` : ""}
-  ${SOUNDS[kindOf(a)] ? `<button class="card-voice" data-kind="${esc(kindOf(a))}" data-voice="${esc(`${a.id}|${it?.tag || ""}`)}" aria-label="Ascolta il verso: ${esc(a.name)}"><span aria-hidden="true">🔊</span></button>` : ""}</div></li>`;
+  <div class="card-tools">${triviaOf(a) ? `<button class="btn-trivia card-trivia" data-trivia="${esc(a.id)}" aria-label="Curiosità: ${esc(a.name)}">Curiosità</button>` : ""}
+  ${SOUNDS[kindOf(a)] ? `<button class="card-voice" data-kind="${esc(kindOf(a))}" data-voice="${esc(`${a.id}|${it?.tag || ""}`)}" aria-label="Ascolta il verso: ${esc(a.name)}"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke-linejoin="round"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11" fill="none"/></svg><svg class="ico-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></svg></button>` : ""}</div></li>`;
 }
 
 // 🔊 on the cards: plays the voice while the button fills up, another tap stops it. One voice at a time.
@@ -179,11 +179,7 @@ function drawVoice(btn, on) {
   if (!btn) return;
   btn.classList.toggle("on", on);
   btn.style.setProperty("--p", on && cardAudio.duration ? cardAudio.currentTime / cardAudio.duration : 0);
-  const icon = on ? "⏹" : "🔊";
-  if (btn.firstElementChild.textContent !== icon) {
-    btn.firstElementChild.textContent = icon;
-    btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^[^:]*/, on ? "Ferma il verso" : "Ascolta il verso"));
-  }
+  if (btn.getAttribute("aria-label").startsWith("Ferma") !== on) btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/^[^:]*/, on ? "Ferma il verso" : "Ascolta il verso"));
 }
 function stopVoice() {
   if (!voiceKey) return;
