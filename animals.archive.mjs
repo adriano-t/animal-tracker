@@ -81,6 +81,7 @@ const ENTRIES = [
   {
     id: "albatro-testagrigia", name: "Albatro testagrigia", kind: "marino", color: "#9b4f96", habitat: "Oceano Antartico, Nuova Zelanda",
     fact: "Un albatro come lui ha fatto il giro del mondo in soli 46 giorni!",
+    sound: { xc: 1078862, start: 29.5, dur: 5.8, highpass: 200, author: "Santiago Imberti", license: "CC BY-NC-SA 4.0" },
     wiki: "Grey-headed_albatross", focus: "70% 30%",
     study: 220078181, taxon: "Thalassarche chrysostoma", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["89518","58565","90420","23096","2","90434","1","62093"],
@@ -143,6 +144,7 @@ const ENTRIES = [
   {
     id: "antilope-saltante", name: "Antilope saltante", kind: "ungulato", color: "#b8860b", habitat: "Parco di Etosha, Namibia",
     fact: "Quando è agitata fa grandi salti sul posto con le zampe dritte, come se avesse le molle!",
+    sound: { xc: 1100655, start: 0, dur: 10, highpass: 250, author: "Bs4D", license: "CC BY-NC-SA 4.0" },
     wiki: "Springbok", focus: "41% 30%",
     study: 259966228, taxon: "Antidorcas marsupialis", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["springbok 2","springbok 8","springbok 1","springbok 4","springbok 9","springbok 7","springbok 10","springbok 5"],
@@ -283,6 +285,7 @@ const ENTRIES = [
   {
     id: "babbuino", name: "Babbuino verde", kind: "primate", color: "#8a5cc2", habitat: "Mpala, Kenya",
     fact: "Il gruppo decide insieme dove andare: vince la strada scelta dalla maggioranza, non quella del capo!",
+    sound: { xc: 960768, start: 0, dur: 8, highpass: 300, author: "Julien Birard", license: "CC BY-NC-SA 4.0" },
     wiki: "Olive_baboon", focus: "73% 25%",
     study: 7023252, taxon: "Papio anubis", sensor: 653, gapHours: 2, maxSpeed: 20,
     tags: ["1","4","3","7","21","9","25","24"],
@@ -470,6 +473,7 @@ const ENTRIES = [
   {
     id: "bufalo-africano", name: "Bufalo africano", kind: "ungulato", color: "#b8860b", habitat: "Parco Kruger, Sudafrica",
     fact: "Il branco è molto unito: se un leone attacca un compagno, gli altri tornano indietro a difenderlo.",
+    sound: { xc: 961117, start: 3.6, dur: 10.8, highpass: 150, author: "Guilherme Melo", license: "CC BY-NC-SA 4.0" },
     wiki: "African_buffalo", focus: "30% 45%",
     study: 1764627, taxon: "Syncerus caffer", sensor: 653, gapHours: 6, maxSpeed: 50,
     tags: ["Pepper","Queen","Toni","Gabs","Cilla","Mvubu"],
@@ -603,6 +607,7 @@ const ENTRIES = [
   {
     id: "cebo-testagrossa", name: "Cebo dalla testa grande", kind: "primate", color: "#c2571a", habitat: "Amazzonia, Perù",
     fact: "I cebi come lui sono tra le scimmie più ingegnose d'America: aprono anche i frutti più duri.",
+    sound: { xc: 962436, start: 0, dur: 8, highpass: 500, author: "Richard E. Webster", license: "CC BY-NC-SA 4.0" },
     wiki: "Large-headed_capuchin", focus: "36% 24%",
     study: 2122748764, taxon: "Sapajus macrocephalus", sensor: 653, gapHours: 2, maxSpeed: 20,
     tags: ["Zack"],
@@ -1112,6 +1117,7 @@ const ENTRIES = [
   {
     id: "gabbiano-di-thayer", name: "Gabbiano di Thayer", kind: "marino", color: "#23889b", habitat: "Dall'Artico canadese alla California",
     fact: "Fa il nido sulle scogliere dell'Artico canadese e d'inverno va sulla costa del Pacifico.",
+    sound: { xc: 838893, start: 14, dur: 3.4, highpass: 1000, note: "È un giovane che chiede da mangiare!", author: "Andy Birch", license: "CC BY-NC-SA 4.0" },
     wiki: "Thayer's_gull", focus: "39% 49%",
     study: 176466071, taxon: "Larus thayeri", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["THGU_3","THGU_1","THGU_5","THGU_4","THGU_2"],
@@ -1502,6 +1508,7 @@ const ENTRIES = [
   {
     id: "lince-rossa", name: "Lince rossa", kind: "felino", color: "#7a6248", habitat: "Carolina del Nord, USA",
     fact: "Ha la coda cortissima, come se fosse stata tagliata. È grande circa il doppio di un gatto di casa.",
+    sound: { xc: 1136875, start: 49.8, dur: 10, highpass: 500, note: "È un cucciolo che miagola!", author: "Nate Peterson", license: "Public domain" },
     wiki: "Bobcat", focus: "35% 21%",
     study: 3226927440, taxon: "Lynx rufus", sensor: 653, gapHours: 1, maxSpeed: 40,
     tags: ["ani13505","ani13509","ani13507","ani13506"],
@@ -1634,6 +1641,7 @@ const ENTRIES = [
   {
     id: "nottola-di-leisler", name: "Nottola di Leisler", kind: "pipistrello", color: "#9b4f96", habitat: "Berlino, Germania",
     fact: "È un pipistrello dei boschi che pesa come una lettera, eppure può migrare per centinaia di chilometri.",
+    sound: { xc: 1033743, start: 1.2, dur: 7.5, highpass: 4000, author: "Paul Kelly", license: "CC BY-NC-SA 4.0" },
     wiki: "Lesser_noctule", focus: "70% 56%",
     study: 8037578518, taxon: "Nyctalus leisleri", sensor: 653, gapHours: 0.25, maxSpeed: 80,
     tags: ["T05718"],
@@ -1812,6 +1820,7 @@ const ENTRIES = [
   {
     id: "pecari", name: "Pecari dal collare", kind: "ungulato", color: "#a34a28", habitat: "Isola di Barro Colorado, Panama",
     fact: "Sembra un maialino con una sciarpa bianca. Il gruppo si riconosce dall'odore e si strofina per salutarsi.",
+    sound: { xc: 1027030, asIs: true, start: 2, dur: 11, author: "Manuel Sánchez-Nivicela", license: "CC BY-NC-ND 4.0" },
     wiki: "Collared_peccary", focus: "70% 56%",
     study: 1902221, taxon: "Pecari tajacu", sensor: 653, gapHours: 0.25, maxSpeed: 50,
     tags: ["Pec1"],
@@ -2502,6 +2511,7 @@ const ENTRIES = [
   {
     id: "tapiro", name: "Tapiro sudamericano", kind: "ungulato", color: "#23889b", habitat: "Amazzonia, Ecuador",
     fact: "È un gran nuotatore e sott'acqua usa il naso come un boccaglio.",
+    sound: { xc: 983493, asIs: true, start: 3, dur: 8, author: "Marc Anderson", license: "CC BY-NC-ND 4.0" },
     wiki: "South_American_tapir", focus: "39% 38%",
     study: 6510132327, taxon: "Tapirus terrestris", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["36814"],
@@ -2674,6 +2684,7 @@ const ENTRIES = [
   {
     id: "vespertilio-maggiore", name: "Vespertilio maggiore", kind: "pipistrello", color: "#c2571a", habitat: "Belgio",
     fact: "Trova i coleotteri ascoltando il rumore dei loro passi sulle foglie! Vive anche in Italia.",
+    sound: { xc: 1037485, start: 0, dur: 1.5, slow: 10, note: "Rallentato 10 volte: dal vero è troppo acuto per le nostre orecchie!", author: "Georg Amann", license: "CC BY-NC-SA 4.0" },
     wiki: "Greater_mouse-eared_bat", focus: "32% 64%",
     study: 6088926882, taxon: "Myotis myotis", sensor: 653, gapHours: 0.25, maxSpeed: 80,
     tags: ["E4","E1"],
@@ -2718,6 +2729,7 @@ const ENTRIES = [
   {
     id: "volpe-volante-dell-isola-di-natale", name: "Volpe volante dell'Isola di Natale", kind: "pipistrello", color: "#23889b", habitat: "Isola di Natale, Australia",
     fact: "Questa volpe volante vive su una piccola isola ed esce spesso anche di giorno.",
+    sound: { xc: 1136265, start: 2, dur: 10, highpass: 1000, author: "Stewart Ford", license: "CC BY-NC-SA 4.0" },
     wiki: "Black-eared_flying_fox", focus: "48% 64%",
     study: 1852945982, taxon: "Pteropus melanotus", sensor: 653, gapHours: 1, maxSpeed: 80,
     tags: ["777","840","806","261","730","577","570","738"],

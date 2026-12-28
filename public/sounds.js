@@ -415,6 +415,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/776694"
   },
+  "albatro-testagrigia": {
+    "file": "albatro-testagrigia.mp3",
+    "v": "404713",
+    "note": "",
+    "author": "Santiago Imberti",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1078862"
+  },
   "alce": {
     "file": "alce.mp3",
     "v": "e64e28",
@@ -468,6 +477,15 @@ export const SOUNDS = {
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/168934811"
+  },
+  "antilope-saltante": {
+    "file": "antilope-saltante.mp3",
+    "v": "350f14",
+    "note": "",
+    "author": "Bs4D",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1100655"
   },
   "aquila-anatraia": {
     "file": "aquila-anatraia.mp3",
@@ -567,6 +585,15 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/355452104"
+  },
+  "babbuino": {
+    "file": "babbuino.mp3",
+    "v": "da8071",
+    "note": "",
+    "author": "Julien Birard",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/960768"
   },
   "balena-della-groenlandia": {
     "file": "balena-della-groenlandia.mp3",
@@ -739,6 +766,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/323374"
   },
+  "bufalo-africano": {
+    "file": "bufalo-africano.mp3",
+    "v": "0b850e",
+    "note": "",
+    "author": "Guilherme Melo",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/961117"
+  },
   "bufalo-indiano": {
     "file": "bufalo-indiano.mp3",
     "v": "43f713",
@@ -855,6 +891,15 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/182519286"
+  },
+  "cebo-testagrossa": {
+    "file": "cebo-testagrossa.mp3",
+    "v": "e4c165",
+    "note": "",
+    "author": "Richard E. Webster",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/962436"
   },
   "cercoletto": {
     "file": "cercoletto.mp3",
@@ -1324,6 +1369,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/185603"
   },
+  "gabbiano-di-thayer": {
+    "file": "gabbiano-di-thayer.mp3",
+    "v": "5d3ffd",
+    "note": "È un giovane che chiede da mangiare!",
+    "author": "Andy Birch",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/838893"
+  },
   "gabbiano-glauco": {
     "file": "gabbiano-glauco.mp3",
     "v": "af2344",
@@ -1666,6 +1720,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/196104539"
   },
+  "lince-rossa": {
+    "file": "lince-rossa.mp3",
+    "v": "c4f550",
+    "note": "È un cucciolo che miagola!",
+    "author": "Nate Peterson",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://xeno-canto.org/1136875"
+  },
   "marzaiola-americana": {
     "file": "marzaiola-americana.mp3",
     "v": "d837b7",
@@ -1773,6 +1836,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1157714"
+  },
+  "nottola-di-leisler": {
+    "file": "nottola-di-leisler.mp3",
+    "v": "3bcd93",
+    "note": "",
+    "author": "Paul Kelly",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1033743"
   },
   "oca-canadese": {
     "file": "oca-canadese.mp3",
@@ -1935,6 +2007,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1153215"
+  },
+  "pecari": {
+    "file": "pecari.mp3",
+    "v": "01409d",
+    "note": "",
+    "author": "Manuel Sánchez-Nivicela",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "page": "https://xeno-canto.org/1027030"
   },
   "pecora": {
     "file": "pecora.mp3",
@@ -2530,6 +2611,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/256456679"
   },
+  "tapiro": {
+    "file": "tapiro.mp3",
+    "v": "6d8a7a",
+    "note": "",
+    "author": "Marc Anderson",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "page": "https://xeno-canto.org/983493"
+  },
   "tarabusino": {
     "file": "tarabusino.mp3",
     "v": "3cbb3b",
@@ -2638,6 +2728,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/803907"
   },
+  "vespertilio-maggiore": {
+    "file": "vespertilio-maggiore.mp3",
+    "v": "295b3e",
+    "note": "Rallentato 10 volte: dal vero è troppo acuto per le nostre orecchie!",
+    "author": "Georg Amann",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1037485"
+  },
   "volpe-delle-ande": {
     "file": "volpe-delle-ande.mp3",
     "v": "64f19c",
@@ -2673,6 +2772,15 @@ export const SOUNDS = {
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
     "page": "https://www.inaturalist.org/observations/191460155"
+  },
+  "volpe-volante-dell-isola-di-natale": {
+    "file": "volpe-volante-dell-isola-di-natale.mp3",
+    "v": "5b6878",
+    "note": "",
+    "author": "Stewart Ford",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://xeno-canto.org/1136265"
   },
   "wapiti": {
     "file": "wapiti.mp3",

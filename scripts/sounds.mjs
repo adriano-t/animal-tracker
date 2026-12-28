@@ -47,7 +47,8 @@ for (let k = 0; k < titles.length; k += 50) {
 const made = {}; // Commons file -> mp3 name (two animals can share a recording)
 const sounds = {};
 for (const a of list) {
-  const { local, xc, inat, asIs, file = local || (inat ? `iNaturalist ${inat}` : `XC${xc}`), start = 0, dur = 15, highpass = 0, note = "" } = a.sound;
+  const { local, xc, inat, asIs, file = local || (inat ? `iNaturalist ${inat}` : `XC${xc}`), start = 0, dur = 15, highpass = 0, slow = 1, note = "" } = a.sound;
+  const cut = asIs && a.sound.dur; // an excerpt of an "ND" recording: cut without re-encoding, nothing else is touched
   const i = local ? {} : inat ? { url: `https://static.inaturalist.org/sounds/${inat}` } : xc ? { url: `https://xeno-canto.org/${xc}/download` } : info[`File:${file}`];
   if (!i || (local && !fs.existsSync(path.join(LOCAL, local)))) { console.log(`❌ ${a.name}: "${file}" not found ${local ? "in scripts/sounds/" : "on Commons"}`); continue; }
   const mp3 = (made[file] ||= `${a.id}.mp3`);
@@ -67,8 +68,9 @@ for (const a of list) {
       await sleep(10e3); // Commons blocks for 10 minutes whoever downloads too fast
     }
     // fade in first and out last (reversed), so it works whatever the real length is
-    const af = (highpass ? `highpass=f=${highpass},highpass=f=${highpass},` : "") + "loudnorm=I=-18:TP=-2,afade=t=in:d=0.15,areverse,afade=t=in:d=0.6,areverse";
-    if (asIs) fs.copyFileSync(raw, dest); // must already be an MP3
+    const af = (slow > 1 ? `aresample=441000,asetrate=${441000 / slow},aresample=44100,` : "") + (highpass ? `highpass=f=${highpass},highpass=f=${highpass},` : "") + "loudnorm=I=-18:TP=-2,afade=t=in:d=0.15,areverse,afade=t=in:d=0.6,areverse";
+    if (cut) execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(start), "-t", String(dur), "-i", raw, "-vn", "-c", "copy", "-f", "mp3", dest], { stdio: "pipe" }); // must already be an MP3
+    else if (asIs) fs.copyFileSync(raw, dest); // same
     else try {
       execFileSync("ffmpeg", ["-v", "error", "-y", "-ss", String(start), "-t", String(dur), "-i", raw, "-vn", "-map_metadata", "-1", "-ac", "1", "-ar", "44100", "-af", af, "-b:a", "96k", dest], { stdio: "pipe" });
     } catch (e) {
@@ -87,7 +89,7 @@ for (const a of list) {
     author: a.sound.author || strip(m.Artist?.value) || (local ? null : "Autore sconosciuto"),
     license: a.sound.license || strip(m.LicenseShortName?.value) || (local ? null : "vedi la pagina del file"),
     licenseUrl: m.LicenseUrl?.value || ccUrl(a.sound.license),
-    ...(asIs ? { asIs } : {}),
+    ...(asIs && !cut ? { asIs } : {}),
     page: local ? a.sound.page || null : inat ? a.sound.page : xc ? `https://xeno-canto.org/${xc}` : `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}`,
   };
 }
@@ -109,7 +111,7 @@ fs.writeFileSync(path.join(OUT, "CREDITS.md"), [
   ...list.filter((a) => sounds[a.id]).map((a) => {
     const s = sounds[a.id];
     const pd = s.licenseUrl ? `[${s.license}](${s.licenseUrl})` : s.license || "to be specified";
-    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : ""}` : a.sound.inat ? `iNaturalist ${a.sound.inat}` : a.sound.file);
+    const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : a.sound.asIs ? " (excerpt, otherwise unmodified)" : a.sound.slow ? ` (slowed down ${a.sound.slow} times)` : ""}` : a.sound.inat ? `iNaturalist ${a.sound.inat}` : a.sound.file);
     return `| ${a.name} (\`${s.file}\`) | ${s.page ? `[${name}](${s.page.replace(/\(/g, "%28").replace(/\)/g, "%29")})` : name} | ${cell(s.author || "to be specified")} | ${pd} |`;
   }),
   "",

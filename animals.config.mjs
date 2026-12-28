@@ -26,7 +26,8 @@
 //  female     : (optional) { photo, crop } shown for the individuals known to be female: only for species where the difference is evident
 //  sound      : (optional) the animal's voice: { file: Wikimedia Commons file, start, dur (seconds), highpass (Hz, cuts wind and rumble),
 //               note (shown under the button), author (only if missing on Commons) }
-//               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true)
+//               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true,
+//               which keeps the whole MP3, or only the part between start and dur, without touching it). slow: 10 = ten times slower, to hear the ultrasounds of bats
 //               or, for any other recording, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
 //  live       : (optional) for a dataset of the past ("repo", "usgs-kml"): a "live" or "movebank" source of the same species, same fields as
 //               `source`. The species then has two cards: who transmits now is live, the others stay in "Grandi viaggi del passato"
