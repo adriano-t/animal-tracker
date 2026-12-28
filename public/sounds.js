@@ -577,6 +577,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/611379"
   },
+  "avvoltoio-reale": {
+    "file": "avvoltoio-reale.mp3",
+    "v": "410742",
+    "note": "",
+    "author": "Hans Lütgens / Tierstimmenarchiv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Sarcoramphus_papa_Lue_61_2_1&autologin=true"
+  },
   "babbuino-nero": {
     "file": "babbuino-nero.mp3",
     "v": "b32f3f",
@@ -721,6 +730,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1073521"
   },
+  "bradipo-didattilo": {
+    "file": "bradipo-didattilo.mp3",
+    "v": "6525bc",
+    "note": "Soffia per dire: lasciami in pace!",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Choloepus_hoffmanni_V_1886_30_2&autologin=true"
+  },
   "bradipo-tridattilo": {
     "file": "bradipo-tridattilo.mp3",
     "v": "6507b4",
@@ -855,6 +873,15 @@ export const SOUNDS = {
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "page": "https://www.inaturalist.org/observations/139498822"
+  },
+  "caracal": {
+    "file": "caracal.mp3",
+    "v": "02cd36",
+    "note": "",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Caracal_caracal_S_548_2_1&autologin=true"
   },
   "caracara-striato": {
     "file": "caracara-striato.mp3",
@@ -1026,6 +1053,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
     "page": "https://xeno-canto.org/142574"
+  },
+  "guanay": {
+    "file": "guanay.mp3",
+    "v": "a11eae",
+    "note": "",
+    "author": "Hans Lütgens / Tierstimmenarchiv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Leucocarbo_bougainvillii_Lue_52_2_1&autologin=true"
   },
   "cormorano-orecchiuto": {
     "file": "cormorano-orecchiuto.mp3",
@@ -1261,6 +1297,15 @@ export const SOUNDS = {
     "licenseUrl": null,
     "page": "https://www.inaturalist.org/observations/414909800"
   },
+  "foca-dagli-anelli": {
+    "file": "foca-dagli-anelli.mp3",
+    "v": "df98f4",
+    "note": "",
+    "author": "Dieter Wallschläger / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Pusa_hispida_V_1553_5_1&autologin=true"
+  },
   "foca-grigia": {
     "file": "foca-grigia.mp3",
     "v": "b316d0",
@@ -1449,6 +1494,15 @@ export const SOUNDS = {
     "license": "CC0",
     "licenseUrl": null,
     "page": "https://www.inaturalist.org/observations/269815322"
+  },
+  "gatto-pescatore": {
+    "file": "gatto-pescatore.mp3",
+    "v": "261cbf",
+    "note": "Soffia per dire: lasciami in pace!",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Prionailurus_viverrinus_S_1036_2_1&autologin=true"
   },
   "gazza-marina": {
     "file": "gazza-marina.mp3",
@@ -1675,6 +1729,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/361515"
   },
+  "khulan": {
+    "file": "khulan.mp3",
+    "v": "9a198c",
+    "note": "",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Equus_hemionus_S_1407_7_1&autologin=true"
+  },
   "labbo-codalunga": {
     "file": "labbo-codalunga.mp3",
     "v": "b60ecc",
@@ -1728,6 +1791,15 @@ export const SOUNDS = {
     "license": "Public domain",
     "licenseUrl": null,
     "page": "https://xeno-canto.org/1136875"
+  },
+  "martora-pescatrice": {
+    "file": "martora-pescatrice.mp3",
+    "v": "9298b8",
+    "note": "",
+    "author": "Ben (benkendrick)",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/123940870"
   },
   "marzaiola-americana": {
     "file": "marzaiola-americana.mp3",
@@ -1944,6 +2016,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1179118"
+  },
+  "opossum": {
+    "file": "opossum.mp3",
+    "v": "257977",
+    "note": "Soffia per dire: lasciami in pace!",
+    "author": "georgenaturephotos",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/147420365"
   },
   "orchetto-marino": {
     "file": "orchetto-marino.mp3",
@@ -2350,6 +2431,15 @@ export const SOUNDS = {
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1145673"
   },
+  "renna": {
+    "file": "renna.mp3",
+    "v": "cff09f",
+    "note": "Non è una voce: sono le zampe che schioccano quando cammina!",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Rangifer_tarandus_V_2064_1_1&autologin=true"
+  },
   "rondine": {
     "file": "rondine.mp3",
     "v": "292f59",
@@ -2673,6 +2763,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1013367"
+  },
+  "tricheco": {
+    "file": "tricheco.mp3",
+    "v": "fe9a35",
+    "note": "",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Odobenus_rosmarus_S_613_2_1&autologin=true"
   },
   "tucano-carenato": {
     "file": "tucano-carenato.mp3",

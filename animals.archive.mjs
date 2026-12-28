@@ -156,6 +156,7 @@ const ENTRIES = [
     wiki: "Tibetan_antelope", focus: "68% 28%",
     study: 1852340122, taxon: "Pantholops hodgsonii", sensor: 82798, gapHours: 24, maxSpeed: 12,
     tags: ["41","44","39","35","38","42","40","36"],
+    drop: { 39: ["2010-10-03", "2011-03-08", "2012-10-08", "2013-01-28"], 38: ["2010-10-11", "2010-12-30", "2013-02-25", "2013-03-05"], 42: ["2012-10-08"] },
     by: "Buho Hoshino", title: "Tibetan antelope migration between Sanjiangyuan and Hoh-Xil", license: "CC_BY_NC",
   },
   {
@@ -260,6 +261,7 @@ const ENTRIES = [
   {
     id: "avvoltoio-reale", name: "Avvoltoio reale", kind: "rapace", color: "#2f8f5b", habitat: "Amazzonia, Perù",
     fact: "Ha la testa di tutti i colori: arancione, rosso, viola e giallo. Vive nelle foreste del Sud America.",
+    sound: { tsa: "Sarcoramphus_papa_Lue_61_2_1", start: 0, dur: 7.4, highpass: 120, author: "Hans Lütgens / Tierstimmenarchiv", license: "CC BY-SA 4.0" },
     wiki: "King_vulture", focus: "46% 53%",
     study: 2122748764, taxon: "Sarcoramphus papa", sensor: 2299894820, gapHours: 6, maxSpeed: 100,
     tags: ["Goku","Koki"],
@@ -298,6 +300,7 @@ const ENTRIES = [
     wiki: "Bowhead_whale", focus: "68% 62%", zoom: 2.4,
     study: 467031755, taxon: "Balaena mysticetus", sensor: 82798, gapHours: 12, maxSpeed: 12,
     tags: ["128145","128152","114495","128150","128151","114500","128146","114496"],
+    drop: { 128151: ["2014-12-25"], 114500: ["2012-09-24"] },
     by: "Steve Ferguson", title: "Bowhead whale Foxe Basin", license: "CC_0",
   },
   {
@@ -420,6 +423,7 @@ const ENTRIES = [
   {
     id: "bradipo-didattilo", name: "Bradipo didattilo", kind: "arboreo", color: "#7a6248", habitat: "Puerto Viejo, Costa Rica",
     fact: "Mangia, dorme e fa i cuccioli a testa in giù. Scende dall'albero circa una volta a settimana per fare la cacca!",
+    sound: { tsa: "Choloepus_hoffmanni_V_1886_30_2", start: 0, dur: 5, highpass: 200, note: "Soffia per dire: lasciami in pace!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Hoffmann's_two-toed_sloth", focus: "80% 47%",
     study: 4725153649, taxon: "Choloepus hoffmanni", sensor: 653, gapHours: 12, maxSpeed: 10, homeKm: 15,
     tags: ["Debbie","Freckle","Ponder","Nacho","Tender","Thanos","Cacao"],
@@ -563,6 +567,7 @@ const ENTRIES = [
   {
     id: "caracal", name: "Caracal", kind: "felino", color: "#2f8f5b", habitat: "Città del Capo, Sudafrica",
     fact: "Ha due ciuffi neri sulle orecchie e salta così in alto da prendere gli uccelli al volo!",
+    sound: { tsa: "Caracal_caracal_S_548_2_1", start: 4, dur: 13.4, highpass: 500, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Caracal", focus: "13% 23%",
     study: 1832666571, taxon: "Caracal caracal", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Azure - TMC16","Atticus - TMC10","Protea - TMC24","Fire Lily - TMC03","Titan - TMC25","Madala - TMC12","Spitfire - TMC22","Xolani - TMC20"],
@@ -750,6 +755,7 @@ const ENTRIES = [
   {
     id: "guanay", name: "Cormorano guanay", kind: "marino", color: "#2f8f5b", habitat: "Costa del Perù",
     fact: "Pesca in gruppi enormi: vola sul mare in lunghe file che sembrano fiumi.",
+    sound: { tsa: "Leucocarbo_bougainvillii_Lue_52_2_1", start: 12, dur: 7.5, highpass: 150, author: "Hans Lütgens / Tierstimmenarchiv", license: "CC BY-SA 4.0" },
     wiki: "Guanay_cormorant", focus: "58% 25%",
     study: 5627630439, taxon: "Leucocarbo bougainvillii", sensor: 653, gapHours: 1, maxSpeed: 110,
     tags: ["G10GUCO_COR01_2019","G09GUCO_COR04_2019","G11GUCO_COR07_2019","G15GUCO_COR05_2019","G16GUCO_COR02_2019","G13GUCO_COR08_2019","G22GUCO_20191124_A48","G14GUCO_COR03_2019"],
@@ -993,9 +999,11 @@ const ENTRIES = [
   {
     id: "foca-dagli-anelli", name: "Foca dagli anelli", kind: "foca", color: "#4f8a3a", habitat: "Baia di Hudson, Canada",
     fact: "Con le unghie tiene aperti dei buchi nel ghiaccio per respirare. Ha il pelo decorato con tanti anellini chiari.",
+    sound: { tsa: "Pusa_hispida_V_1553_5_1", start: 0.3, dur: 5, highpass: 150, author: "Dieter Wallschläger / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Ringed_seal", focus: "71% 34%",
     study: 467037497, taxon: "Pusa hispida", sensor: 82798, gapHours: 12, maxSpeed: 25,
     tags: ["39383","94537","43845","94526","116495","106373","94527","94528"],
+    drop: { 94537: ["2009-09-07", "2010-01-25"], 94527: ["2009-10-16"] },
     by: "Steve Ferguson", title: "Ringed seals Sanikiluaq", license: "CC_0",
   },
   {
@@ -1076,6 +1084,7 @@ const ENTRIES = [
     wiki: "Ivory_gull", focus: "52% 50%", zoom: 2,
     study: 1123149708, taxon: "Pagophila eburnea", sensor: 653, gapHours: 2, maxSpeed: 110,
     tags: ["931013","931012","6296602","5103840","5127188","6296612","6296614","5127196"],
+    mixedDates: ["931013", "931012"],
     by: "Morten Frederiksen", title: "Ivory gull N Greenland 2018/19", license: "CC_BY_NC",
   },
   {
@@ -1198,6 +1207,7 @@ const ENTRIES = [
   {
     id: "gatto-pescatore", name: "Gatto pescatore", kind: "felino", color: "#9b4f96", habitat: "Khao Sam Roi Yot, Thailandia",
     fact: "È un gatto che adora l'acqua: si tuffa e pesca con le zampe!",
+    sound: { tsa: "Prionailurus_viverrinus_S_1036_2_1", start: 0, dur: 5, highpass: 150, note: "Soffia per dire: lasciami in pace!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Fishing_cat", focus: "71% 29%",
     study: 2728151646, taxon: "Prionailurus viverrinus", sensor: 653, gapHours: 6, maxSpeed: 40,
     tags: ["Dok-bua","Ma-li","Ra-Aong","Phak-Bung","Kha-Nun","Feuang-fa","Cha-Kam","Aim-on"],
@@ -1238,6 +1248,7 @@ const ENTRIES = [
     study: 2970193504, taxon: "Falco tinnunculus", sensor: 653, gapHours: 24, maxSpeed: 120,
     tags: ["MX5061","MX8153","M15219","MX5893","MX5892","MX5900","MX4477","MX4476"],
     by: "Javier Bustamante", title: "(EBD) Common Kestrel (Falco tinnunculus) Spain, MERCURIO-SUMHAL", license: "CC_BY_NC",
+    live: { days: 120, maxInd: 8, gapHours: 3 },
   },
   {
     id: "gheppio-australiano", name: "Gheppio australiano", kind: "rapace", color: "#7a6248", habitat: "Adelaide, Australia",
@@ -1439,6 +1450,7 @@ const ENTRIES = [
   {
     id: "khulan", name: "Khulan", kind: "ungulato", color: "#3a86c8", habitat: "Deserto del Gobi, Mongolia",
     fact: "È un asino selvatico del deserto: per trovare l'acqua sa scavare buche nella sabbia, e poi ci bevono anche gli altri animali.",
+    sound: { tsa: "Equus_hemionus_S_1407_7_1", start: 6.4, dur: 10.2, highpass: 200, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Mongolian_wild_ass", focus: "63% 75%", zoom: 2,
     study: 14288429, taxon: "Equus hemionus", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["Baira","Gerlee","Khushaat","Atos","Khuyg","Leroy","Zar","Sutai"],
@@ -1501,7 +1513,7 @@ const ENTRIES = [
     fact: "Corre a 70 chilometri all'ora e cambia direzione di colpo. In primavera le lepri fanno la boxe!",
     sound: { inat: "873020.mp3", page: "https://www.inaturalist.org/observations/196104539", start: 17.9, dur: 10, author: "Catmaove", license: "CC BY-NC 4.0" },
     wiki: "European_hare", focus: "30% 38%",
-    study: 3133580132, taxon: "Lepus europaeus", sensor: 653, gapHours: 12, maxSpeed: 30,
+    study: 3133580132, taxon: "Lepus europaeus", sensor: 653, gapHours: 12, homeKm: 10, maxSpeed: 30,
     tags: ["RO02","AN01","OO02","RO01","OO01","HG01","TH02","HG02"],
     by: "Chloe tavernier", title: "GPS tracking of European hare in and near solar fields", license: "CC_BY_NC",
   },
@@ -1517,6 +1529,7 @@ const ENTRIES = [
   {
     id: "martora-pescatrice", name: "Martora pescatrice", kind: "piccolo", color: "#c0436b", habitat: "Stato di New York, USA",
     fact: "A dispetto del nome non pesca quasi mai: è uno dei pochi animali che riesce a cacciare gli istrici.",
+    sound: { inat: "485531.mp3", page: "https://www.inaturalist.org/observations/123940870", start: 3, dur: 9, highpass: 2500, author: "Ben (benkendrick)", license: "CC BY-NC 4.0" },
     wiki: "Fisher_(animal)", focus: "36% 49%",
     study: 6925808, taxon: "Martes pennanti", sensor: 653, gapHours: 2, maxSpeed: 30,
     tags: ["M5","M4","M2","M3","M1","F1","F2","F3"],
@@ -1609,6 +1622,7 @@ const ENTRIES = [
     wiki: "Narwhal", focus: "57% 38%", zoom: 1.6,
     study: 6708221942, taxon: "Monodon monoceros", sensor: 82798, gapHours: 12, maxSpeed: 12,
     tags: ["51873","51879","57590","51872","39256","39287","39311","51871"],
+    drop: { 57590: ["2012-02-19"] },
     by: "Cortney Watt", title: "Baffin Bay narwhal- 2009 to 2012 Argos data- Fisheries and Oceans Canada", license: "CC_0",
   },
   {
@@ -1749,6 +1763,7 @@ const ENTRIES = [
   {
     id: "opossum", name: "Opossum della Virginia", kind: "piccolo", color: "#8a5cc2", habitat: "Saint Louis, USA",
     fact: "Quando ha paura cade a terra e fa finta di essere morto. I piccoli viaggiano aggrappati alla schiena della mamma!",
+    sound: { inat: "596313.wav", page: "https://www.inaturalist.org/observations/147420365", start: 1.8, dur: 2, highpass: 700, note: "Soffia per dire: lasciami in pace!", author: "georgenaturephotos", license: "CC BY-NC 4.0" },
     wiki: "Virginia_opossum", focus: "70% 30%",
     study: 1605024900, taxon: "Didelphis virginiana", sensor: 653, gapHours: 6, maxSpeed: 30,
     tags: ["24FPDV013","24FPDV017"],
@@ -2218,6 +2233,7 @@ const ENTRIES = [
   {
     id: "renna", name: "Renna", kind: "cervide", color: "#9b4f96", habitat: "Isole Svalbard, Norvegia",
     fact: "È l'unico cervo in cui anche le femmine hanno i palchi. In inverno i suoi occhi cambiano colore: da dorati diventano blu!",
+    sound: { tsa: "Rangifer_tarandus_V_2064_1_1", start: 0.8, dur: 9.6, highpass: 500, note: "Non è una voce: sono le zampe che schioccano quando cammina!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Reindeer", focus: "44% 43%",
     study: 2608802883, taxon: "Rangifer tarandus", sensor: 653, gapHours: 24, maxSpeed: 40,
     tags: ["B105","B139","B103","B106","B100","B130","B140","B101"],
@@ -2398,6 +2414,7 @@ const ENTRIES = [
     wiki: "Red-throated_loon", focus: "39% 36%",
     study: 3168030668, taxon: "Gavia stellata", sensor: 82798, gapHours: 12, maxSpeed: 100,
     tags: ["1367-19546","1587-50829","1587-50822","2017-14910","1587-50820","1367-19555","0767-05229","1367-19517"],
+    drop: { "1587-50822": ["2015-01-28"], "2017-14910": ["2014-09-17", "2015-02-01"], "0767-05229": ["2015-12-22"] },
     by: "Caleb Spiegel", title: "Red-throated Loon (Diving Bird Study)", license: "CC_0",
   },
   {
@@ -2606,6 +2623,7 @@ const ENTRIES = [
   {
     id: "tricheco", name: "Tricheco", kind: "foca", color: "#b8860b", habitat: "Tra Alaska e Siberia",
     fact: "Usa le zanne come piccozze per tirarsi su dal ghiaccio, e i baffi per trovare le vongole sul fondo del mare.",
+    sound: { tsa: "Odobenus_rosmarus_S_613_2_1", start: 0, dur: 13.8, highpass: 120, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Walrus", focus: "31% 49%",
     study: 1420256397, taxon: "Odobenus rosmarus", sensor: 82798, gapHours: 6, maxSpeed: 25,
     tags: ["459","630","616","621","397","439","603","612"],
@@ -2762,7 +2780,7 @@ const ENTRIES = [
   },
 ];
 
-export const ARCHIVE = ENTRIES.map(({ kind, focus, zoom = 1.4, study, taxon, tags, sensor, gapHours, maxSpeed, homeKm, by, title, doi, license, live, ...a }) => {
+export const ARCHIVE = ENTRIES.map(({ kind, focus, zoom = 1.4, study, taxon, tags, sensor, gapHours, maxSpeed, homeKm, drop, mixedDates, by, title, doi, license, live, ...a }) => {
   const credit = `${by ? `${by} – ` : ""}Movebank, studio "${title}" (ID ${study})${doi ? `, https://doi.org/${doi}` : ""}. Tracce semplificate, nomi inventati.`;
   const shared = { studyId: study, sensorTypeId: sensor, maxSpeed, credit, license: LICENSES[license] };
   return {
@@ -2770,7 +2788,7 @@ export const ARCHIVE = ENTRIES.map(({ kind, focus, zoom = 1.4, study, taxon, tag
     group: KINDS[kind][0],
     move: KINDS[kind][1],
     crop: focus ? { focus, zoom } : undefined,
-    source: { type: "movebank-archive", ...shared, tags, gapHours, homeKm, maxPoints: 700, minPoints: 12 },
+    source: { type: "movebank-archive", ...shared, tags, gapHours, homeKm, drop, mixedDates, maxPoints: 700, minPoints: 12 },
     ...(live ? { live: { type: "movebank", ...shared, taxon, ...live } } : {}),
   };
 });

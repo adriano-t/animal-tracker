@@ -59,7 +59,7 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 - **Animal Telemetry Network (NOAA)**: the data is open, but it's an archive without recent positions.
 - **Dryad**: API downloads require a (free) token; the useful datasets were already covered by USGS anyway.
 - **CARTO basemaps**: now require an API key; replaced by Esri and OpenStreetMap.
-- **INBO studies (Belgium: turtle doves, harriers, Mediterranean, Armenian and herring gulls)**: Movebank lists them as updated today, but the account API returned no positions for the last 30 days (checked December 2026), so they weren't added. The public API confirmed it for two of the five studies checked and didn't answer for the others, so they're worth another try.
+- **INBO studies (Belgium: turtle doves, marsh harriers, Mediterranean, Armenian and herring gulls)**: Movebank lists them as updated today, but the positions arrive with a delay of about six months (in December 2026 the last ones were from the end of June), so they can't be live.
 - **GBIF / eBird**: these are sightings, not tracks of individual animals.
 
 > Movebank accepts **only one request at a time** per IP address: the server queues the refreshes and, if it gets "too many requests" (429), waits a minute and retries.
@@ -109,7 +109,7 @@ Add an entry in `animals.config.mjs`. Here is an example with a live Movebank st
 
 **Fun facts:** add an entry with the same `id` in `public/trivia.js` (4 identity-card values + 6 facts). Without it the animal simply has no 💡 button.
 
-**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), `sound: { xc: 977785, author, license }` for a xeno-canto.org recording, `sound: { inat: "1205112.m4a", page, author, license }` for an iNaturalist one (name of the sound file and page of the observation), or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
+**Voice:** add `sound: { file: "Commons file.ogg", start: 3, dur: 15, note: "…" }` (a Wikimedia Commons recording, seconds to keep, optional line shown under the button; `highpass: 400` cuts wind and rumble below that many Hz, `author` fills in a name missing on Commons), `sound: { xc: 977785, author, license }` for a xeno-canto.org recording, `sound: { inat: "1205112.m4a", page, author, license }` for an iNaturalist one (name of the sound file and page of the observation), `sound: { tsa: "Caracal_caracal_S_548_2_1", author, license }` for the [Tierstimmenarchiv](https://suche.tierstimmenarchiv.de) of the Berlin natural history museum (record id without `TSA:`), or `sound: { local: "file.mp3", author, license, page }` for a recording of your own put in `scripts/sounds/`, then run `npm run sounds` (needs ffmpeg).
 
 **Photo:** by default it is the one on the `wiki` page. If the face gets cut off (cards are 4:3), pick another Wikimedia Commons file with `photo: "File name.jpg"`, then run `npm run data -- --photos --force <id>` and `npm run credits`.
 

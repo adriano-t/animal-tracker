@@ -15,6 +15,8 @@
 //  homeKm     : for animals that don't travel: drops the positions farther than this from their usual place (sensor errors)
 //  daily      : ("movebank-archive" only) downloads one position a day per individual, for studies with millions of them
 //  since/until: ("movebank-archive" only) first day to download and first day to leave out, "YYYY-MM-DD"
+//  drop       : { tag: ["YYYY-MM-DD", ...] } days (UTC) to leave out: sensor errors that maxSpeed can't catch
+//  mixedDates : tags whose dates have day and month swapped here and there: only the days from the 13th on are kept, the others can't be trusted
 //  maxSpeed   : km/h above which a point is considered a sensor error
 //  ref        : ("repo" only) the "reference-data" CSV of the same dataset, which says who is male and who is female
 //  sex        : "m" or "f" when the whole dataset is of one sex. Movebank studies need neither: the account API tells
@@ -28,6 +30,7 @@
 //               note (shown under the button), author (only if missing on Commons) }
 //               or, from xeno-canto.org, { xc: number, author, license, start, dur, ... } ("ND" licenses forbid changes: add asIs: true,
 //               which keeps the whole MP3, or only the part between start and dur, without touching it). slow: 10 = ten times slower, to hear the ultrasounds of bats
+//               or, from the Animal Sound Archive of the Berlin museum (tierstimmenarchiv.de), { tsa: record id without "TSA:", author, license, start, dur, ... }
 //               or, for any other recording, { local: file in scripts/sounds/, author, license, page, start, dur, ... }, see scripts/sounds.mjs
 //  live       : (optional) for a dataset of the past ("repo", "usgs-kml"): a "live" or "movebank" source of the same species, same fields as
 //               `source`. The species then has two cards: who transmits now is live, the others stay in "Grandi viaggi del passato"
@@ -269,7 +272,7 @@ const MAIN = [
     color: "#b91c1c",
     habitat: "Sudafrica e Mozambico",
     move: "volato",
-    fact: "L'aquila giocoliera fa acrobazie in volo come un giocoliere! Qui c'è anche un avvoltoio testabianca, seguito insieme a lei.",
+    fact: "L'aquila giocoliera fa acrobazie in volo come un giocoliere!",
     wiki: "Bateleur",
     crop: { focus: "45% 38%", zoom: 2.2 }, // photo crop inside the map marker
     sound: { xc: 940364, start: 1.4, highpass: 300, author: "Vikram", license: "CC BY-NC-SA 4.0" },
@@ -278,6 +281,7 @@ const MAIN = [
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
       studyId: 1941203363,
       sensorTypeId: 653, // GPS
+      taxon: "Terathopius ecaudatus", // the study also has a white-headed vulture and tawny eagles, with too few positions to be live
       days: 30,
       maxInd: 4,
       gapHours: 3,
@@ -1019,6 +1023,7 @@ const MAIN = [
       url: REPO + "a989c4a6-a66f-4614-84f1-35d7876c63aa/content",
       ref: REPO + "05e7ce68-7ffc-4f6d-a83f-d2ffb713f8b5/content",
       maxInd: 8,
+      drop: { "11515a": ["2005-10-17"] },
       gapHours: 12,
       maxSpeed: 120,
       credit: "Movebank Data Repository – \"HawkWatch International Golden Eagles\"",

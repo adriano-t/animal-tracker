@@ -246,7 +246,7 @@ function cardData(a, id, live, inds, sources) {
     female: a.female && photoUrl(`${a.id}-f`) ? { photo: photoUrl(`${a.id}-f`), crop: a.female.crop || null, photoCredit: photoMeta(`${a.id}-f`) } : null,
     first: inds.length ? Math.min(...inds.map((i) => i.start)) : null, // to sort by most recent
     last: inds.length ? Math.max(...inds.map((i) => i.end)) : null,
-    credit: sources.map((s) => s.credit).join(" · ").replaceAll("nomi inventati", namesNote(inds)),
+    credit: [...new Set(sources.map((s) => s.credit))].join(" · ").replaceAll("nomi inventati", namesNote(inds)),
     license: [...new Set(sources.map((s) => s.license))].join(" · "),
     ready: live || inds.length > 0 || !!liveSource(a),
   };
