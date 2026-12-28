@@ -1,6 +1,6 @@
 :root {
-  --sky1: #38b6ff;
-  --sky2: #0e7ac4;
+  --sky1: #0e7ac4;
+  --sky2: #0a5a96;
   --bg: #eaf6ff;
   --ink: #17324d;
   --ink-soft: #4d6680;
@@ -9,6 +9,7 @@
   --btn: #0f6cae;
   --btn-soft: #e6f1fa;
   --live: #ff3b5c;
+  --live-ink: #c9103a; /* the same red, dark enough for text */
   --radius: 22px;
   --shadow: 0 10px 30px rgba(14, 60, 110, 0.14);
   --shadow-sm: 0 4px 14px rgba(14, 60, 110, 0.12);
@@ -28,7 +29,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 4px solid #ffcf3d; outline-offset: 3px; border-radius: 12px; }
+/* dark line + yellow ring: one of the two is always visible, on white and on the map */
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; box-shadow: 0 0 0 4px #ffcf3d !important; }
+h1:focus, h2:focus { outline: none; box-shadow: none !important; } /* they only receive the reading point, nobody can press them */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; }
 
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; padding: 8px 14px; border-radius: 10px; z-index: 9999; }
@@ -46,7 +50,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   overflow: hidden;
 }
 .hero-inner { position: relative; max-width: 760px; margin: 0 auto; z-index: 1; }
-.hero-kicker { margin: 0 0 6px; font-weight: 800; letter-spacing: .04em; opacity: .95; }
+.hero-kicker { margin: 0 0 6px; font-weight: 800; letter-spacing: .04em; }
 .hero h1 {
   font-family: var(--font-title);
   font-size: clamp(2.2rem, 7vw, 4rem);
@@ -54,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   margin: 0 0 12px;
   text-shadow: 0 4px 0 rgba(0, 0, 0, .12);
 }
-.hero-sub { font-size: clamp(1.05rem, 2.6vw, 1.3rem); margin: 0 auto; max-width: 580px; opacity: .95; line-height: 1.45; }
+.hero-sub { font-size: clamp(1.05rem, 2.6vw, 1.3rem); margin: 0 auto; max-width: 580px; line-height: 1.45; }
 .hero-wave { position: absolute; bottom: -1px; left: 0; width: 100%; height: 70px; fill: var(--bg); }
 
 .cloud { position: absolute; background: #fff; border-radius: 999px; opacity: .25; animation: drift 40s linear infinite; }
@@ -103,7 +107,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .cards > li:hover .card { box-shadow: 0 16px 36px rgba(14, 60, 110, .2); }
 }
 .cards > li:has(.card:active) { transform: scale(.98); }
-.card-kind { font-weight: 600; font-size: .8em; opacity: .7; }
+.card-kind { font-weight: 600; font-size: .8em; color: var(--ink-soft); }
 .card[disabled] { opacity: .55; cursor: not-allowed; }
 .card-photo { position: relative; aspect-ratio: 4 / 3; background: var(--c, #9cc) center / cover no-repeat; }
 .card-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -122,7 +126,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .live-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--live); display: inline-block; box-shadow: 0 0 0 0 rgba(255, 59, 92, .6); animation: pulse 1.6s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(255, 59, 92, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 59, 92, 0); } }
-.live-badge { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--live); font-weight: 800; font-size: .78rem; letter-spacing: .06em; padding: 6px 10px; border-radius: 999px; box-shadow: var(--shadow-sm); }
+.live-badge { white-space: nowrap; flex: none; display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--live-ink); font-weight: 800; font-size: .78rem; letter-spacing: .06em; padding: 6px 10px; border-radius: 999px; box-shadow: var(--shadow-sm); }
 .live-badge .live-dot { width: 9px; height: 9px; }
 
 /* ================= MAP ================= */
@@ -144,6 +148,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .btn-round:active { transform: scale(.92); }
 #btn-back { color: var(--ink); }
 #btn-back .chevron { width: 34px; height: 34px; display: block; }
+.btn-big { font-family: var(--font-title); font-size: 1.25rem; color: var(--ink); }
+.hero .btn-big { position: absolute; z-index: 2; right: 14px; top: calc(14px + var(--safe-t)); }
 .btn-round[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .topbar-title {
   flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px;
@@ -187,7 +193,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border: 3px solid transparent; background: #f1f6fb; border-radius: 999px;
   padding: 4px 14px 4px 4px; font-weight: 800; font-size: .98rem; min-height: 48px;
 }
-.chip .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 1.05rem; }
+.chip .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--on, #fff); font-size: 1.05rem; }
+/* under each name, a sample of its line on the map */
+.chip-text { display: grid; line-height: 1.15; text-align: left; }
+.chip-line { width: 0; min-width: max(100%, 40px); height: 5px; margin-top: 2px; }
+.chip-line path { stroke: var(--c); stroke-width: 3.5; stroke-linecap: round; fill: none; }
 .chip[aria-checked="true"] { border-color: var(--c); background: #fff; box-shadow: var(--shadow-sm); }
 .sex { font-family: system-ui, "Segoe UI Symbol", sans-serif; font-weight: 800; }
 .chip.all .dot { background: linear-gradient(135deg, #ff8a3d, #ff3b5c, #8b5cf6, #3aa0ff); }
@@ -200,10 +210,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .player { display: flex; align-items: center; justify-content: center; gap: 14px; }
 .btn-play {
   width: 64px; height: 64px; border-radius: 50%; border: 0; flex: none;
-  background: var(--accent); color: #fff; font-size: 1.7rem; box-shadow: 0 6px 0 #d96a20;
+  background: var(--accent); color: var(--ink); font-size: 1.7rem; box-shadow: 0 6px 0 #d96a20;
   transition: transform .1s, box-shadow .1s;
 }
 .btn-play:active { transform: translateY(4px); box-shadow: 0 2px 0 #d96a20; }
+.btn-tell[aria-pressed="true"] { background: var(--ink) !important; }
 .btn-step { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #f1f6fb; font-size: 1.15rem; flex: none; }
 
 input[type="range"] { width: 100%; margin: 14px 0 6px; height: 34px; background: none; -webkit-appearance: none; appearance: none; }
@@ -240,7 +251,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .pin .pin-art { width: 74%; height: 74%; object-fit: contain; }
 .pin-name {
   position: absolute; top: 70px; left: 50%; transform: translateX(-50%);
-  background: var(--c); color: #fff; font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
+  background: var(--c); color: var(--on, #fff); font-weight: 800; font-size: 13px; padding: 2px 10px; border-radius: 999px; white-space: nowrap;
   box-shadow: 0 3px 8px rgba(0, 0, 0, .25); font-family: var(--font);
 }
 .pin-wrap.small .pin { width: 52px; height: 52px; border-width: 3px; font-size: 22px; }
@@ -248,6 +259,7 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .pin-wrap.small .pin-wrap.inactive { opacity: .45; filter: grayscale(.7); }
 .pin-wrap.inactive .pin { animation: none; }
 @keyframes bob { 50% { transform: translateY(-5px); } }
+.trail-letter { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; background: var(--c); color: var(--on, #fff); font: 800 12px/1 var(--font); box-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
 .start-pin { font-size: 22px; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .35)); }
 .leaflet-container { font-family: var(--font); }
 .leaflet-control-attribution { font-size: 10px; }
@@ -319,7 +331,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .card-voice .ico-stop, .card-voice.on .ico-play { display: none; }
 .card-voice.on .ico-stop { display: block; }
 .card-voice:active { transform: scale(.92); }
-#btn-trivia { position: absolute; z-index: 1000; left: 12px; top: calc(76px + var(--safe-t)); }
+.side-tools { position: absolute; z-index: 1000; left: 12px; top: calc(76px + var(--safe-t)); display: flex; align-items: center; gap: 8px; }
+.side-tools .btn-big { width: 44px; height: 44px; font-size: 1.1rem; }
 
 .trivia {
   width: min(560px, calc(100vw - 32px)); max-width: none; max-height: min(860px, calc(100dvh - 32px));
@@ -341,8 +354,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .trivia-id dd { margin: 2px 0 0; font-weight: 800; font-size: .98rem; line-height: 1.25; }
 .sound { padding: 12px 14px 0; text-align: center; }
 .sound-btn {
-  width: 100%; min-height: 56px; border: 0; border-radius: 18px; color: #fff; font-family: var(--font-title); font-weight: 600; font-size: 1.2rem;
-  background: linear-gradient(90deg, #d96a20 var(--p, 0%), var(--accent) var(--p, 0%)); box-shadow: 0 5px 0 #d96a20; transition: transform .1s, box-shadow .1s;
+  width: 100%; min-height: 56px; border: 0; border-radius: 18px; color: var(--ink); font-family: var(--font-title); font-weight: 600; font-size: 1.2rem;
+  background: linear-gradient(90deg, #ffb98a var(--p, 0%), var(--accent) var(--p, 0%)); box-shadow: 0 5px 0 #d96a20; transition: transform .1s, box-shadow .1s;
 }
 .sound-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #d96a20; }
 .sound-note { margin: 12px 0 0; font-weight: 700; line-height: 1.35; }
@@ -351,6 +364,8 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .app-version { margin: 10px 0 0; font-weight: 700; text-wrap: balance; }
 .sound-credit a, .trivia-source a { color: inherit; }
 .trivia-source { margin: 12px 0 0; color: var(--ink-soft); font-size: .75rem; text-align: center; }
+.read-btn { display: block; width: calc(100% - 28px); margin: 12px 14px 0; min-height: 52px; border: 0; border-radius: 18px; background: #fff; color: var(--btn); font-family: var(--font-title); font-weight: 600; font-size: 1.15rem; box-shadow: var(--shadow-sm); }
+.trivia-list li.reading { background: #fff6d6; }
 .trivia-list { list-style: none; margin: 0; padding: 10px 14px calc(20px + var(--safe-b)); display: grid; gap: 10px; }
 .trivia-list li { display: flex; gap: 12px; background: #fff; border-radius: 18px; padding: 14px; border-left: 6px solid var(--c); }
 .trivia-ico { font-size: 1.9rem; line-height: 1.1; flex: none; }
@@ -366,9 +381,44 @@ input[type="range"]::-moz-range-thumb { width: 24px; height: 24px; border-radius
 .animal-pop a.leaflet-popup-close-button { width: 32px; height: 32px; font-size: 22px; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .pop-photo { display: block; width: 100%; height: 150px; object-fit: cover; border-bottom: 5px solid var(--c); }
 .pop-body { padding: 10px 14px 12px; }
-.pop-name { font-family: var(--font-title); font-size: 1.35rem; font-weight: 600; margin: 0; color: var(--c); }
+.pop-name { font-family: var(--font-title); font-size: 1.35rem; font-weight: 600; margin: 0; color: var(--ink); }
 .pop-kind { margin: 0 0 6px; font-weight: 800; color: var(--ink-soft); font-size: .85rem; }
 .pop-line { margin: 4px 0 0; font-weight: 700; color: var(--ink); font-size: .9rem; line-height: 1.35; }
+
+/* ===== "Aa": larger text ===== every size in rem grows by itself, here are the others */
+html.big { font-size: 125%; }
+.big .pin { width: 82px; height: 82px; border-width: 5px; }
+.big .pin-name { top: 86px; font-size: 18px; }
+.big .pin-wrap.small .pin { width: 65px; height: 65px; border-width: 4px; }
+.big .pin-wrap.small .pin-name { top: 68px; font-size: 16px; }
+.big .trail-letter { width: 30px; height: 30px; font-size: 17px; margin: -4px; }
+.big .date-small { white-space: normal; }
+/* on a phone the name takes two lines instead of one, and the place (written on the card too) leaves it the room */
+@media (max-width: 600px) {
+  .big .topbar-title h2 { white-space: normal; font-size: .95rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .big .topbar-title p { display: none; }
+}
+.big .stat small, .big .sound-credit, .big .trivia-source { font-size: .85rem; }
+.big .leaflet-control-attribution { font-size: 12px; }
+.big .player { gap: 8px; }
+.big .sheet.collapsed { transform: translateY(calc(100% - 300px - var(--safe-b))); }
+@media (min-width: 900px) { .big .sheet { width: 460px; } .big .sheet.collapsed { transform: none; } }
+
+/* ===== high contrast, when chosen in the settings of the device ===== */
+@media (prefers-contrast: more) {
+  :root { --ink: #000; --ink-soft: #1f2d3a; --btn: #003f73; --live-ink: #a00028; --sky1: #06406e; --sky2: #06406e; }
+  .card, .btn-round, .btn-step, .btn-play, .btn-trivia, .card-voice, .chip, .stat, .sheet, .topbar-title, .trivia-id > div, .trivia-list li, .sound-btn, .read-btn, .finder-groups button { border: 2px solid var(--ink); }
+  .trivia-list li { border-left: 6px solid var(--ink); }
+  .chip[aria-checked="true"] { outline: 3px solid var(--ink); outline-offset: -5px; }
+  .topbar-title { background: #fff; }
+}
+/* Windows high contrast replaces every color: these ones carry a meaning */
+@media (forced-colors: active) {
+  .chip .dot, .chip-line, .pin, .pin-name, .trail-letter, input[type="range"], .live-dot { forced-color-adjust: none; }
+  .btn-round, .btn-step, .btn-play, .btn-trivia, .card-voice, .sound-btn, .read-btn, .card, .finder-groups button { border: 2px solid ButtonBorder; }
+  .chip-line { background: #fff; border-radius: 3px; }
+  .btn-round[aria-pressed="true"], .btn-step[aria-pressed="true"], .chip[aria-checked="true"], .finder-groups button[aria-pressed="true"] { outline: 3px solid Highlight; }
+}
 
 /* hand-drawn Italian flag (Windows does not show flag emojis) */
 .flag-it { display: inline-block; width: 1.25em; height: .85em; border-radius: 4px; flex: none;

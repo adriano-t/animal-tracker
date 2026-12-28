@@ -38,6 +38,11 @@ The layout adapts by itself: on phones the panel sits at the bottom (open and cl
 - **IN DIRETTA** (live) animals update by themselves: the server re-downloads the data every hour (even if nobody has the app open) and an open page refreshes every 10 minutes. While an update is waiting its turn, the last saved positions are shown. The server needs to be running.
 - Keyboard: `space` play/pause, `←` `→` previous/next day, `Esc` goes back.
 
+### For blind, low-vision and color-blind children
+- 🗣️ next to the player tells the journey aloud (where the animal is, how far it went and in which direction); **Leggi ad alta voce** in the fun facts reads them, starting with what the animal looks like (`public/looks.js`). Both use the voice of the device (`public/speech.js`): no audio files. Without 🗣️ the same sentences go to the screen reader.
+- **Aa** makes text, markers and trails larger, and is remembered. The high-contrast setting of the device is followed too.
+- Each individual has its own color **and** its own line pattern, shown under its name, with its initial along the path. The palette (`COLORS` in `public/app.js`) was chosen by simulating the three kinds of color blindness: re-check it before changing a color.
+
 ## Where the data comes from (source analysis)
 
 | Source | What it offers | Access | Used for |
@@ -134,6 +139,8 @@ scripts/sounds.mjs     animal voices -> public/audio/, public/sounds.js (needs f
 scripts/photo-credits.mjs  author/license of each photo -> public/img/CREDITS.md
 public/trivia.js       fun facts of each animal ("Curiosità" button)
 public/trivia-archive.js  the same for the species of the big archive
+public/looks.js        what each species looks like, in words (a new animal needs its line here too)
+public/speech.js       reading aloud with the voice of the device
 public/                web app (HTML/CSS/JS, PWA); public/config.js = API base URL
 ```
 

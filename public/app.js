@@ -3,9 +3,21 @@
 
 import { TRIVIA } from "./trivia.js";
 import { SOUNDS } from "./sounds.js";
+import { canSpeak, noItalian, speak, hush, speaking } from "./speech.js";
 
 const $ = (s) => document.querySelector(s);
-const COLORS = ["#ff5d5d", "#2f9bff", "#2fbf71", "#f7b500", "#a855f7", "#ff8a1f", "#14b8a6", "#ec4899"];
+// Colors of the individuals: also color-blind children can tell them apart, because they differ in brightness too.
+// `on`: color of the text written on top. `dash`: each trail has its own pattern (dash, gap, ... in pixels), so the color is never the only clue.
+const COLORS = [
+  { color: "#a3030e", on: "#fff", dash: [7, 6] },
+  { color: "#17458e", on: "#fff", dash: [0.1, 8] },
+  { color: "#4ce087", on: "#17324d", dash: [16, 8] },
+  { color: "#febc04", on: "#17324d", dash: [14, 7, 0.1, 7] },
+  { color: "#a42ce3", on: "#fff", dash: [1, 0] },
+  { color: "#e58133", on: "#17324d", dash: [26, 9] },
+  { color: "#0d8289", on: "#fff", dash: [10, 7, 0.1, 7, 0.1, 7] },
+  { color: "#93114a", on: "#fff", dash: [0.1, 14] },
+];
 // API base URL (see config.js): "" = same server, on GitHub Pages the Oracle Cloud server
 const API = self.API_BASE || "";
 const DAY = 86400;
@@ -29,6 +41,8 @@ const S = {
   t1: 0,
   playing: false,
   speed: 1,       // days of travel per second of playback
+  big: false,     // "Aa": larger text, markers and trails
+  tell: false,    // 🗣️: the journey is told aloud
   follow: false,  // the map follows the animal only when 🎯 is pressed
   sat: false,
   refreshTimer: null,
@@ -95,6 +109,7 @@ $("#home").addEventListener("click", (e) => {
   const b = e.target.closest(".card");
   if (!b) return;
   pendingTag = b.dataset.tag || null;
+  lastCard = b;
   location.hash = "#/" + b.dataset.id;
 });
 
@@ -139,6 +154,7 @@ function cardDate(a) {
   return y1 === y2 ? String(y2) : `${y1} – ${y2}`;
 }
 
+let lastCard = null; // the card that was opened: coming back home, the keyboard and the screen reader start again from it
 let pendingTag = null; // individual to select right away (from the "In Italia adesso" cards)
 
 // species of a card: its live and past cards share trivia and sound
@@ -297,14 +313,15 @@ function cropStyle(a) {
 }
 
 function pinIcon(ind, small, inactive) {
+  const px = (small ? 52 : 66) * (S.big ? 1.25 : 1);
   const a = lookOf(S.animal, ind);
   // on the map, the animal's photo (if missing, the illustration)
   const face = a.photo ? `<img src="${esc(a.photo)}" alt="" style="${cropStyle(a)}">` : a.icon ? `<img class="pin-art" src="${esc(a.icon)}" alt="">` : "";
   return L.divIcon({
     className: "",
-    iconSize: small ? [52, 52] : [66, 66],
-    iconAnchor: small ? [26, 26] : [33, 33],
-    html: `<div class="pin-wrap ${small ? "small" : ""} ${inactive ? "inactive" : ""}" style="--c:${ind.color}">
+    iconSize: [px, px],
+    iconAnchor: [px / 2, px / 2],
+    html: `<div class="pin-wrap ${small ? "small" : ""} ${inactive ? "inactive" : ""}" style="--c:${ind.color};--on:${ind.on}">
       <div class="pin">${face}</div><span class="pin-name">${esc(ind.name)}${sexMark(ind)}</span></div>`,
   });
 }
@@ -323,6 +340,7 @@ async function openAnimal(id) {
   $("#home").hidden = true;
   $("#tracker").hidden = false;
   document.title = `${a.name} – Dove sono gli animali?`;
+  setTell(false);
   // on phones the panel starts closed, so the map is clearly visible
   const small = innerWidth < 600 && innerHeight > 520; // portrait phones only
   $("#sheet").classList.toggle("collapsed", small);
@@ -332,6 +350,7 @@ async function openAnimal(id) {
   $("#tracker").style.setProperty("--c", a.color);
   $(".topbar-title").style.setProperty("--c", a.color);
   $("#t-name").textContent = a.name;
+  $("#t-name").focus({ preventScroll: true }); // screen readers and keyboard continue from here, not from the hidden home
   $("#t-habitat").textContent = `📍 ${a.habitat}`;
   showTopPhoto(a);
   $("#btn-trivia").hidden = !triviaOf(a);
@@ -349,12 +368,14 @@ async function openAnimal(id) {
     if (S.animal !== a) return; // meanwhile the user switched animal
     if (!data.individuals?.length) throw new Error(data.error || "nessun dato");
     setupData(data, true);
+    tellSoon(false);
     const at = parseFloat(location.hash.split("@")[1]); // e.g. #/zebra@0.5 = halfway through the journey
     if (at >= 0 && at <= 1) { S.t = S.t0 + (S.t1 - S.t0) * at; render(); }
   } catch (e) {
     $("#date-big").textContent = "Ops! 😕";
     console.warn("Track load failed:", e.message); // technical detail (English) only in the console
     $("#date-small").textContent = "Non riesco a caricare i dati. Riprova più tardi 🙏";
+    say(["Non riesco a caricare i dati. Riprova più tardi."]);
   }
   clearInterval(S.refreshTimer);
   if (a.live) S.refreshTimer = setInterval(() => refreshLive(a), 10 * 60e3);
@@ -386,27 +407,31 @@ function setupData(data, firstTime, keepAtEnd = true) {
     for (let k = 1; k < d.points.length; k++) realKm += km(d.points[k - 1][1], d.points[k - 1][2], d.points[k][1], d.points[k][2]);
     const scale = cum[pts.length - 1] > 0 ? realKm / cum[pts.length - 1] : 1;
     for (let k = 1; k < pts.length; k++) cum[k] *= scale;
-    const color = COLORS[i % COLORS.length];
+    const { color, on, dash } = COLORS[i % COLORS.length];
     const ll = pts.map((p) => [p[1], p[2]]);
     const ghost = L.polyline(ll); // not drawn: only used for the journey's bounds (bbox)
     // trail in pieces: piece 0 is the most recent (solid), the following ones increasingly faded
     const fade = (k) => 1 - k / (TRAIL_PIECES - 1); // 1 → 0
     const trail = Array.from({ length: TRAIL_PIECES }, (_, k) =>
       // noClip/smoothFactor 0: the line is neither clipped nor simplified, so the dashes stay still
-      L.polyline([], { color, weight: 3.5, opacity: 0.15 + 0.8 * fade(k), dashArray: TRAIL_DASH, lineCap: "round", lineJoin: "round", noClip: true, smoothFactor: 0 }),
+      L.polyline([], { color, weight: 3.5, opacity: 0.15 + 0.8 * fade(k), lineCap: "round", lineJoin: "round", noClip: true, smoothFactor: 0 }),
     );
     const halo = Array.from({ length: TRAIL_PIECES }, (_, k) =>
       L.polyline([], { color: "#fff", weight: 7, opacity: 0.05 + 0.5 * fade(k), lineCap: "round", lineJoin: "round", noClip: true, smoothFactor: 0 }),
     );
     const startPin = L.marker(ll[0], { icon: L.divIcon({ className: "", html: '<div class="start-pin">🏁</div>', iconSize: [24, 24], iconAnchor: [4, 22] }), interactive: false, keyboard: false });
-    const marker = L.marker(ll[0], { keyboard: false, title: d.name, riseOnHover: true, icon: pinIcon({ ...d, color }, true, false) });
+    const marker = L.marker(ll[0], { keyboard: false, title: d.name, riseOnHover: true, icon: pinIcon({ ...d, color, on }, true, false) });
+    // the initial of the name, halfway along the path already traveled (only with several animals together)
+    const letter = L.marker(ll[0], { icon: L.divIcon({ className: "", html: `<span class="trail-letter" style="--c:${color};--on:${on}">${esc(d.name[0])}</span>`, iconSize: [22, 22] }), interactive: false, keyboard: false, zIndexOffset: -1000 });
     marker.bindPopup(() => popupHtml(S.inds[i]), { className: "animal-pop", maxWidth: 260, minWidth: 220, autoPanPaddingTopLeft: [20, 90] });
     marker.on("click", () => {
       if (S.sel === i) return; // the popup opens by itself
       selectInd(i, { fit: false, keepTime: true }); // redraws the layers (closes the popup)...
       setTimeout(() => S.inds[i]?.marker.openPopup(), 0); // ...so we reopen it
     });
-    return { ...d, color, pts, ll, cum, ghost, trail, halo, startPin, marker };
+    const ind = { ...d, color, on, dash, pts, ll, cum, ghost, trail, halo, startPin, letter, marker };
+    trailLook(ind);
+    return ind;
   });
 
   renderChips();
@@ -423,14 +448,14 @@ function setupData(data, firstTime, keepAtEnd = true) {
 function renderChips() {
   const chips = [];
   if (S.inds.length > 1) {
-    chips.push(`<button class="chip all" role="radio" data-i="-1" aria-checked="false"><span class="dot">★</span>Tutti</button>`);
+    chips.push(`<button class="chip all" role="radio" data-i="-1" aria-checked="false"><span class="dot" aria-hidden="true">★</span>Tutti</button>`);
   }
   S.inds.forEach((d, i) => {
-    chips.push(`<button class="chip" role="radio" data-i="${i}" style="--c:${d.color}" aria-checked="false" title="Collare ${esc(d.tag)}">
-      <span class="dot" aria-hidden="true">${esc(d.name[0])}</span><span>${esc(d.name)}${sexMark(d)}</span></button>`);
+    chips.push(`<button class="chip" role="radio" data-i="${i}" style="--c:${d.color};--on:${d.on}" aria-checked="false" title="Collare ${esc(d.tag)}">
+      <span class="dot" aria-hidden="true">${esc(d.name[0])}</span><span class="chip-text"><span>${esc(d.name)}${sexMark(d)}</span>${S.inds.length > 1 ? `<svg class="chip-line" aria-hidden="true"><path d="M2.5 2.5h400" stroke-dasharray="${d.dash.join(" ")}"/></svg>` : ""}</span></button>`);
   });
   $("#who").innerHTML = chips.join("");
-  $("#who").querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => selectInd(+c.dataset.i)));
+  $("#who").querySelectorAll(".chip").forEach((c) => c.addEventListener("click", () => { selectInd(+c.dataset.i); tellSoon(false); }));
 }
 
 function visibleInds() {
@@ -447,9 +472,13 @@ function selectInd(i, opts = {}) {
     d.halo.forEach((l) => l.addTo(layerGroup));
     d.trail.forEach((l) => l.addTo(layerGroup));
     d.startPin.addTo(layerGroup);
+    if (vis.length > 1) d.letter.addTo(layerGroup);
     d.marker.addTo(layerGroup);
   });
-  $("#who").querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-checked", String(+c.dataset.i === i)));
+  $("#who").querySelectorAll(".chip").forEach((c) => {
+    c.setAttribute("aria-checked", String(+c.dataset.i === i));
+    c.tabIndex = +c.dataset.i === i ? 0 : -1; // one stop with Tab, then the arrows (see "keyboard" below)
+  });
   const cur = $(`#who .chip[aria-checked="true"]`);
   cur?.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
 
@@ -603,8 +632,14 @@ function smoothPath(points) {
 
 // Fading trail: recently traveled segments are solid, older ones gradually lighter (but still visible)
 const TRAIL_PIECES = 6;
-const TRAIL_DASH = "7 6"; // dash, gap (pixels)
-const DASH_PERIOD = 13;   // sum of the two numbers above
+// width and pattern of the lines (thicker with "Aa")
+function trailLook(d) {
+  const k = S.big ? 1.7 : 1;
+  const dash = d.dash.map((n) => +(n * k).toFixed(1));
+  d.period = dash.reduce((s, n) => s + n, 0);
+  d.trail.forEach((l) => { l.setStyle({ weight: 3.5 * k, dashArray: dash.join(" ") }); l._dashOff = null; });
+  d.halo.forEach((l) => l.setStyle({ weight: 7 * k }));
+}
 const TRAIL_FADE = 0.15;  // the fade covers this fraction of the journey (smaller = fades sooner)
 
 // Pixel distance of each point from the start of the journey, at the current zoom: used to
@@ -649,7 +684,7 @@ function drawTrail(d, pos, now) {
     if (k === 0) pts.push(cur); // pieces touch: each one ends at the first point of the more recent piece
     const seg = pts.length > 1 ? pts : [];
     d.trail[k].setLatLngs(seg);
-    const off = (px[start] % DASH_PERIOD).toFixed(1);
+    const off = (px[start] % d.period).toFixed(1);
     if (d.trail[k]._dashOff !== off) {
       d.trail[k].setStyle({ dashOffset: off });
       d.trail[k]._dashOff = off;
@@ -661,6 +696,19 @@ function drawTrail(d, pos, now) {
       break;
     }
   }
+}
+
+// moves the initial to the middle of the path traveled so far; hidden while it would end up under the photo or the flag
+function placeLetter(d, pos) {
+  const el = d.letter.getElement();
+  if (!el) return;
+  let lo = 0, hi = pos.i;
+  while (lo < hi) { const m = (lo + hi) >> 1; if (d.cum[m] < pos.km / 2) lo = m + 1; else hi = m; }
+  const at = d.ll[lo];
+  const p = map.latLngToContainerPoint(at);
+  const free = !pos.before && [[pos.lat, pos.lon], d.ll[0]].every((q) => p.distanceTo(map.latLngToContainerPoint(q)) > (S.big ? 60 : 48));
+  el.style.visibility = free ? "" : "hidden";
+  if (free) d.letter.setLatLng(at);
 }
 
 function render(forceIcons = false, skipFollow = false) {
@@ -680,6 +728,7 @@ function render(forceIcons = false, skipFollow = false) {
     d.marker.setLatLng([pos.lat, pos.lon]);
     drawTrail(d, pos, timeOf(d, t));
     d.pos = pos;
+    if (small) placeLetter(d, pos);
     if (!focus) focus = d;
   }
   declutter(vis);
@@ -709,14 +758,14 @@ function followTarget(vis, focus) {
 // Name of the place where the animal is (asked to the server, which uses OpenStreetMap). During playback
 // at most one place is requested at a time, and only once the animal has moved a few km.
 const placeCache = new Map();
-let placePending = null, lastPlace = null;
+let placePending = null, lastPlace = null, placeAsked = null;
 function placeText(pos) {
   const key = `${pos.lat.toFixed(1)},${pos.lon.toFixed(1)}`; // ~10 km
   const hit = placeCache.get(key);
   if (hit !== undefined) return (lastPlace = hit);
   if (!placePending) {
     placePending = key;
-    fetch(`${API}api/place?lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`)
+    placeAsked = fetch(`${API}api/place?lat=${pos.lat.toFixed(3)}&lon=${pos.lon.toFixed(3)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((p) => {
         let txt = null;
@@ -809,6 +858,9 @@ async function openTrivia(id) {
     if (more) t = { ...more, facts: [...t.facts, ...more.facts] };
   }
   if (!t || triviaDlg.open) return;
+  const look = await import("./looks.js").then((m) => m.LOOKS[kindOf(a)], () => null);
+  if (triviaDlg.open) return; // tapped twice
+  if (look) t = { ...t, facts: [["🎨", "Com'è fatto", look], ...t.facts] };
   stop();
   stopVoice();
   triviaDlg.style.setProperty("--c", a.color);
@@ -822,6 +874,9 @@ async function openTrivia(id) {
   $("#trivia-source").hidden = !t.source; // optional: [name, page] some of the facts come from
   $("#trivia-source").innerHTML = t.source ? `Con dati di: <a href="${esc(t.source[1])}" target="_blank" rel="noopener">${esc(t.source[0])}</a>` : "";
   setupSound(kindOf(a));
+  setTell(false);
+  reading = [`${t.name || a.name}.`, ...t.id.map(([, label, val]) => `${label}: ${val}.`), ...t.facts.map(([, title, text]) => `${title}. ${text}`)];
+  readUi(false);
   history.pushState({ ...history.state, trivia: true }, "");
   triviaDlg.showModal();
   triviaDlg.scrollTop = 0;
@@ -841,7 +896,7 @@ function setupSound(id) {
 }
 function soundUi() {
   const on = !audio.paused && !audio.ended;
-  $("#sound-ico").textContent = on ? "⏸" : "▶";
+  $("#sound-ico").textContent = on ? "⏸\uFE0E" : "▶\uFE0E";
   $("#sound-label").textContent = on ? "Ferma" : "Ascolta il verso";
   $("#sound-btn").style.setProperty("--p", `${audio.duration ? (audio.currentTime / audio.duration) * 100 : 0}%`);
 }
@@ -854,8 +909,26 @@ $("#sound-btn").addEventListener("click", () => {
     $("#sound-label").textContent = "Non riesco a farlo sentire 😕";
   });
 });
+// 🗣️ "Leggi ad alta voce": identity card and facts, with the voice of the device; the fact being read is highlighted
+let reading = [];
+$("#read-btn").hidden = !canSpeak;
+function readUi(on, i = -1) {
+  $("#read-ico").textContent = on ? "⏹" : "🗣️";
+  $("#read-label").textContent = on ? "Ferma la lettura" : "Leggi ad alta voce";
+  const items = [...$("#trivia-list").children];
+  const cur = items[i - (reading.length - items.length)];
+  items.forEach((li) => li.classList.toggle("reading", on && li === cur));
+  if (on) cur?.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" });
+}
+$("#read-btn").addEventListener("click", () => {
+  if (speaking) { hush(); return readUi(false); }
+  if (voiceMissing()) return;
+  audio.pause();
+  speak(reading, { onPart: (i) => readUi(true, i), onEnd: () => readUi(false) });
+});
+audio.addEventListener("play", () => { if (speaking) { hush(); readUi(false); } }); // one voice at a time
 for (const ev of ["play", "pause", "ended", "timeupdate"]) audio.addEventListener(ev, soundUi);
-triviaDlg.addEventListener("close", () => audio.pause());
+triviaDlg.addEventListener("close", () => { audio.pause(); hush(); readUi(false); });
 
 function closeTrivia() {
   if (history.state?.trivia) history.back(); // popstate closes the dialog
@@ -872,7 +945,8 @@ let rafId = 0, lastTs = 0;
 function play() {
   if (S.t >= S.t1) S.t = S.t0;
   S.playing = true;
-  $("#btn-play").textContent = "⏸";
+  milestone(true);
+  $("#btn-play").textContent = "⏸\uFE0E";
   $("#btn-play").setAttribute("aria-label", "Metti in pausa");
   lastTs = performance.now();
   rafId = requestAnimationFrame(tick);
@@ -880,7 +954,7 @@ function play() {
 function stop() {
   S.playing = false;
   cancelAnimationFrame(rafId);
-  $("#btn-play").textContent = "▶";
+  $("#btn-play").textContent = "▶\uFE0E";
   $("#btn-play").setAttribute("aria-label", "Fai partire il viaggio");
 }
 function tick(ts) {
@@ -893,16 +967,114 @@ function tick(ts) {
     const vis = visibleInds();
     const who = vis.length > 1 ? "Tutti insieme hanno" : `${vis[0].name} ha`;
     const tot = vis.reduce((s, d) => s + d.cum[d.cum.length - 1], 0);
-    toast(`🎉 Fine del viaggio! ${who} ${S.animal.move} ${fmtNum.format(tot)} km`);
+    toast(`🎉 Fine del viaggio! ${who} ${S.animal.move} ${fmtNum.format(tot)} km`, true);
     return;
   }
+  milestone();
   rafId = requestAnimationFrame(tick);
 }
 function step(days) {
   stop();
   S.t = Math.min(S.t1, Math.max(S.t0, S.t + days * DAY));
   render();
+  tellSoon();
 }
+
+// =================== THE JOURNEY IN WORDS ===================
+// The map says nothing to a child who can't see it: here the same things become a sentence. With 🗣️ on it is spoken by the
+// device, otherwise it goes to the screen reader (#news). Never continuously: after a step, and now and then during playback.
+const WINDS = ["nord", "nord est", "est", "sud est", "sud", "sud ovest", "ovest", "nord ovest"];
+function heading(from, to) {
+  const r = Math.PI / 180;
+  const y = Math.sin((to.lon - from.lon) * r) * Math.cos(to.lat * r);
+  const x = Math.cos(from.lat * r) * Math.sin(to.lat * r) - Math.sin(from.lat * r) * Math.cos(to.lat * r) * Math.cos((to.lon - from.lon) * r);
+  return WINDS[Math.round(((Math.atan2(y, x) / r + 360) % 360) / 45) % 8];
+}
+const kmWords = (n) => (n < 1 ? "meno di 1 km" : `${fmtNum.format(n)} km`);
+function whereWords(pos) {
+  const p = pos && !pos.before && placeText(pos);
+  if (!p) return "";
+  if (p.startsWith("🌊")) return p.includes("Vicino") ? `Si trova in mare, ${p.slice(3).replace("Vicino", "vicino")}.` : "Si trova in mare aperto.";
+  return `Si trova vicino a ${p.slice(3)}.`;
+}
+function journeyWords(short = false) {
+  const a = S.animal, vis = visibleInds();
+  const day = S.rel ? $("#date-big").textContent : fmtDate.format(new Date(S.t * 1000));
+  const total = vis.reduce((s, d) => s + (d.pos || posAt(d, timeOf(d))).km, 0);
+  if (vis.length > 1) {
+    const names = vis.map((d) => d.name).join(", ");
+    return [`${day}.`, ...(short ? [] : [`${a.name}: qui ci sono ${vis.length} animali. ${names}.`]), `Insieme hanno ${a.move} ${kmWords(total)}.`, ...(short ? [] : ["Scegli un nome per sapere dove si trova."])];
+  }
+  const d = vis[0], now = timeOf(d), pos = posAt(d, now), prev = posAt(d, now - DAY);
+  if (pos.before) return [`${day}.`, `${d.name} non è ancora partito.`.replace("partito", d.sex === "f" ? "partita" : "partito")];
+  if (now - d.pts[0][0] < DAY / 2) return [`${short ? "" : `${d.name}, ${a.name}. `}${day}.`, "Il viaggio comincia qui.", whereWords(pos)].filter(Boolean);
+  const dayKm = pos.km - prev.km;
+  const straight = km(prev.lat, prev.lon, pos.lat, pos.lon);
+  const moved = dayKm < 0.5 ? "Nell'ultimo giorno è rimasto quasi fermo.".replace("rimasto quasi fermo", d.sex === "f" ? "rimasta quasi ferma" : "rimasto quasi fermo")
+    : `Nell'ultimo giorno ha ${a.move} ${kmWords(dayKm)}${straight > 1 ? `, verso ${heading(prev, pos)}` : ""}.`;
+  return [`${short ? "" : `${d.name}, ${a.name}. `}${day}.`, whereWords(pos), moved, ...(short ? [] : [`Dall'inizio del viaggio ha ${a.move} ${kmWords(pos.km)}.`])].filter(Boolean);
+}
+function say(parts) {
+  if (S.tell) speak(parts);
+  else $("#news").textContent = parts.join(" ").replace(/[📅📍🌊🏁🎉]\s*/gu, "");
+}
+let tellTimer = 0;
+// after a step: waits for the last tap, and for the name of the place if it is still on its way
+function tellSoon(short = true) {
+  clearTimeout(tellTimer);
+  tellTimer = setTimeout(async () => {
+    const a = S.animal;
+    if (!a || S.playing) return;
+    const vis = visibleInds();
+    if (vis.length === 1) {
+      whereWords(vis[0].pos);
+      if (placePending) await Promise.race([placeAsked, new Promise((r) => setTimeout(r, 2500))]);
+    }
+    if (S.animal === a && !S.playing && !triviaDlg.open) say(journeyWords(short));
+  }, 500);
+}
+// during playback: at every fifth of the journey, but never more than once every 12 seconds and never over another sentence
+let toldAt = 0, toldPart = 0;
+function milestone(reset = false) {
+  const part = Math.floor(((S.t - S.t0) / (S.t1 - S.t0 || 1)) * 5);
+  if (reset) { toldPart = part; toldAt = performance.now(); return; }
+  if (part === toldPart || performance.now() - toldAt < 12e3 || (S.tell && speaking)) return;
+  toldPart = part;
+  toldAt = performance.now();
+  say(journeyWords(true));
+}
+function voiceMissing() {
+  if (!noItalian()) return false;
+  alert("Su questo dispositivo manca la voce italiana. Un adulto può aggiungerla dalle impostazioni, alla voce \"sintesi vocale\".");
+  return true;
+}
+function setTell(on) {
+  if (S.tell && !on) hush();
+  clearTimeout(tellTimer);
+  S.tell = on;
+  $("#btn-tell").setAttribute("aria-pressed", String(on));
+}
+$("#btn-tell").hidden = !canSpeak;
+$("#btn-tell").addEventListener("click", () => {
+  if (S.tell) return setTell(false);
+  if (voiceMissing()) return;
+  setTell(true);
+  if (S.inds.length) say(journeyWords(S.playing)); // right now: on iPhone the voice must start during the tap
+});
+
+// =================== LARGE TEXT ===================
+function setBig(on) {
+  S.big = on;
+  document.documentElement.classList.toggle("big", on);
+  document.querySelectorAll(".btn-big").forEach((b) => b.setAttribute("aria-pressed", String(on)));
+  S.inds.forEach(trailLook);
+  if (S.animal && S.inds.length) render(true);
+}
+document.querySelectorAll(".btn-big").forEach((b) => b.addEventListener("click", () => {
+  setBig(!S.big);
+  try { localStorage.setItem("big", S.big ? "1" : ""); } catch { /* private browsing: it lasts until the page is closed */ }
+}));
+try { if (localStorage.getItem("big")) setBig(true); } catch { /* as above */ }
 function setFollow(on, silent) {
   S.follow = on;
   $("#btn-follow").setAttribute("aria-pressed", String(on));
@@ -910,8 +1082,9 @@ function setFollow(on, silent) {
 }
 
 let toastTimer;
-function toast(msg) {
+function toast(msg, withVoice = false) {
   const el = $("#toast");
+  if (withVoice) say([msg]);
   el.textContent = msg;
   el.hidden = false;
   clearTimeout(toastTimer);
@@ -925,9 +1098,14 @@ function km(lat1, lon1, lat2, lon2) {
 }
 
 // =================== EVENTS ===================
-$("#btn-play").addEventListener("click", () => (S.playing ? stop() : play()));
+$("#btn-play").addEventListener("click", () => {
+  if (!S.playing) return play();
+  stop();
+  tellSoon();
+});
 $("#btn-prev").addEventListener("click", () => step(-1));
 $("#btn-next").addEventListener("click", () => step(1));
+$("#timeline").addEventListener("change", () => tellSoon());
 $("#timeline").addEventListener("input", (e) => {
   stop();
   S.t = S.t0 + ((S.t1 - S.t0) * +e.target.value) / 1000;
@@ -1011,6 +1189,16 @@ $("#sheet-handle").addEventListener("click", () => {
 $("#sheet-handle").addEventListener("keydown", (e) => {
   if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); e.stopPropagation(); setSheet(e.key === "ArrowUp"); }
 });
+// arrows on the names: the previous or next one, as in any group of radio buttons
+$("#who").addEventListener("keydown", (e) => {
+  const move = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+  if (!move) return;
+  e.preventDefault();
+  const chips = [...$("#who").children];
+  const next = chips[(chips.indexOf(e.target.closest(".chip")) + move + chips.length) % chips.length];
+  next?.focus();
+  next?.click();
+});
 document.addEventListener("keydown", (e) => {
   if ($("#tracker").hidden || triviaDlg.open || e.target.closest("input, textarea")) return;
   if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); S.playing ? stop() : play(); }
@@ -1053,6 +1241,12 @@ function showHome() {
   $("#tracker").hidden = true;
   $("#home").hidden = false;
   document.title = "Dove sono gli animali?";
+  setTell(false);
+  if (lastCard) { // drawn again meanwhile (data refresh)? Then look for the same one
+    const same = lastCard.isConnected ? lastCard : [...document.querySelectorAll(".card")].find((c) => c.dataset.id === lastCard.dataset.id && c.dataset.tag === lastCard.dataset.tag);
+    (same || $("#home-title")).focus({ preventScroll: true });
+    lastCard = null;
+  }
   applyUpdate();
 }
 function route() {

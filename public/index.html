@@ -24,12 +24,13 @@
   <!-- ============ HOME ============ -->
   <section id="home" class="view" aria-labelledby="home-title">
     <header class="hero">
+      <button type="button" class="btn-round btn-big" aria-pressed="false" aria-label="Scritte grandi" title="Scritte grandi">Aa</button>
       <div class="hero-sky" aria-hidden="true">
         <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
       </div>
       <div class="hero-inner">
         <p class="hero-kicker">🐾 Segui i loro viaggi</p>
-        <h1 id="home-title">Dove sono gli animali?</h1>
+        <h1 id="home-title" tabindex="-1">Dove sono gli animali?</h1>
         <p class="hero-sub">Scegli un animale e scopri dove è andato, giorno dopo giorno, grazie ai collari GPS degli scienziati.</p>
       </div>
       <svg class="hero-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/></svg>
@@ -67,14 +68,14 @@
 
   <!-- ============ MAP ============ -->
   <section id="tracker" class="view" hidden aria-label="Mappa del viaggio">
-    <div id="map" role="application" aria-label="Mappa con il percorso dell'animale"></div>
+    <div id="map" role="application" aria-label="Mappa con il percorso dell'animale. Il pannello del viaggio racconta a parole dove si trova."></div>
 
     <div class="topbar">
       <button class="btn-round" id="btn-back" aria-label="Torna alla scelta degli animali"><svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.5 7.5 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <div class="topbar-title">
         <img id="t-photo" alt="" width="44" height="44">
         <div>
-          <h2 id="t-name">Animale</h2>
+          <h2 id="t-name" tabindex="-1">Animale</h2>
           <p id="t-habitat"></p>
         </div>
       </div>
@@ -84,7 +85,10 @@
       </div>
     </div>
 
-    <button class="btn-trivia" id="btn-trivia" hidden><span aria-hidden="true">💡</span> Curiosità</button>
+    <div class="side-tools">
+      <button class="btn-trivia" id="btn-trivia" hidden><span aria-hidden="true">💡</span> Curiosità</button>
+      <button type="button" class="btn-round btn-big" aria-pressed="false" aria-label="Scritte grandi" title="Scritte grandi">Aa</button>
+    </div>
 
     <div class="sheet" id="sheet">
       <div class="sheet-grip" id="sheet-grip">
@@ -94,7 +98,7 @@
       </div>
 
       <div class="when">
-        <div class="date-box" aria-live="polite">
+        <div class="date-box">
           <p class="date-big" id="date-big">—</p>
           <p class="date-small" id="date-small"></p>
         </div>
@@ -105,6 +109,7 @@
         <button class="btn-step" id="btn-prev" aria-label="Giorno precedente">⏮</button>
         <button class="btn-play" id="btn-play" aria-label="Fai partire il viaggio">▶</button>
         <button class="btn-step" id="btn-next" aria-label="Giorno successivo">⏭</button>
+        <button class="btn-step btn-tell" id="btn-tell" aria-label="Racconta il viaggio a voce" title="Racconta il viaggio a voce" aria-pressed="false" hidden>🗣️</button>
       </div>
       <input type="range" id="timeline" min="0" max="1000" step="1" value="0" aria-label="Linea del tempo: scorri per cambiare giorno">
 
@@ -121,7 +126,8 @@
       </details>
     </div>
 
-    <div class="toast" id="toast" role="status" hidden></div>
+    <div class="toast" id="toast" aria-hidden="true" hidden></div>
+    <p class="sr-only" id="news" role="status"></p>
   </section>
 
   <!-- ============ TRIVIA ============ -->
@@ -139,6 +145,7 @@
         <p class="sound-credit" id="sound-credit"></p>
         <audio id="sound-audio" preload="none"></audio>
       </div>
+      <button type="button" class="read-btn" id="read-btn" hidden><span id="read-ico" aria-hidden="true">🗣️</span> <span id="read-label">Leggi ad alta voce</span></button>
       <ul class="trivia-list" id="trivia-list"></ul>
       <p class="trivia-source" id="trivia-source" hidden></p>
     </div>
