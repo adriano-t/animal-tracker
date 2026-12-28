@@ -10,8 +10,6 @@ const italian = () => {
   const all = synth.getVoices().filter((v) => /^ita?([-_]|$)/i.test(v.lang));
   return all.find((v) => v.localService) || all[0];
 };
-/** true when the device certainly has no Italian voice (the list can arrive late: empty = we don't know yet) */
-export const noItalian = () => canSpeak && synth.getVoices().length > 0 && !italian();
 if (canSpeak) synth.getVoices(); // asks for the list right away
 
 // what is written for the eyes, made good for the ears

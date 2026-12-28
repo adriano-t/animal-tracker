@@ -153,7 +153,7 @@ const ENTRIES = [
   {
     id: "antilope-tibetana", name: "Antilope tibetana", kind: "ungulato", color: "#3a86c8", habitat: "Altopiano del Tibet, Cina",
     fact: "Vive così in alto che l'aria ha pochissimo ossigeno. Il suo pelo è tra i più caldi del mondo.",
-    wiki: "Tibetan_antelope", focus: "68% 28%",
+    wiki: "Tibetan_antelope", photo: "Chiru (Pantholops hodgsonii) 02.jpg", focus: "64% 60%",
     study: 1852340122, taxon: "Pantholops hodgsonii", sensor: 82798, gapHours: 24, maxSpeed: 12,
     tags: ["41","44","39","35","38","42","40","36"],
     drop: { 39: ["2010-10-03", "2011-03-08", "2012-10-08", "2013-01-28"], 38: ["2010-10-11", "2010-12-30", "2013-02-25", "2013-03-05"], 42: ["2012-10-08"] },
@@ -432,7 +432,7 @@ const ENTRIES = [
   {
     id: "bradipo-tridattilo", name: "Bradipo tridattilo", kind: "arboreo", color: "#8a5cc2", habitat: "Puerto Viejo, Costa Rica",
     fact: "È così lento che nel pelo gli crescono le alghe: diventa verdino e si nasconde meglio tra le foglie.",
-    sound: { inat: "68676.m4a", page: "https://www.inaturalist.org/observations/41804679", start: 2.8, dur: 10, author: "Cameron Eckert", license: "CC BY-NC 4.0" },
+    sound: { inat: "68676.m4a", page: "https://www.inaturalist.org/observations/41804679", start: 7, dur: 16.5, highpass: 300, author: "Cameron Eckert", license: "CC BY-NC 4.0" },
     wiki: "Brown-throated_sloth", focus: "68% 34%",
     study: 4732684199, taxon: "Bradypus variegatus", sensor: 653, gapHours: 12, maxSpeed: 10, homeKm: 15,
     tags: ["Croissant","Luiza","Alan","Luna","Mango","Arthur","Maracuya"],
@@ -486,7 +486,7 @@ const ENTRIES = [
   {
     id: "bufalo-indiano", name: "Bufalo d'acqua", kind: "ungulato", color: "#8a5cc2", habitat: "Nord dell'Australia",
     fact: "Ama fare il bagno nel fango: lo rinfresca e lo protegge dagli insetti. In Italia dal suo latte si fa la mozzarella!",
-    sound: { inat: "1241617.mpga", page: "https://www.inaturalist.org/observations/249871642", start: 5.5, dur: 10, author: "Ashwin A", license: "CC BY 4.0" },
+    sound: { tsa: "Bubalus_bubalis_S_1035_5_1", start: 8, dur: 11, highpass: 60, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Water_buffalo", focus: "70% 45%",
     study: 8531131637, taxon: "Bubalus bubalis", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["2005","2024","2387","2154","2014","2158","2327","2354"],
@@ -540,7 +540,7 @@ const ENTRIES = [
   {
     id: "capodoglio", name: "Capodoglio", kind: "cetaceo", color: "#23889b", habitat: "Golfo del Messico",
     fact: "Si tuffa a più di mille metri per cacciare i calamari, e dorme in verticale come una candela!",
-    sound: { inat: "1250332.m4a", page: "https://www.inaturalist.org/observations/251576919", start: 7.6, dur: 10, author: "sandiwheeler", license: "CC BY-NC 4.0" },
+    sound: { inat: "2197830.wav", page: "https://www.inaturalist.org/observations/408573410", start: 3, dur: 14, highpass: 1000, note: "Non canta: fa tanti clic velocissimi, e ascolta l'eco per trovare i calamari al buio!", author: "whale_nerd", license: "CC BY-NC 4.0" },
     wiki: "Sperm_whale", focus: "12% 58%",
     study: 15661938, taxon: "Physeter macrocephalus", sensor: 653, gapHours: 2, maxSpeed: 30,
     tags: ["2013GoM-Pma-05701","2011GoM-Pma-00823","2003GoM-Pma-00843","2011GoM-Pma-05654","2011GoM-Pma-00832","2013GoM-Pma-00840","2013GoM-Pma-05640","2011GoM-Pma-05910"],
@@ -621,7 +621,7 @@ const ENTRIES = [
   {
     id: "cercoletto", name: "Cercoletto", kind: "arboreo", color: "#a34a28", habitat: "Foreste di Panama",
     fact: "Usa la coda come una quinta mano e ha una lingua lunghissima per leccare il nettare dei fiori.",
-    sound: { inat: "1752190.m4a", page: "https://www.inaturalist.org/observations/286437616", start: 0, dur: 10, author: "Adrian Johnson", license: "CC BY-NC 4.0" },
+    sound: { inat: "1752190.m4a", page: "https://www.inaturalist.org/observations/286437616", start: 6, dur: 4.8, highpass: 300, author: "Adrian Johnson", license: "CC BY-NC 4.0" },
     wiki: "Kinkajou", focus: "48% 40%",
     study: 2923486, taxon: "Potos flavus", sensor: 653, gapHours: 0.25, maxSpeed: 10,
     tags: ["Bono","Ms. Cleo"],
@@ -694,7 +694,7 @@ const ENTRIES = [
     id: "civetta-delle-nevi", name: "Civetta delle nevi", kind: "gufo", color: "#7a6248", habitat: "Artico canadese",
     fact: "È la civetta di Harry Potter! Vive nell'Artico e caccia anche di giorno, perché d'estate lì il sole non tramonta mai.",
     sound: { xc: 424514, start: 0, dur: 10, highpass: 120, author: "Pietro DAmelio", license: "CC BY-NC-SA 4.0" },
-    wiki: "Snowy_owl", focus: "54% 69%",
+    wiki: "Snowy_owl", photo: "Bubo scandiacus Delta 3.jpg", focus: "44% 34%",
     study: 12112706, taxon: "Bubo scandiacus", sensor: 82798, gapHours: 24, maxSpeed: 90,
     tags: ["Jasmine SNOW_13_11","Christie SNOW_13_04","Gigi SNOW_13_06","Ivory SNOW_13_02","Beatrix SNOW_13_05","Penny_SNOW_14_30","PaulAlbert","Meggie_SNOW_14_02"],
     by: "JF Therrien", title: "Snowy owl - North America", doi: "10.1111/jav.00426", license: "CC_BY",
@@ -1307,7 +1307,7 @@ const ENTRIES = [
   {
     id: "gnu", name: "Gnu", kind: "ungulato", color: "#7a6248", habitat: "Kenya e Tanzania",
     fact: "Ogni anno gli gnu del Serengeti fanno insieme uno dei più grandi viaggi del mondo, seguendo la pioggia e l'erba fresca.",
-    sound: { inat: "135291.mp3", page: "https://www.inaturalist.org/observations/59028295", start: 10.9, dur: 4.7, author: "Dewald du Plessis", license: "CC BY-NC 4.0" },
+    sound: { tsa: "Connochaetes_taurinus_S_279_2_1", start: 7.6, dur: 6.6, highpass: 60, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Blue_wildebeest", focus: "22% 23%",
     study: 208413731, taxon: "Connochaetes taurinus", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["Neatoo","Nenkitirua","Naboisho","Kayioni","Ntishya","Kikaya","Kiranto","Noontare"],
@@ -1325,7 +1325,7 @@ const ENTRIES = [
   {
     id: "grifone-dell-himalaya", name: "Grifone dell'Himalaya", kind: "rapace", color: "#5472d3", habitat: "Himalaya, dal Bhutan al Tibet",
     fact: "Vola sopra le montagne più alte del mondo, dove l'aria è sottilissima.",
-    sound: { xc: 175964, start: 11.1, dur: 10, highpass: 120, author: "Tomas Carlberg", license: "CC BY-NC-SA 4.0" },
+    sound: { tsa: "Gyps_himalayensis_Lue_59_1_1", start: 3.7, dur: 11, highpass: 120, author: "Hans Lütgens / Tierstimmenarchiv", license: "CC BY-SA 4.0" },
     wiki: "Himalayan_vulture", focus: "38% 25%",
     study: 182746263, taxon: "Gyps himalayensis", sensor: 653, gapHours: 12, maxSpeed: 120,
     tags: ["Thang Kaar Ngang Ka (4002)","Thang Kaar Jig Dor (4003)","Thang Kaar Palya (4009)","Thang Kaar Yoezer (4015)","Thang Kaar Dorje (4014)","Thang Kaar Dawa (4010)","Thang Kaar Soed Zang (3964)","Thang Kaar Om Zhin (3923)"],
@@ -1809,7 +1809,7 @@ const ENTRIES = [
   {
     id: "orso-nero", name: "Orso nero americano", kind: "orso", color: "#7a6248", habitat: "Connecticut, USA",
     fact: "Si arrampica benissimo sugli alberi, e non è sempre nero: può essere marrone, color cannella e perfino quasi bianco.",
-    sound: { inat: "1545979.m4a", page: "https://www.inaturalist.org/observations/293522689", start: 0, dur: 8, author: "Carl D. Martland", license: "CC BY-NC 4.0" },
+    sound: { inat: "846793.wav", page: "https://www.inaturalist.org/observations/191286448", start: 13.1, dur: 14, highpass: 250, note: "Sembra un bambino che piange, ma è un cucciolo d'orso che segue la mamma!", author: "Joanne Siderius", license: "CC BY-NC 4.0" },
     wiki: "American_black_bear", focus: "48% 40%",
     study: 2564825948, taxon: "Ursus americanus", sensor: 653, gapHours: 12, maxSpeed: 30,
     tags: ["116","11_3","185","137","1_8","0_3","6_2","5_3"],
@@ -1863,7 +1863,7 @@ const ENTRIES = [
   {
     id: "bighorn", name: "Pecora delle Montagne Rocciose", kind: "ungulato", color: "#3a86c8", habitat: "Montagne del Wyoming, USA",
     fact: "I maschi si sfidano a testate: il colpo si sente anche da molto lontano!",
-    sound: { inat: "2231761.m4a", page: "https://www.inaturalist.org/observations/415160874", start: 3.3, dur: 10, author: "Andrew Godsalve", license: "CC BY-NC 4.0" },
+    sound: { inat: "2232561.m4a", page: "https://www.inaturalist.org/observations/415320591", start: 13.9, dur: 2.4, highpass: 200, author: "Andrew Godsalve", license: "CC BY-NC 4.0" },
     wiki: "Bighorn_sheep", focus: "65% 30%",
     study: 7266109545, taxon: "Ovis canadensis", sensor: 653, gapHours: 12, maxSpeed: 50,
     tags: ["BS52","BS22","BS3","BS8","BS62","BS85","BS74","BS100"],
@@ -2243,7 +2243,7 @@ const ENTRIES = [
   {
     id: "renna", name: "Renna", kind: "cervide", color: "#9b4f96", habitat: "Isole Svalbard, Norvegia",
     fact: "È l'unico cervo in cui anche le femmine hanno i palchi. In inverno i suoi occhi cambiano colore: da dorati diventano blu!",
-    sound: { tsa: "Rangifer_tarandus_V_2064_1_1", start: 0.8, dur: 9.6, highpass: 500, note: "Non è una voce: sono le zampe che schioccano quando cammina!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
+    sound: { tsa: "Rangifer_tarandus_S_1293_2_1", start: 0, dur: 14, highpass: 150, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     wiki: "Reindeer", focus: "44% 43%",
     study: 2608802883, taxon: "Rangifer tarandus", sensor: 653, gapHours: 24, maxSpeed: 40,
     tags: ["B105","B139","B103","B106","B100","B130","B140","B101"],
@@ -2598,7 +2598,7 @@ const ENTRIES = [
     id: "tordo-di-bicknell", name: "Tordo di Bicknell", kind: "uccello", color: "#3a86c8", habitat: "Dal Vermont ai Caraibi",
     fact: "Fa il nido solo sulle cime di alcune montagne del Nord America e d'inverno va ai Caraibi.",
     sound: { xc: 1014540, start: 8.7, dur: 10, highpass: 120, author: "Stanislas Wroza", license: "CC BY-NC-SA 4.0" },
-    wiki: "Bicknell's_thrush", focus: "82% 58%",
+    wiki: "Bicknell's_thrush", photo: "Bicknell's thrush - prospect park, ny 2.jpg", focus: "38% 22%",
     study: 2282953625, taxon: "Catharus bicknelli", sensor: 653, gapHours: 12, maxSpeed: 110,
     tags: ["282179107","282179190","234124629","282179213","234124794","282179208","282179115","282179262"],
     by: "Chris Rimmer", title: "Nonbreeding movements of Bicknell’s Thrush using archival GPS tags", license: "CC_BY",

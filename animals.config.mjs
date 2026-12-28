@@ -820,7 +820,7 @@ const MAIN = [
     wiki: "Lion",
     crop: { focus: "39% 42%", zoom: 1.6 }, // photo crop inside the map marker
     female: { photo: "A lioness aproaching towards us.jpg", crop: { focus: "50% 10%", zoom: 2.2 } }, // no mane
-    sound: { file: "Lion raring-sound1TamilNadu178.ogg", note: "Questo leone vive in uno zoo: ruggisce proprio come i suoi cugini liberi." },
+    sound: { tsa: "Panthera_leo_V_2117_19_2", start: 4.8, dur: 16.4, highpass: 60, note: "Questo leone viveva in uno zoo: ruggisce proprio come i suoi cugini liberi.", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Savana", "Tau", "Kalahari", "Duna", "Zampa", "Acacia", "Tramonto", "Sabbia"],
     source: {
       type: "movebank-archive",
@@ -969,7 +969,7 @@ const MAIN = [
     fact: "Il giaguaro è un grande nuotatore: nel Pantanal, la palude più grande del mondo, attraversa fiumi pieni di caimani!",
     wiki: "Jaguar",
     crop: { focus: "75% 45%", zoom: 1.5 }, // photo crop inside the map marker
-    sound: { tsa: "Panthera_onca_S_1246_1_1", start: 0, dur: 15.4, highpass: 60, note: "Sembra una sega nel legno!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
+    sound: { inat: "1131567.m4a", page: "https://www.inaturalist.org/observations/229182043", start: 0.4, dur: 8, highpass: 60, note: "Sembra una sega nel legno!", author: "sea-kangaroo", license: "CC BY-NC 4.0" },
     names: ["Macchia", "Onça", "Tigre", "Ambra", "Felix", "Giungla", "Ruggito", "Sole"],
     source: {
       type: "repo",

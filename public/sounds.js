@@ -273,12 +273,12 @@ export const SOUNDS = {
   },
   "leone": {
     "file": "leone.mp3",
-    "v": "4c33ae",
-    "note": "Questo leone vive in uno zoo: ruggisce proprio come i suoi cugini liberi.",
-    "author": "த*உழவன்",
-    "license": "Public domain",
-    "licenseUrl": null,
-    "page": "https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg"
+    "v": "3126d8",
+    "note": "Questo leone viveva in uno zoo: ruggisce proprio come i suoi cugini liberi.",
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_leo_V_2117_19_2&autologin=true"
   },
   "bisonte": {
     "file": "bisonte.mp3",
@@ -327,12 +327,12 @@ export const SOUNDS = {
   },
   "giaguaro": {
     "file": "giaguaro.mp3",
-    "v": "dcdab4",
+    "v": "068f13",
     "note": "Sembra una sega nel legno!",
-    "author": "Günter Tembrock / Tierstimmenarchiv",
-    "license": "CC BY-NC-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_onca_S_1246_1_1&autologin=true"
+    "author": "sea-kangaroo",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/229182043"
   },
   "cicogna": {
     "file": "cicogna-live.mp3",
@@ -741,7 +741,7 @@ export const SOUNDS = {
   },
   "bradipo-tridattilo": {
     "file": "bradipo-tridattilo.mp3",
-    "v": "6507b4",
+    "v": "1979b9",
     "note": "",
     "author": "Cameron Eckert",
     "license": "CC BY-NC 4.0",
@@ -795,12 +795,12 @@ export const SOUNDS = {
   },
   "bufalo-indiano": {
     "file": "bufalo-indiano.mp3",
-    "v": "43f713",
+    "v": "aa5cc0",
     "note": "",
-    "author": "Ashwin A",
-    "license": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "page": "https://www.inaturalist.org/observations/249871642"
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Bubalus_bubalis_S_1035_5_1&autologin=true"
   },
   "calliope": {
     "file": "calliope.mp3",
@@ -849,12 +849,12 @@ export const SOUNDS = {
   },
   "capodoglio": {
     "file": "capodoglio.mp3",
-    "v": "282512",
-    "note": "",
-    "author": "sandiwheeler",
+    "v": "faae49",
+    "note": "Non canta: fa tanti clic velocissimi, e ascolta l'eco per trovare i calamari al buio!",
+    "author": "whale_nerd",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/251576919"
+    "page": "https://www.inaturalist.org/observations/408573410"
   },
   "avvoltoio-egiziano": {
     "file": "avvoltoio-egiziano.mp3",
@@ -930,7 +930,7 @@ export const SOUNDS = {
   },
   "cercoletto": {
     "file": "cercoletto.mp3",
-    "v": "d9e34e",
+    "v": "f75c4c",
     "note": "",
     "author": "Adrian Johnson",
     "license": "CC BY-NC 4.0",
@@ -1587,12 +1587,12 @@ export const SOUNDS = {
   },
   "gnu": {
     "file": "gnu.mp3",
-    "v": "15afd6",
+    "v": "b3ec26",
     "note": "",
-    "author": "Dewald du Plessis",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/59028295"
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Connochaetes_taurinus_S_279_2_1&autologin=true"
   },
   "grifone-del-bengala": {
     "file": "grifone-del-bengala.mp3",
@@ -1605,12 +1605,12 @@ export const SOUNDS = {
   },
   "grifone-dell-himalaya": {
     "file": "grifone-dell-himalaya.mp3",
-    "v": "a2b853",
+    "v": "a9821a",
     "note": "",
-    "author": "Tomas Carlberg",
-    "license": "CC BY-NC-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "page": "https://xeno-canto.org/175964"
+    "author": "Hans Lütgens / Tierstimmenarchiv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Gyps_himalayensis_Lue_59_1_1&autologin=true"
   },
   "grifone-africano": {
     "file": "grifone-africano.mp3",
@@ -2064,12 +2064,12 @@ export const SOUNDS = {
   },
   "orso-nero": {
     "file": "orso-nero.mp3",
-    "v": "9a4480",
-    "note": "",
-    "author": "Carl D. Martland",
+    "v": "d904fa",
+    "note": "Sembra un bambino che piange, ma è un cucciolo d'orso che segue la mamma!",
+    "author": "Joanne Siderius",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/293522689"
+    "page": "https://www.inaturalist.org/observations/191286448"
   },
   "parrocchetto-dal-collare": {
     "file": "parrocchetto-dal-collare.mp3",
@@ -2118,12 +2118,12 @@ export const SOUNDS = {
   },
   "bighorn": {
     "file": "bighorn.mp3",
-    "v": "88793d",
+    "v": "246dad",
     "note": "",
     "author": "Andrew Godsalve",
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/415160874"
+    "page": "https://www.inaturalist.org/observations/415320591"
   },
   "pedionomo": {
     "file": "pedionomo.mp3",
@@ -2442,12 +2442,12 @@ export const SOUNDS = {
   },
   "renna": {
     "file": "renna.mp3",
-    "v": "cff09f",
-    "note": "Non è una voce: sono le zampe che schioccano quando cammina!",
+    "v": "e208fd",
+    "note": "",
     "author": "Günter Tembrock / Tierstimmenarchiv",
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
-    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Rangifer_tarandus_V_2064_1_1&autologin=true"
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Rangifer_tarandus_S_1293_2_1&autologin=true"
   },
   "rondine": {
     "file": "rondine.mp3",

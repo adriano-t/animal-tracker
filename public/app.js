@@ -3,7 +3,7 @@
 
 import { TRIVIA } from "./trivia.js";
 import { SOUNDS } from "./sounds.js";
-import { canSpeak, noItalian, speak, hush, speaking } from "./speech.js";
+import { canSpeak, speak, hush, speaking } from "./speech.js";
 
 const $ = (s) => document.querySelector(s);
 // Colors of the individuals: also color-blind children can tell them apart, because they differ in brightness too.
@@ -922,7 +922,6 @@ function readUi(on, i = -1) {
 }
 $("#read-btn").addEventListener("click", () => {
   if (speaking) { hush(); return readUi(false); }
-  warnVoice();
   audio.pause();
   speak(reading, { onPart: (i) => readUi(true, i), onEnd: () => readUi(false) });
 });
@@ -1043,13 +1042,6 @@ function milestone(reset = false) {
   toldAt = performance.now();
   say(journeyWords(true));
 }
-// Only a warning, once: the list of voices can be incomplete, so the reading is tried anyway
-let voiceWarned = false;
-function warnVoice() {
-  if (voiceWarned || !noItalian()) return;
-  voiceWarned = true;
-  alert("Non trovo la voce italiana su questo dispositivo: provo lo stesso. Se non si sente o parla in un'altra lingua, un adulto può aggiungerla dalle impostazioni, alla voce \"sintesi vocale\".");
-}
 function setTell(on) {
   if (S.tell && !on) hush();
   clearTimeout(tellTimer);
@@ -1059,7 +1051,6 @@ function setTell(on) {
 $("#btn-tell").hidden = !canSpeak;
 $("#btn-tell").addEventListener("click", () => {
   if (S.tell) return setTell(false);
-  warnVoice();
   setTell(true);
   if (S.inds.length) say(journeyWords(S.playing)); // right now: on iPhone the voice must start during the tap
 });

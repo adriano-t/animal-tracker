@@ -36,13 +36,13 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Pinguino imperatore (`pinguino-imperatore.mp3`) | [XC689246](https://xeno-canto.org/689246) | Santiago Imberti | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Elefante africano (`elefante.mp3`) | [Tierstimmenarchiv Loxodonta_africana_S_496_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Loxodonta_africana_S_496_1_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Zebra (`zebra.mp3`) | [XC1059103](https://xeno-canto.org/1059103) | Bernard BOUSQUET | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Leone (`leone.mp3`) | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | த*உழவன் | Public domain |
+| Leone (`leone.mp3`) | [Tierstimmenarchiv Panthera_leo_V_2117_19_2](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_leo_V_2117_19_2&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Bisonte americano (`bisonte.mp3`) | [bisonte.mp3 (added by hand)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm) | National Park Service / Shan Burson | Public domain |
 | Cervo dalla coda bianca (`cervo.mp3`) | [iNaturalist 2181228.wav](https://www.inaturalist.org/observations/405114921) | Don Abrams | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Cormorano di Brandt (`cormorano.mp3`) | [XC560035](https://xeno-canto.org/560035) | Paul Marvin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Volpe artica (`volpe-artica.mp3`) | [Tierstimmenarchiv Alopex_lagopus_DIG_24_20_0](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Alopex_lagopus_DIG_24_20_0&autologin=true) | Karl-Heinz Frommolt / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Lupo (`lupo.mp3`) | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | U.S. Fish and Wildlife Service | Public domain |
-| Giaguaro (`giaguaro.mp3`) | [Tierstimmenarchiv Panthera_onca_S_1246_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_onca_S_1246_1_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Giaguaro (`giaguaro.mp3`) | [iNaturalist 1131567.m4a](https://www.inaturalist.org/observations/229182043) | sea-kangaroo | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Aquila reale (`aquila-reale.mp3`) | [Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg](https://commons.wikimedia.org/wiki/File:Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg) | Lawrence Shove, The British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Albatro delle Galápagos (`albatro.mp3`) | [XC236435](https://xeno-canto.org/236435) | Niels Krabbe | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -94,13 +94,13 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Bucero festonato (`bucero-coronato.mp3`) | [XC1180559](https://xeno-canto.org/1180559) | Bo Shunqi 薄顺奇 | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Bucero trombettiere (`bucero-trombettiere.mp3`) | [XC323374](https://xeno-canto.org/323374) | Faansie Peacock | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Bufalo africano (`bufalo-africano.mp3`) | [XC961117](https://xeno-canto.org/961117) | Guilherme Melo | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Bufalo d'acqua (`bufalo-indiano.mp3`) | [iNaturalist 1241617.mpga](https://www.inaturalist.org/observations/249871642) | Ashwin A | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Bufalo d'acqua (`bufalo-indiano.mp3`) | [Tierstimmenarchiv Bubalus_bubalis_S_1035_5_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Bubalus_bubalis_S_1035_5_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Calliope (`calliope.mp3`) | [XC1075938](https://xeno-canto.org/1075938) | Bram Piot | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Camoscio (`camoscio.mp3`) | [iNaturalist 25134.mp3](https://www.inaturalist.org/observations/15486090) | Philipp Pavelka | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Canapiglia (`canapiglia.mp3`) | [XC201284](https://xeno-canto.org/201284) | Thomas G. Graves | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Cane (`cane.mp3`) | [iNaturalist 1339106.wav](https://www.inaturalist.org/observations/265798125) | Matt Clancy | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Cane procione (`cane-procione.mp3`) | [iNaturalist 1839889.m4a](https://www.inaturalist.org/observations/345043420) | Nan Yang | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| Capodoglio (`capodoglio.mp3`) | [iNaturalist 1250332.m4a](https://www.inaturalist.org/observations/251576919) | sandiwheeler | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Capodoglio (`capodoglio.mp3`) | [iNaturalist 2197830.wav](https://www.inaturalist.org/observations/408573410) | whale_nerd | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Capovaccaio (`avvoltoio-egiziano.mp3`) | [XC654205](https://xeno-canto.org/654205) | Eduardo Realinho | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Capra (`capra.mp3`) | [iNaturalist 552342.wav](https://www.inaturalist.org/observations/139498822) | 歐陽秀華 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Caracal (`caracal.mp3`) | [Tierstimmenarchiv Caracal_caracal_S_548_2_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Caracal_caracal_S_548_2_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -182,9 +182,9 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Ghiandaia (`ghiandaia.mp3`) | [XC1096698](https://xeno-canto.org/1096698) | Tero Linjama | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Ghiandaia marina (`ghiandaia-marina.mp3`) | [XC805549](https://xeno-canto.org/805549) | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Girfalco (`girfalco.mp3`) | [XC1166841](https://xeno-canto.org/1166841) | Lars Edenius | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Gnu (`gnu.mp3`) | [iNaturalist 135291.mp3](https://www.inaturalist.org/observations/59028295) | Dewald du Plessis | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Gnu (`gnu.mp3`) | [Tierstimmenarchiv Connochaetes_taurinus_S_279_2_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Connochaetes_taurinus_S_279_2_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Grifone del Bengala (`grifone-del-bengala.mp3`) | [XC348100](https://xeno-canto.org/348100) | Jarmo Pirhonen | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Grifone dell'Himalaya (`grifone-dell-himalaya.mp3`) | [XC175964](https://xeno-canto.org/175964) | Tomas Carlberg | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Grifone dell'Himalaya (`grifone-dell-himalaya.mp3`) | [Tierstimmenarchiv Gyps_himalayensis_Lue_59_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Gyps_himalayensis_Lue_59_1_1&autologin=true) | Hans Lütgens / Tierstimmenarchiv | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Grifone dorsobianco africano (`grifone-africano.mp3`) | [XC661236](https://xeno-canto.org/661236) | Derek Solomon | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gru americana (`gru-americana.mp3`) | [XC533637](https://xeno-canto.org/533637) | Sue Riffe | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gru antigone (`gru-antigone.mp3`) | [XC454331](https://xeno-canto.org/454331) | Ross Gallardy | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -235,13 +235,13 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Orchetto marino (`orchetto-marino.mp3`) | [XC1106666](https://xeno-canto.org/1106666) | Petter Westberg | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Orco marino (`orco-marino.mp3`) | [XC511805](https://xeno-canto.org/511805) | Patrik Åberg | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Orco marino dagli occhiali (`orco-marino-dagli-occhiali.mp3`) | [XC452393](https://xeno-canto.org/452393) | Bruce Lagerquist | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Orso nero americano (`orso-nero.mp3`) | [iNaturalist 1545979.m4a](https://www.inaturalist.org/observations/293522689) | Carl D. Martland | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Orso nero americano (`orso-nero.mp3`) | [iNaturalist 846793.wav](https://www.inaturalist.org/observations/191286448) | Joanne Siderius | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Parrocchetto dal collare (`parrocchetto-dal-collare.mp3`) | [XC1142621](https://xeno-canto.org/1142621) | Susanne Kuijpers | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Passero dalla corona dorata (`passero-corona-dorata.mp3`) | [XC347902](https://xeno-canto.org/347902) | Jim Holmes | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Pavoncella (`pavoncella.mp3`) | [XC1153215](https://xeno-canto.org/1153215) | Arjun Dutta | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Pecari dal collare (`pecari.mp3`) | [XC1027030 (excerpt, otherwise unmodified)](https://xeno-canto.org/1027030) | Manuel Sánchez-Nivicela | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
 | Pecora (`pecora.mp3`) | [iNaturalist 687406.m4a](https://www.inaturalist.org/observations/160493492) | Braden J. Judson | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
-| Pecora delle Montagne Rocciose (`bighorn.mp3`) | [iNaturalist 2231761.m4a](https://www.inaturalist.org/observations/415160874) | Andrew Godsalve | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Pecora delle Montagne Rocciose (`bighorn.mp3`) | [iNaturalist 2232561.m4a](https://www.inaturalist.org/observations/415320591) | Andrew Godsalve | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Pedionomo (`pedionomo.mp3`) | [XC1024916](https://xeno-canto.org/1024916) | Gregor Smith | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Pellicano bianco (`pellicano-bianco.mp3`) | [XC1083380](https://xeno-canto.org/1083380) | David Darrell-Lambert | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Pellicano bruno (`pellicano-bruno.mp3`) | [XC357928](https://xeno-canto.org/357928) | Judith PRIAM | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -277,7 +277,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Rana temporaria (`rana-temporaria.mp3`) | [iNaturalist 149390.wav](https://www.inaturalist.org/observations/65137611) | Pälvi Salo | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Re degli edredoni (`re-degli-edredoni.mp3`) | [XC696420](https://xeno-canto.org/696420) | Stein Ø. Nilsen | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Re di quaglie (`re-di-quaglie.mp3`) | [XC1145673](https://xeno-canto.org/1145673) | Théo Treels | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Renna (`renna.mp3`) | [Tierstimmenarchiv Rangifer_tarandus_V_2064_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Rangifer_tarandus_V_2064_1_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Renna (`renna.mp3`) | [Tierstimmenarchiv Rangifer_tarandus_S_1293_2_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Rangifer_tarandus_S_1293_2_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Rondine (`rondine.mp3`) | [XC1104148](https://xeno-canto.org/1104148) | Thierry THOMAS | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Rondine purpurea (`rondine-purpurea.mp3`) | [XC758696](https://xeno-canto.org/758696) | Bruce Lagerquist | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Sciacallo dalla gualdrappa (`sciacallo-dalla-gualdrappa.mp3`) | [Lupulella mesomelas, roep met skemer, Skeerpoort, 2022-01-01, a.mp3](https://commons.wikimedia.org/wiki/File:Lupulella_mesomelas%2C_roep_met_skemer%2C_Skeerpoort%2C_2022-01-01%2C_a.mp3) | JMK | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
