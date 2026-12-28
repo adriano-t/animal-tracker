@@ -2,12 +2,12 @@
 export const SOUNDS = {
   "orso-polare": {
     "file": "orso-polare.mp3",
-    "v": "77d174",
+    "v": "e54f64",
     "note": "",
-    "author": null,
-    "license": "Free license",
-    "licenseUrl": null,
-    "page": null
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Ursus_maritimus_V_2132_10_1&autologin=true"
   },
   "avvoltoio": {
     "file": "avvoltoio.mp3",
@@ -47,12 +47,12 @@ export const SOUNDS = {
   },
   "aquila-calva": {
     "file": "aquila-calva.mp3",
-    "v": "21ff85",
+    "v": "e3c05b",
     "note": "Eccola senza doppiaggio: è proprio la sua voce!",
-    "author": "YouTube, «Call of a Bald Eagle»",
-    "license": null,
-    "licenseUrl": null,
-    "page": null
+    "author": "Hans Lütgens / Tierstimmenarchiv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Haliaeetus_leucocephalus_Lue_59_4_1&autologin=true"
   },
   "nibbio": {
     "file": "nibbio.mp3",
@@ -65,12 +65,12 @@ export const SOUNDS = {
   },
   "cigno": {
     "file": "cigno.mp3",
-    "v": "812e2d",
+    "v": "bd687a",
     "note": "",
-    "author": "YouTube",
-    "license": null,
-    "licenseUrl": null,
-    "page": null
+    "author": "Michael Schubert / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Cygnus_columbianus_V_1304_1_1&autologin=true"
   },
   "oca-delle-nevi": {
     "file": "oca-delle-nevi.mp3",
@@ -92,12 +92,12 @@ export const SOUNDS = {
   },
   "tartaruga-galapagos": {
     "file": "tartaruga-galapagos.mp3",
-    "v": "cf86b4",
+    "v": "9e4772",
     "note": "Una tartaruga che ringhia: chi l'avrebbe detto?",
-    "author": "naturepedia, «Growling Galapagos giant tortoise»",
-    "license": null,
-    "licenseUrl": null,
-    "page": null
+    "author": "Daniel Arias-Cruzatty",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/123028634"
   },
   "spatola": {
     "file": "spatola.mp3",
@@ -110,12 +110,12 @@ export const SOUNDS = {
   },
   "mignattaio": {
     "file": "mignattaio.mp3",
-    "v": "0cfee9",
+    "v": "fb259b",
     "note": "",
-    "author": "YouTube, «Glossy ibis call»",
-    "license": null,
-    "licenseUrl": null,
-    "page": null
+    "author": "Hans Lütgens / Tierstimmenarchiv",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Plegadis_falcinellus_Lue_62_1_1&autologin=true"
   },
   "chiurlo": {
     "file": "chiurlo.mp3",
@@ -255,12 +255,12 @@ export const SOUNDS = {
   },
   "elefante": {
     "file": "elefante.mp3",
-    "v": "5baec0",
+    "v": "2ff7b1",
     "note": "È il barrito: fa la tromba con la proboscide!",
-    "author": "YouTube, «Elephant trumpet»",
-    "license": null,
-    "licenseUrl": null,
-    "page": null
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Loxodonta_africana_S_496_1_1&autologin=true"
   },
   "zebra": {
     "file": "zebra.mp3",
@@ -291,12 +291,12 @@ export const SOUNDS = {
   },
   "cervo": {
     "file": "cervo.mp3",
-    "v": "408c96",
-    "note": "",
-    "author": null,
-    "license": "Free license",
-    "licenseUrl": null,
-    "page": null
+    "v": "063184",
+    "note": "Sbuffa forte per avvisare gli altri: attenzione, pericolo!",
+    "author": "Don Abrams",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "page": "https://www.inaturalist.org/observations/405114921"
   },
   "cormorano": {
     "file": "cormorano.mp3",
@@ -309,12 +309,12 @@ export const SOUNDS = {
   },
   "volpe-artica": {
     "file": "volpe-artica.mp3",
-    "v": "b292ac",
+    "v": "33eb3b",
     "note": "",
-    "author": null,
-    "license": "Free license",
-    "licenseUrl": null,
-    "page": null
+    "author": "Karl-Heinz Frommolt / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Alopex_lagopus_DIG_24_20_0&autologin=true"
   },
   "lupo": {
     "file": "lupo.mp3",
@@ -327,12 +327,12 @@ export const SOUNDS = {
   },
   "giaguaro": {
     "file": "giaguaro.mp3",
-    "v": "0a8d23",
+    "v": "dcdab4",
     "note": "Sembra una sega nel legno!",
-    "author": null,
-    "license": "Free license",
-    "licenseUrl": null,
-    "page": null
+    "author": "Günter Tembrock / Tierstimmenarchiv",
+    "license": "CC BY-NC-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    "page": "https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_onca_S_1246_1_1&autologin=true"
   },
   "cicogna": {
     "file": "cicogna-live.mp3",
@@ -1449,6 +1449,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/1021680"
+  },
+  "gabbiano-reale-nordico": {
+    "file": "gabbiano-reale-nordico.mp3",
+    "v": "cfe60f",
+    "note": "",
+    "author": "Sonothèque ADVL",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "page": "https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3"
   },
   "gabbiano-roseo": {
     "file": "gabbiano-roseo.mp3",

@@ -1136,6 +1136,15 @@ export const TRIVIA_ARCHIVE = {
       ["👨‍👩‍👧", "Tutto a metà", "Mamma e papà costruiscono il nido, covano e danno da mangiare insieme."],
     ],
   },
+  "gabbiano-reale-nordico": {
+    source: ["Wikipedia","https://en.wikipedia.org/wiki/European_herring_gull"],
+    id: [["⚖️","Peso","0,7–1,5 kg"],["🪽","Apertura alare","1,25–1,55 metri"],["🍽️","Cosa mangia","granchi, pesci, lombrichi e avanzi"]],
+    facts: [
+      ["🔴", "Il bottone della pappa", "I pulcini beccano la macchia rossa sul becco dei genitori per dire: ho fame!"],
+      ["🍞", "Pescatore furbo", "È stato visto usare pezzetti di pane come esca per catturare i pesci rossi."],
+      ["🎂", "Vita lunga", "Il più vecchio conosciuto è arrivato a 49 anni!"],
+    ],
+  },
   "gabbiano-roseo": {
     source: ["Lipu","https://www.lipu.it/uccelli/conoscerli-proteggerli/gabbiano-roseo"],
     id: [["⚖️","Peso","220–350 grammi"],["🪽","Apertura alare","90–102 cm"],["🍽️","Cosa mangia","pesciolini e insetti"]],

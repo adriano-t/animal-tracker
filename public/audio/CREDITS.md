@@ -6,19 +6,19 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 
 | Animal | Recording | Author | License |
 |---|---|---|---|
-| Orso polare (`orso-polare.mp3`) | orso-polare.mp3 (added by hand) | to be specified | Free license |
+| Orso polare (`orso-polare.mp3`) | [Tierstimmenarchiv Ursus_maritimus_V_2132_10_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Ursus_maritimus_V_2132_10_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Avvoltoio collorosso (`avvoltoio.mp3`) | [XC520288](https://xeno-canto.org/520288) | Cristian Pinto | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano (`gabbiano.mp3`) | [Gaviota sombría (Larus fuscus).wav](https://commons.wikimedia.org/wiki/File:Gaviota_sombr%C3%ADa_%28Larus_fuscus%29.wav) | Tanguy Loïs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Fenicottero rosa (`fenicottero.mp3`) | [Phoenicopterus roseus - Greater Flamingo XC432217.mp3](https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3) | Joost van Bruggen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| Aquila di mare testabianca (`aquila-calva.mp3`) | aquila-calva.mp3 (added by hand) | YouTube, «Call of a Bald Eagle» | to be specified |
+| Aquila di mare testabianca (`aquila-calva.mp3`) | [Tierstimmenarchiv Haliaeetus_leucocephalus_Lue_59_4_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Haliaeetus_leucocephalus_Lue_59_4_1&autologin=true) | Hans Lütgens / Tierstimmenarchiv | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Nibbio reale (`nibbio.mp3`) | [Milvus milvus - Red Kite XC518958.mp3](https://commons.wikimedia.org/wiki/File:Milvus_milvus_-_Red_Kite_XC518958.mp3) | Pascal Christe | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| Cigno minore (`cigno.mp3`) | cigno.mp3 (added by hand) | YouTube | to be specified |
+| Cigno minore (`cigno.mp3`) | [Tierstimmenarchiv Cygnus_columbianus_V_1304_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Cygnus_columbianus_V_1304_1_1&autologin=true) | Michael Schubert / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Oca delle nevi (`oca-delle-nevi.mp3`) | [Chen caerulescens Lue0063 01.wav](https://commons.wikimedia.org/wiki/File:Chen_caerulescens_Lue0063_01.wav) | Lütgens, Hans | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Aquila giocoliera (`rapaci-africa.mp3`) | [XC940364](https://xeno-canto.org/940364) | Vikram | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Tartaruga gigante (`tartaruga-galapagos.mp3`) | tartaruga-galapagos.ogg (added by hand) | naturepedia, «Growling Galapagos giant tortoise» | to be specified |
+| Tartaruga gigante (`tartaruga-galapagos.mp3`) | [iNaturalist 479688.wav](https://www.inaturalist.org/observations/123028634) | Daniel Arias-Cruzatty | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Spatola (`spatola.mp3`) | [Platalea leucorodia - Eurasian Spoonbill XC432229.mp3](https://commons.wikimedia.org/wiki/File:Platalea_leucorodia_-_Eurasian_Spoonbill_XC432229.mp3) | Joost van Bruggen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| Mignattaio (`mignattaio.mp3`) | mignattaio.mp3 (added by hand) | YouTube, «Glossy ibis call» | to be specified |
+| Mignattaio (`mignattaio.mp3`) | [Tierstimmenarchiv Plegadis_falcinellus_Lue_62_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Plegadis_falcinellus_Lue_62_1_1&autologin=true) | Hans Lütgens / Tierstimmenarchiv | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Chiurlo americano (`chiurlo.mp3`) | [XC386108](https://xeno-canto.org/386108) | Thomas Magarian | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Avvoltoio cappuccino (`capovaccaio.mp3`) | [XC277865 (unmodified)](https://xeno-canto.org/277865) | Andrew Spencer | [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
 | Cornacchia (`cornacchia.mp3`) | [Corvus corone - Carrion Crow XC459813.mp3](https://commons.wikimedia.org/wiki/File:Corvus_corone_-_Carrion_Crow_XC459813.mp3) | Marie-Lan Taÿ Pamart | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -34,15 +34,15 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Balenottera azzurra (`balena-azzurra.mp3`) | [Blue whale atlantic1.ogg](https://commons.wikimedia.org/wiki/File:Blue_whale_atlantic1.ogg) | NOAA | Public domain |
 | Megattera (`megattera.mp3`) | [Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s002.oga](https://commons.wikimedia.org/wiki/File:Humpback-Whale-Song-on-the-Southern-Ocean-Feeding-Grounds-Implications-for-Cultural-Transmission-pone.0079422.s002.oga) | Garland E, Gedamke J, Rekdahl M, Noad M, Garrigue C, Gales N | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
 | Pinguino imperatore (`pinguino-imperatore.mp3`) | [XC689246](https://xeno-canto.org/689246) | Santiago Imberti | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Elefante africano (`elefante.mp3`) | elefante.mp3 (added by hand) | YouTube, «Elephant trumpet» | to be specified |
+| Elefante africano (`elefante.mp3`) | [Tierstimmenarchiv Loxodonta_africana_S_496_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Loxodonta_africana_S_496_1_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Zebra (`zebra.mp3`) | [XC1059103](https://xeno-canto.org/1059103) | Bernard BOUSQUET | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Leone (`leone.mp3`) | [Lion raring-sound1TamilNadu178.ogg](https://commons.wikimedia.org/wiki/File:Lion_raring-sound1TamilNadu178.ogg) | த*உழவன் | Public domain |
 | Bisonte americano (`bisonte.mp3`) | [bisonte.mp3 (added by hand)](https://www.nps.gov/yell/learn/photosmultimedia/sounds-bison.htm) | National Park Service / Shan Burson | Public domain |
-| Cervo dalla coda bianca (`cervo.mp3`) | cervo.mp3 (added by hand) | to be specified | Free license |
+| Cervo dalla coda bianca (`cervo.mp3`) | [iNaturalist 2181228.wav](https://www.inaturalist.org/observations/405114921) | Don Abrams | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Cormorano di Brandt (`cormorano.mp3`) | [XC560035](https://xeno-canto.org/560035) | Paul Marvin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Volpe artica (`volpe-artica.mp3`) | volpe-artica.mp3 (added by hand) | to be specified | Free license |
+| Volpe artica (`volpe-artica.mp3`) | [Tierstimmenarchiv Alopex_lagopus_DIG_24_20_0](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Alopex_lagopus_DIG_24_20_0&autologin=true) | Karl-Heinz Frommolt / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Lupo (`lupo.mp3`) | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | U.S. Fish and Wildlife Service | Public domain |
-| Giaguaro (`giaguaro.mp3`) | giaguaro.mp3 (added by hand) | to be specified | Free license |
+| Giaguaro (`giaguaro.mp3`) | [Tierstimmenarchiv Panthera_onca_S_1246_1_1](https://suche.tierstimmenarchiv.de/?edit=-1&unique_id=TSA:Panthera_onca_S_1246_1_1&autologin=true) | Günter Tembrock / Tierstimmenarchiv | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Aquila reale (`aquila-reale.mp3`) | [Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg](https://commons.wikimedia.org/wiki/File:Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg) | Lawrence Shove, The British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Albatro delle Galápagos (`albatro.mp3`) | [XC236435](https://xeno-canto.org/236435) | Niels Krabbe | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -167,6 +167,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Gabbiano glauco (`gabbiano-glauco.mp3`) | [XC487683](https://xeno-canto.org/487683) | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano reale (`gabbiano-reale-mediterraneo.mp3`) | [XC1149485](https://xeno-canto.org/1149485) | Pere Josa | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano reale americano (`gabbiano-reale-americano.mp3`) | [XC1021680](https://xeno-canto.org/1021680) | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Gabbiano reale nordico (`gabbiano-reale-nordico.mp3`) | [XC707075 - European Herring Gull - Larus argentatus.mp3](https://commons.wikimedia.org/wiki/File:XC707075_-_European_Herring_Gull_-_Larus_argentatus.mp3) | Sonothèque ADVL | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | Gabbiano roseo (`gabbiano-roseo.mp3`) | [XC1071557](https://xeno-canto.org/1071557) | Esperanza Poveda | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gabbiano tridattilo (`gabbiano-tridattilo.mp3`) | [XC1000356](https://xeno-canto.org/1000356) | Aku Kalliomäki | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Gallo cedrone (`gallo-cedrone.mp3`) | [XC641111](https://xeno-canto.org/641111) | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |

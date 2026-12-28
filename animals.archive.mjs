@@ -1160,6 +1160,16 @@ const ENTRIES = [
     by: "Mark L Mallory", title: "American Herring Gulls GPS - Acadia University - Lobster Bay, SW Nova Scotia", doi: "10.1016/j.avrs.2026.100422", license: "CC_BY_NC",
   },
   {
+    id: "gabbiano-reale-nordico", name: "Gabbiano reale nordico", kind: "marino", color: "#23889b", habitat: "Paesi Bassi, Belgio e Francia del nord",
+    fact: "Balla sul prato! Batte le zampe per terra così i lombrichi escono, e lui se li mangia.",
+    sound: { file: "XC707075 - European Herring Gull - Larus argentatus.mp3", start: 0, dur: 10.3, highpass: 300 },
+    wiki: "European_herring_gull", focus: "28% 20%",
+    study: 1258895879, taxon: "Larus argentatus", sensor: 653, gapHours: 12, maxSpeed: 110,
+    tags: ["6210304","6210252","6210305","6210199","6210309","6210256","6210280","6210279"],
+    by: "Eric Stienen", title: "DELTATRACK - Herring gulls (Larus argentatus, Laridae) and lesser black-backed gulls (Larus fuscus, Laridae) breeding at Neeltje Jans (Netherlands)", doi: "10.5281/zenodo.10209520", license: "CC_0",
+    live: { days: 120, maxInd: 6, gapHours: 3 },
+  },
+  {
     id: "gabbiano-roseo", name: "Gabbiano roseo", kind: "marino", color: "#c0436b", habitat: "Mediterraneo, dalla Camargue alla Tunisia",
     fact: "Ha il becco sottile e il petto con una sfumatura rosa. Fa il nido anche in Italia.",
     sound: { xc: 1071557, start: 7.7, dur: 10, highpass: 120, author: "Esperanza Poveda", license: "CC BY-NC-SA 4.0" },

@@ -51,7 +51,7 @@ const MAIN = [
     fact: "Le mamme orso polare portano un collare GPS: così gli scienziati scoprono come cambia il ghiaccio marino. Sanno nuotare per giorni interi!",
     wiki: "Polar_bear",
     crop: { focus: "30% 45%", zoom: 1.5 }, // photo crop inside the map marker
-    sound: { local: "orso-polare.mp3", start: 42.4, dur: 8.1, license: "Free license" }, // TODO: add author, exact license and page
+    sound: { tsa: "Ursus_maritimus_V_2132_10_1", start: 6, dur: 10, highpass: 80, author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Nanuk", "Aurora", "Neve", "Kira", "Luna", "Siku", "Bianca", "Tundra"],
     source: {
       type: "usgs-kml",
@@ -175,7 +175,7 @@ const MAIN = [
     fact: "È il simbolo degli Stati Uniti. Pesca i salmoni afferrandoli al volo con i suoi artigli fortissimi!",
     wiki: "Bald_eagle",
     crop: { focus: "45% 40%", zoom: 1.8 }, // photo crop inside the map marker
-    sound: { local: "aquila-calva.mp3", start: 6.9, highpass: 500, author: "YouTube, «Call of a Bald Eagle»", note: "Eccola senza doppiaggio: è proprio la sua voce!" }, // TODO: add channel, license and page (video link)
+    sound: { tsa: "Haliaeetus_leucocephalus_Lue_59_4_1", start: 0, dur: 8.8, highpass: 500, note: "Eccola senza doppiaggio: è proprio la sua voce!", author: "Hans Lütgens / Tierstimmenarchiv", license: "CC BY-SA 4.0" },
     names: ["Artiglio", "Capitano", "Salmone", "Vetta", "Fulmine", "Nuvola"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -220,24 +220,23 @@ const MAIN = [
     name: "Cigno minore",
     icon: "1f9a2", // fallback SVG illustration (if the photo is missing)
     color: "#5c7cfa",
-    habitat: "Dall'Idaho alla California",
+    habitat: "Dall'Alaska alla California e all'Atlantico",
     move: "volato",
     fact: "D'estate vive nella tundra dell'Artico e d'inverno vola per migliaia di chilometri verso laghi più caldi.",
     wiki: "Tundra_swan",
     crop: { focus: "16% 28%", zoom: 1.4 }, // photo crop inside the map marker
-    sound: { local: "cigno.mp3", dur: 32, author: "YouTube" }, // TODO: add channel, license and page (video link)
+    sound: { tsa: "Cygnus_columbianus_V_1304_1_1", start: 10, dur: 10, highpass: 250, author: "Michael Schubert / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Neve", "Piuma", "Lago", "Perla", "Seta"],
     source: {
-      type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
-      studyId: 2021208867,
-      sensorTypeId: 653, // GPS
-      taxon: "Cygnus columbianus",
-      days: 30,
-      maxInd: 6,
-      gapHours: 3,
-      maxSpeed: 120,
-      credit: "Movebank – Study 2021208867 \"Idaho Bunker Hill Tundra Swans\"",
-      license: "Nessuna licenza aperta: valgono le condizioni dell'autore dello studio",
+      type: "movebank-archive",
+      studyId: 446053425,
+      sensorTypeId: 82798, // Argos
+      tags: ["TUSW_KZ10", "TUSW_KZ8", "TUSW_YK10", "TUSW_NS5", "TUSW_NS8", "TUSW_NS7", "TUSW_KS4", "TUSW_CB1"],
+      gapHours: 12,
+      maxSpeed: 100,
+      maxPoints: 700,
+      credit: "Ely C.R., Terenzi J., Tibbitts T.L., Douglas D.C. (2020), \"Tracking data for Tundra Swans (Cygnus columbianus)\", U.S. Geological Survey, https://doi.org/10.5066/P9KBR79C – Movebank, studio \"tundraSwan_USGS_ASC_argos\" (ID 446053425). Tracce semplificate, nomi inventati.",
+      license: "CC0",
     },
   },
   {
@@ -300,7 +299,7 @@ const MAIN = [
     fact: "Le tartarughe giganti possono vivere più di 100 anni e pesare quanto un pianoforte! Camminano piano piano su e giù per il vulcano, seguendo l'erba più buona.",
     wiki: "Galápagos_tortoise",
     crop: { focus: "88% 45%", zoom: 1.5 }, // photo crop inside the map marker
-    sound: { local: "tartaruga-galapagos.ogg", author: "naturepedia, «Growling Galapagos giant tortoise»", note: "Una tartaruga che ringhia: chi l'avrebbe detto?" }, // TODO: add license and page (video link)
+    sound: { inat: "479688.wav", page: "https://www.inaturalist.org/observations/123028634", start: 6.5, dur: 18, note: "Una tartaruga che ringhia: chi l'avrebbe detto?", author: "Daniel Arias-Cruzatty", license: "CC BY-NC 4.0" },
     names: [],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -350,7 +349,7 @@ const MAIN = [
     fact: "Il mignattaio sembra nero, ma al sole le sue piume brillano di verde e viola come un arcobaleno di metallo!",
     wiki: "Glossy_ibis",
     crop: { focus: "50% 38%", zoom: 1.6 }, // photo crop inside the map marker
-    sound: { local: "mignattaio.mp3", author: "YouTube, «Glossy ibis call»" }, // TODO: add channel, license and page (video link)
+    sound: { tsa: "Plegadis_falcinellus_Lue_62_1_1", start: 0, dur: 7.3, highpass: 200, author: "Hans Lütgens / Tierstimmenarchiv", license: "CC BY-SA 4.0" },
     names: ["Riflesso", "Bronzo", "Falce", "Smeraldo", "Ombra", "Lucciola", "Viola", "Ricciolo", "Ramato", "Notte"],
     source: {
       type: "movebank", // requires the free account (MOVEBANK_USER / MOVEBANK_PASSWORD in .env)
@@ -773,7 +772,7 @@ const MAIN = [
     fact: "Gli elefanti ricordano dove trovare l'acqua anche dopo molti anni, e fanno avanti e indietro tra le pozze.",
     wiki: "African_bush_elephant",
     crop: { focus: "35% 50%", zoom: 1.3 }, // photo crop inside the map marker
-    sound: { local: "elefante.mp3", start: 5.8, dur: 5.6, author: "YouTube, «Elephant trumpet»", note: "È il barrito: fa la tromba con la proboscide!" }, // TODO: add channel, license and page (video link)
+    sound: { tsa: "Loxodonta_africana_S_496_1_1", start: 11.2, dur: 9.3, highpass: 80, note: "È il barrito: fa la tromba con la proboscide!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Dumbo", "Tembo", "Zanna", "Savana", "Baobab", "Polvere", "Grande", "Acacia"],
     source: {
       type: "repo",
@@ -872,7 +871,7 @@ const MAIN = [
     wiki: "White-tailed_deer",
     photo: "White tailed doe odocoileus virginianus standing alertly in low brush and looking.jpg", // a female, like the one on the map
     crop: { focus: "40% 8%", zoom: 2.2 }, // photo crop inside the map marker
-    sound: { local: "cervo.mp3", dur: 5.7, license: "Free license" }, // TODO: add author, exact license and page
+    sound: { inat: "2181228.wav", page: "https://www.inaturalist.org/observations/405114921", start: 0, dur: 7.7, highpass: 200, note: "Sbuffa forte per avvisare gli altri: attenzione, pericolo!", author: "Don Abrams", license: "CC BY-NC 4.0" },
     names: ["Ghianda", "Foglia", "Castagna", "Radura"],
     source: {
       type: "movebank-archive", // the collar still transmits, but it has not moved since the first days of October 2026
@@ -923,7 +922,7 @@ const MAIN = [
     wiki: "Arctic_fox",
     photo: "Sleepy Arctic Fox (41624435701).jpg",
     crop: { focus: "15% 52%", zoom: 1.3 }, // photo crop inside the map marker
-    sound: { local: "volpe-artica.mp3", start: 1.2, dur: 2.7, license: "Free license" }, // TODO: add author, exact license and page
+    sound: { tsa: "Alopex_lagopus_DIG_24_20_0", start: 0.2, dur: 11, highpass: 200, author: "Karl-Heinz Frommolt / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Fiocco", "Brina", "Ghiaccio", "Nebbia", "Boreale", "Pepita", "Batuffolo", "Artico"],
     source: {
       type: "movebank-archive",
@@ -970,7 +969,7 @@ const MAIN = [
     fact: "Il giaguaro è un grande nuotatore: nel Pantanal, la palude più grande del mondo, attraversa fiumi pieni di caimani!",
     wiki: "Jaguar",
     crop: { focus: "75% 45%", zoom: 1.5 }, // photo crop inside the map marker
-    sound: { local: "giaguaro.mp3", dur: 21, note: "Sembra una sega nel legno!", license: "Free license" }, // TODO: add author, exact license and page
+    sound: { tsa: "Panthera_onca_S_1246_1_1", start: 0, dur: 15.4, highpass: 60, note: "Sembra una sega nel legno!", author: "Günter Tembrock / Tierstimmenarchiv", license: "CC BY-NC-SA 4.0" },
     names: ["Macchia", "Onça", "Tigre", "Ambra", "Felix", "Giungla", "Ruggito", "Sole"],
     source: {
       type: "repo",

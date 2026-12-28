@@ -57,7 +57,7 @@ const rows = [];
 for (const { a, meta, metaFile, ext, found } of items) {
   if (ext) {
     meta.file = "https://commons.wikimedia.org/wiki/" + found.replace(/ /g, "_"); // the real file page
-    meta.author = strip(ext.Artist?.value) || "Unknown";
+    meta.author = strip(ext.Artist?.value) || meta.author || "Unknown";
     meta.license = ext.LicenseShortName?.value || "see file page";
     meta.licenseUrl = ext.LicenseUrl?.value || null;
     fs.writeFileSync(metaFile, JSON.stringify(meta));
