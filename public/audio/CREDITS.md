@@ -8,7 +8,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 |---|---|---|---|
 | Orso polare (`orso-polare.mp3`) | orso-polare.mp3 (added by hand) | to be specified | Free license |
 | Avvoltoio collorosso (`avvoltoio.mp3`) | [XC520288](https://xeno-canto.org/520288) | Cristian Pinto | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Gabbiano (`gabbiano.mp3`) | [Gaviota sombría (Larus fuscus).wav](https://commons.wikimedia.org/wiki/File:Gaviota_sombr%C3%ADa_(Larus_fuscus).wav) | Tanguy Loïs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Gabbiano (`gabbiano.mp3`) | [Gaviota sombría (Larus fuscus).wav](https://commons.wikimedia.org/wiki/File:Gaviota_sombr%C3%ADa_%28Larus_fuscus%29.wav) | Tanguy Loïs | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | Fenicottero rosa (`fenicottero.mp3`) | [Phoenicopterus roseus - Greater Flamingo XC432217.mp3](https://commons.wikimedia.org/wiki/File:Phoenicopterus_roseus_-_Greater_Flamingo_XC432217.mp3) | Joost van Bruggen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Aquila di mare testabianca (`aquila-calva.mp3`) | aquila-calva.mp3 (added by hand) | YouTube, «Call of a Bald Eagle» | to be specified |
@@ -44,7 +44,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Lupo (`lupo.mp3`) | [Wolf howls.ogg](https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg) | U.S. Fish and Wildlife Service | Public domain |
 | Giaguaro (`giaguaro.mp3`) | giaguaro.mp3 (added by hand) | to be specified | Free license |
 | Cicogna bianca (`cicogna-live.mp3`) | [Ciconia ciconia bill-clattering.ogg](https://commons.wikimedia.org/wiki/File:Ciconia_ciconia_bill-clattering.ogg) | felix.blume | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| Aquila reale (`aquila-reale.mp3`) | [Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg](https://commons.wikimedia.org/wiki/File:Golden_Eagle_(Aquila_chrysaetos)_(W1CDR0001387_BD6).ogg) | Lawrence Shove, The British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+| Aquila reale (`aquila-reale.mp3`) | [Golden Eagle (Aquila chrysaetos) (W1CDR0001387 BD6).ogg](https://commons.wikimedia.org/wiki/File:Golden_Eagle_%28Aquila_chrysaetos%29_%28W1CDR0001387_BD6%29.ogg) | Lawrence Shove, The British Library | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Albatro delle Galápagos (`albatro.mp3`) | [XC236435](https://xeno-canto.org/236435) | Niels Krabbe | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Airone azzurro maggiore (`airone-azzurro.mp3`) | [XC698523](https://xeno-canto.org/698523) | Thomas G. Graves | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Airone bianco maggiore (`airone-bianco.mp3`) | [XC1045561](https://xeno-canto.org/1045561) | Erik Hansson | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -163,7 +163,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Gatto domestico (`gatto.mp3`) | [iNaturalist 1370568.wav](https://www.inaturalist.org/observations/269815322) | Patrascu Lucian-Marius | CC0 |
 | Gazza marina (`gazza-marina.mp3`) | [XC764873](https://xeno-canto.org/764873) | Sergi Carreras | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Germano reale (`germano-reale.mp3`) | [XC1176258](https://xeno-canto.org/1176258) | Esperanza Poveda | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Ghepardo (`ghepardo.mp3`) | [iNaturalist 1571128.wav](https://www.inaturalist.org/observations/298525215) | (с) Jocele, някои права запазени (CC BY-NC) | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Ghepardo (`ghepardo.mp3`) | [Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga](https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-%28Acinonyx-pone.0158546.s001.oga) | Smirnova D, Volodin I, Demina T, Volodina E | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | Gheppio (`gheppio.mp3`) | [XC1146961](https://xeno-canto.org/1146961) | Dermot Breen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 | Gheppio australiano (`gheppio-australiano.mp3`) | [XC396000](https://xeno-canto.org/396000) | Greg McLachlan | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Ghiandaia (`ghiandaia.mp3`) | [XC1096698](https://xeno-canto.org/1096698) | Tero Linjama | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -198,7 +198,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Moretta americana minore (`moretta-americana.mp3`) | [XC284599](https://xeno-canto.org/284599) | Paul Marvin | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Moretta codona (`moretta-codona.mp3`) | [XC1013508](https://xeno-canto.org/1013508) | Stanislas Wroza | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Moriglione (`moriglione.mp3`) | [XC842377](https://xeno-canto.org/842377) | Paul Kelly | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| Mucca (`mucca.mp3`) | [iNaturalist 1668319.m4a](https://www.inaturalist.org/observations/321027764) | Kevin Dietzel | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+| Mucca (`mucca.mp3`) | [Mudchute cow 1.ogg](https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg) | Secretlondon | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | Mugnaiaccio (`mugnaiaccio.mp3`) | [XC1153660](https://xeno-canto.org/1153660) | Aku Kalliomäki | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Nibbio bruno (`nibbio-bruno.mp3`) | [XC972832](https://xeno-canto.org/972832) | Sam Hambly | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Nibbio delle chiocciole (`nibbio-chiocciolaio.mp3`) | [XC358590](https://xeno-canto.org/358590) | Tulio Dornas | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
@@ -260,6 +260,7 @@ Licenses with "NC" only allow non-commercial use: replace those recordings befor
 | Re di quaglie (`re-di-quaglie.mp3`) | [XC1145673](https://xeno-canto.org/1145673) | Théo Treels | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Rondine (`rondine.mp3`) | [XC1104148](https://xeno-canto.org/1104148) | Thierry THOMAS | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
 | Rondine purpurea (`rondine-purpurea.mp3`) | [XC758696](https://xeno-canto.org/758696) | Bruce Lagerquist | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
+| Sciacallo dalla gualdrappa (`sciacallo-dalla-gualdrappa.mp3`) | [Lupulella mesomelas, roep met skemer, Skeerpoort, 2022-01-01, a.mp3](https://commons.wikimedia.org/wiki/File:Lupulella_mesomelas%2C_roep_met_skemer%2C_Skeerpoort%2C_2022-01-01%2C_a.mp3) | JMK | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | Sciacallo dorato (`sciacallo-dorato.mp3`) | [iNaturalist 52914.mp3](https://www.inaturalist.org/observations/36712649) | admss | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
 | Scimmia ragno (`scimmia-ragno.mp3`) | [iNaturalist 164629.m4a](https://www.inaturalist.org/observations/69692869) | keesgroenendijk | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Sgarza ciuffetto (`sgarza-ciuffetto.mp3`) | [XC955187](https://xeno-canto.org/955187) | GABRIEL LEITE | [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |

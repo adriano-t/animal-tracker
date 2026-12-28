@@ -1218,7 +1218,7 @@ const ENTRIES = [
   {
     id: "ghepardo", name: "Ghepardo", kind: "felino", color: "#7a6248", habitat: "Parco di Pilanesberg, Sudafrica",
     fact: "È l'animale terrestre più veloce del mondo: in pochi secondi supera i 90 chilometri all'ora!",
-    sound: { inat: "1571128.wav", page: "https://www.inaturalist.org/observations/298525215", start: 31.8, dur: 10, author: "(с) Jocele, някои права запазени (CC BY-NC)", license: "CC BY-NC 4.0" },
+    sound: { file: "Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga", start: 12, dur: 12, note: "Non ruggisce: miagola e cinguetta come un uccellino!" },
     wiki: "Cheetah", focus: "64% 19%",
     study: 1260886163, taxon: "Acinonyx jubatus", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["Rain"],
@@ -1581,7 +1581,7 @@ const ENTRIES = [
   {
     id: "mucca", name: "Mucca", kind: "ungulato", color: "#23889b", habitat: "Nuova Zelanda",
     fact: "Le mucche hanno delle migliori amiche: quando stanno insieme sono più tranquille.",
-    sound: { inat: "1668319.m4a", page: "https://www.inaturalist.org/observations/321027764", start: 23.5, dur: 10, author: "Kevin Dietzel", license: "CC BY-NC 4.0" },
+    sound: { file: "Mudchute cow 1.ogg", dur: 3 },
     wiki: "Cattle", focus: "69% 34%",
     study: 1321461925, taxon: "Bos taurus", sensor: 653, gapHours: 2, maxSpeed: 50,
     tags: ["1100","1071","1013","1006","1029","1088","990","1082"],
@@ -1820,7 +1820,7 @@ const ENTRIES = [
   {
     id: "pecora", name: "Pecora", kind: "ungulato", color: "#8a5cc2", habitat: "Carpazi, Romania",
     fact: "Riconosce i volti delle sue compagne e se li ricorda per anni!",
-    sound: { inat: "687406.m4a", page: "https://www.inaturalist.org/observations/160493492", start: 0, dur: 10, author: "Braden J. Judson", license: "CC BY-NC 4.0" },
+    sound: { inat: "687406.m4a", page: "https://www.inaturalist.org/observations/160493492", start: 0, dur: 10, highpass: 200, author: "Braden J. Judson", license: "CC BY-NC 4.0" },
     wiki: "Sheep", focus: "25% 60%",
     study: 2302317848, taxon: "Ovis aries", sensor: 653, gapHours: 2, maxSpeed: 50,
     tags: ["AB01_Sheep","SB04_Sheep","HD04_Sheep","AB02_Sheep","SB07_Sheep1","HD01_Sheep","SB06_Sheep","SB01_Sheep"],
@@ -1987,7 +1987,7 @@ const ENTRIES = [
   {
     id: "pipistrello-dell-angola", name: "Pipistrello della frutta dell'Angola", kind: "pipistrello", color: "#7a6248", habitat: "Monte Elgon, Uganda",
     fact: "Mangia frutta e nettare e passa il giorno nelle grotte o tra gli alberi.",
-    wiki: "Angolan_rousette", icon: "1f987",
+    wiki: "Angolan_rousette", photo: "Myonycteris angolensis 43397702.jpg", icon: "1f987", focus: "58% 52%", zoom: 1.8,
     study: 9631611333, taxon: "Lissonycteris angolensis", sensor: 653, gapHours: 1, maxSpeed: 80,
     tags: ["344","003","110","367","519"],
     by: "Rebekah Kading", title: "Myonycteris_angolensis-Williams-Mount_Elgon_Uganda-Telemetry_Solutions_GPS", license: "CC_0",
@@ -2243,6 +2243,7 @@ const ENTRIES = [
   {
     id: "sciacallo-dalla-gualdrappa", name: "Sciacallo dalla gualdrappa", kind: "canide", color: "#8a5cc2", habitat: "Parco di Etosha, Namibia",
     fact: "Sulla schiena sembra portare una coperta nera e argento. Mamma e papà restano insieme per tutta la vita.",
+    sound: { file: "Lupulella mesomelas, roep met skemer, Skeerpoort, 2022-01-01, a.mp3", start: 4.6, dur: 4.6, highpass: 300 },
     wiki: "Black-backed_jackal", focus: "29% 23%",
     study: 304875150, taxon: "Canis mesomelas", sensor: 653, gapHours: 12, maxSpeed: 40,
     tags: ["CM09","CM15","CM44","CM62","CM11","CM47","CM26","CM69"],

@@ -110,7 +110,7 @@ fs.writeFileSync(path.join(OUT, "CREDITS.md"), [
     const s = sounds[a.id];
     const pd = s.licenseUrl ? `[${s.license}](${s.licenseUrl})` : s.license || "to be specified";
     const name = cell(a.sound.local ? `${a.sound.local} (added by hand)` : a.sound.xc ? `XC${a.sound.xc}${s.asIs ? " (unmodified)" : ""}` : a.sound.inat ? `iNaturalist ${a.sound.inat}` : a.sound.file);
-    return `| ${a.name} (\`${s.file}\`) | ${s.page ? `[${name}](${s.page})` : name} | ${cell(s.author || "to be specified")} | ${pd} |`;
+    return `| ${a.name} (\`${s.file}\`) | ${s.page ? `[${name}](${s.page.replace(/\(/g, "%28").replace(/\)/g, "%29")})` : name} | ${cell(s.author || "to be specified")} | ${pd} |`;
   }),
   "",
 ].join("\n"));

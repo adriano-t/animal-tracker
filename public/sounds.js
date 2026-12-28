@@ -1416,12 +1416,12 @@ export const SOUNDS = {
   },
   "ghepardo": {
     "file": "ghepardo.mp3",
-    "v": "3f0517",
-    "note": "",
-    "author": "(с) Jocele, някои права запазени (CC BY-NC)",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/298525215"
+    "v": "6d266a",
+    "note": "Non ruggisce: miagola e cinguetta come un uccellino!",
+    "author": "Smirnova D, Volodin I, Demina T, Volodina E",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Acoustic-Structure-and-Contextual-Use-of-Calls-by-Captive-Male-and-Female-Cheetahs-(Acinonyx-pone.0158546.s001.oga"
   },
   "gheppio": {
     "file": "gheppio.mp3",
@@ -1731,12 +1731,12 @@ export const SOUNDS = {
   },
   "mucca": {
     "file": "mucca.mp3",
-    "v": "239628",
+    "v": "1672f2",
     "note": "",
-    "author": "Kevin Dietzel",
-    "license": "CC BY-NC 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "page": "https://www.inaturalist.org/observations/321027764"
+    "author": "Secretlondon",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Mudchute_cow_1.ogg"
   },
   "mugnaiaccio": {
     "file": "mugnaiaccio.mp3",
@@ -1938,7 +1938,7 @@ export const SOUNDS = {
   },
   "pecora": {
     "file": "pecora.mp3",
-    "v": "6e64b1",
+    "v": "a58b7a",
     "note": "",
     "author": "Braden J. Judson",
     "license": "CC BY-NC 4.0",
@@ -2286,6 +2286,15 @@ export const SOUNDS = {
     "license": "CC BY-NC-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
     "page": "https://xeno-canto.org/758696"
+  },
+  "sciacallo-dalla-gualdrappa": {
+    "file": "sciacallo-dalla-gualdrappa.mp3",
+    "v": "125a6b",
+    "note": "",
+    "author": "JMK",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Lupulella_mesomelas%2C_roep_met_skemer%2C_Skeerpoort%2C_2022-01-01%2C_a.mp3"
   },
   "sciacallo-dorato": {
     "file": "sciacallo-dorato.mp3",
